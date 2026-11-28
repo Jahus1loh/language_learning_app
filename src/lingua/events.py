@@ -1,22 +1,31 @@
-"""Learning-event log. Today it just appends JSON lines to data/events.jsonl.
-Later the camera/fatigue module can send its scores here too."""
+"""Learning-event log: appends JSON lines to data/events.jsonl.
+These answer times and scores feed the fatigue model (stage E3)."""
 import json
 import time
 from pathlib import Path
 
-from flask import Blueprint, current_app, request
+from flask import Blueprint, current_app, request, session
+
+from src.lingua.validators import login_required
 
 bp = Blueprint("events", __name__, url_prefix="/api")
+EVENTS_FILE = "events.jsonl"
+
+
+def _events_path():
+    folder = Path(current_app.config["DATA_DIR"])
+    folder.mkdir(exist_ok=True)
+    return folder / EVENTS_FILE
 
 
 def record(kind, **data):
-    folder = Path(current_app.config["DATA_DIR"])
-    folder.mkdir(exist_ok=True)
-    with open(folder / "events.jsonl", "a", encoding="utf-8") as f:
-        f.write(json.dumps({**data, "t": time.time(), "kind": kind}) + "\n")
+    event = {**data, "account_id": session.get("id"), "t": time.time(), "kind": kind}
+    with _events_path().open("a", encoding="utf-8") as events_file:
+        events_file.write(json.dumps(event) + "\n")
 
 
 @bp.post("/events")
+@login_required
 def post_event():
     body = request.get_json(silent=True) or {}
     record(str(body.pop("kind", "unknown")), **body)

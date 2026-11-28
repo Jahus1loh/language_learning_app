@@ -46,12 +46,9 @@ function flip() {
 function answer(ok) {
   if (!flipped) return;
   const card = queue.shift();
-  fetch("/api/events", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ kind: "card_answered", deck: deck.id, card: card.id,
-                           known: ok, ms: Math.round(performance.now() - shownAt) }),
-  }).catch(() => {});
+  postJSON("/api/events", { kind: "card_answered", deck: deck.id, card: card.id,
+                            known: ok, ms: Math.round(performance.now() - shownAt) })
+    .catch(() => {});
   if (ok) known++;
   else queue.splice(Math.min(3, queue.length), 0, card); // see it again in a few cards
   show();

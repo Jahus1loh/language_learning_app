@@ -1,6 +1,8 @@
 import mysql.connector
 from flask import current_app, g
 
+from src.lingua.database.read_queries import read_query
+
 
 def get_db():
     if "db" not in g:
@@ -30,3 +32,15 @@ def close_db(exception=None):
 
 def init_db(app):
     app.teardown_appcontext(close_db)
+
+
+def fetch_all(query_name, params):
+    with get_db().cursor(prepared=True, dictionary=True) as cursor:
+        cursor.execute(read_query(query_name), params)
+        return cursor.fetchall()
+
+
+def execute(query_name, params):
+    with get_db().cursor(prepared=True) as cursor:
+        cursor.execute(read_query(query_name), params)
+    get_db().commit()

@@ -1,8 +1,9 @@
 import pytest
 
 from src.lingua.app import create_app
+from src.lingua.database import progress as progress_repository
 from src.lingua.routes import auth
-from src.lingua.tests.fakes import FakeAccounts
+from src.lingua.tests.fakes import FakeAccounts, FakeProgress
 
 TEST_CONFIG = {
     "TESTING": True,
@@ -11,6 +12,7 @@ TEST_CONFIG = {
     "RATELIMIT_ENABLED": False,
 }
 ACCOUNT_FUNCTIONS = ("account_exists", "create_account", "get_account", "get_account_by_id")
+PROGRESS_FUNCTIONS = ("save_lesson_result", "lesson_results", "save_test_attempt", "unit_test_results")
 
 
 @pytest.fixture
@@ -22,7 +24,15 @@ def accounts(monkeypatch):
 
 
 @pytest.fixture
-def app(tmp_path, accounts):
+def progress(monkeypatch):
+    fake = FakeProgress()
+    for name in PROGRESS_FUNCTIONS:
+        monkeypatch.setattr(progress_repository, name, getattr(fake, name))
+    return fake
+
+
+@pytest.fixture
+def app(tmp_path, accounts, progress):
     return create_app(overrides={**TEST_CONFIG, "DATA_DIR": tmp_path})
 
 

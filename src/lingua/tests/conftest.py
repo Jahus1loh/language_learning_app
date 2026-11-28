@@ -1,6 +1,7 @@
 import pytest
 
 from src.lingua.app import create_app
+from src.lingua.config.config import Config
 from src.lingua.database import progress as progress_repository
 from src.lingua.routes import auth
 from src.lingua.tests.fakes import FakeAccounts, FakeProgress
@@ -32,8 +33,14 @@ def progress(monkeypatch):
 
 
 @pytest.fixture
-def app(tmp_path, accounts, progress):
-    return create_app(overrides={**TEST_CONFIG, "DATA_DIR": tmp_path})
+def content_dir():
+    """The real course content; test modules can override this fixture."""
+    return Config.CONTENT_DIR
+
+
+@pytest.fixture
+def app(tmp_path, accounts, progress, content_dir):
+    return create_app(content_dir, overrides={**TEST_CONFIG, "DATA_DIR": tmp_path})
 
 
 @pytest.fixture

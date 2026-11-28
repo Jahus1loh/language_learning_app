@@ -1,0 +1,21 @@
+{% for s in statuses %}
+<section class="card unit{% if not s.unlocked %} is-locked{% endif %}">
+    {% include '_unit_header.html' %}
+    <progress class="unit-progress" value="{{ s.done }}" max="{{ s.unit.lessons|length or 1 }}"
+              aria-label="Lessons completed"></progress>
+    <p class="unit-text">{{ s.done }} of {{ s.unit.lessons|length }} lessons completed</p>
+    {% if s.unlocked %}
+    {% for lesson in s.unit.lessons %}
+    {% set result = completed.get(lesson.id) %}
+    <a class="lesson" href="{{ lesson_url(lesson) }}">
+        <span><strong>{{ lesson.title }}</strong><small class="lesson-type">{{ type_title(lesson) }}</small></span>
+        <span>{% if result %}✓ Done · best {{ result.best_score }}/{{ result.total }}{% else %}Start{% endif %}</span>
+    </a>
+    {% endfor %}
+    {% else %}
+    <p class="unit-text">Pass the previous unit's test to unlock these lessons.</p>
+    {% endif %}
+</section>
+{% else %}
+<p>No units yet. Add a unit folder to <code>content/units/</code>.</p>
+{% endfor %}

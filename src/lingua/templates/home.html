@@ -1,17 +1,23 @@
 {% extends 'base.html' %}
 
-{% block title %}Home{% endblock %}
+{% block title %}{{ 'Test' if tab == 'test' else 'Learn' }}{% endblock %}
 
 {% block content %}
 <div class="page">
     <h1>Hello, {{ session['username'] }}!</h1>
-    {% for m in modules %}
-    <a class="lesson" href="{{ url_for(m.bp.name + '.index') }}">
-        <strong>{{ m.TITLE }}</strong><span>{{ counts[m.TYPE] }} lessons</span>
-    </a>
+    {% for message in get_flashed_messages() %}
+    <p class="msg msg-error" role="alert">
+        <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#lock"></use></svg>
+        {{ message }}
+    </p>
     {% endfor %}
+    <nav class="tabs" aria-label="Course sections">
+        <a href="{{ url_for('main.home', tab='learn') }}"{% if tab == 'learn' %} aria-current="page"{% endif %}>Learn</a>
+        <a href="{{ url_for('main.home', tab='test') }}"{% if tab == 'test' %} aria-current="page"{% endif %}>Test</a>
+    </nav>
+    {% include '_learn_tab.html' if tab == 'learn' else '_test_tab.html' %}
     {% for error in errors %}
-    <p class="msg msg-error" role="alert">{{ error }}</p>
+    <p class="notice">Skipped content file: {{ error }}</p>
     {% endfor %}
 </div>
 {% endblock %}

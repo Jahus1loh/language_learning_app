@@ -1,0 +1,12 @@
+<header class="unit-head">
+    <div>
+        <span class="badge">{{ s.unit.level }}</span>
+        <h2>{{ s.unit.title }}</h2>
+        {% if s.unit.description %}<p class="unit-text">{{ s.unit.description }}</p>{% endif %}
+    </div>
+    {% if not s.unlocked %}
+    <svg class="icon unit-state" aria-label="Locked" role="img"><use href="{{ url_for('static', filename='icons.svg') }}#lock"></use></svg>
+    {% elif s.passed %}
+    <svg class="icon unit-state is-passed" aria-label="Passed" role="img"><use href="{{ url_for('static', filename='icons.svg') }}#check-circle"></use></svg>
+    {% endif %}
+</header>

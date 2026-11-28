@@ -15,15 +15,15 @@
             <div class="navbar-inner">
                 <a href="{{ url_for('main.home') }}" class="navbar-title">Lingua</a>
                 <nav class="navbar-links" aria-label="Main">
-                    <a href="{{ url_for('main.home') }}"{% if request.endpoint == 'main.home' %} aria-current="page"{% endif %}>
-                        <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#home"></use></svg>
-                        Home
+                    {% set on_home = request.endpoint == 'main.home' %}
+                    <a href="{{ url_for('main.home', tab='learn') }}"{% if on_home and request.args.get('tab', 'learn') != 'test' %} aria-current="page"{% endif %}>
+                        <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#book-open"></use></svg>
+                        Learn
                     </a>
-                    {% for m in modules %}
-                    <a href="{{ url_for(m.bp.name + '.index') }}"{% if request.blueprint == m.bp.name %} aria-current="page"{% endif %}>
-                        {{ m.TITLE }}
+                    <a href="{{ url_for('main.home', tab='test') }}"{% if on_home and request.args.get('tab') == 'test' %} aria-current="page"{% endif %}>
+                        <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#academic-cap"></use></svg>
+                        Test
                     </a>
-                    {% endfor %}
                     <a href="{{ url_for('auth.profile') }}"{% if request.endpoint == 'auth.profile' %} aria-current="page"{% endif %}>
                         <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#user-circle"></use></svg>
                         Profile

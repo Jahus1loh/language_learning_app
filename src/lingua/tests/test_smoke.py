@@ -1,4 +1,4 @@
-LESSON_PAGES = ["/home", "/flashcards/", "/flashcards/food-a2", "/reading/", "/reading/market-b1"]
+LESSON_PAGES = ["/home", "/home?tab=test", "/flashcards/food-a2", "/reading/market-b1"]
 
 
 def test_pages_load_when_logged_in(logged_in_client):

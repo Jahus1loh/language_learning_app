@@ -1,19 +1,8 @@
-import json
-
 from src.lingua.content import ContentStore
+from src.lingua.tests.builders import gap_test, vocab_lesson, write_unit
 
-VOCAB = {"type": "vocabulary", "id": "v1", "title": "Words", "order": 1,
-         "cards": [{"id": "c1", "front": "dog", "back": "pies"}]}
-TEST = {"type": "test", "id": "t1", "title": "Test",
-        "questions": [{"id": "q1", "kind": "gap", "sentence": "I ___ tea.", "answer": "drink"}]}
-
-
-def write_unit(root, folder, order, files):
-    unit_dir = root / "units" / folder
-    unit_dir.mkdir(parents=True)
-    unit = {"id": folder, "title": folder, "level": "A2", "order": order}
-    for name, data in {"unit.json": unit, **files}.items():
-        (unit_dir / name).write_text(json.dumps(data), encoding="utf-8")
+VOCAB = vocab_lesson("v1")
+TEST = gap_test("t1")
 
 
 def test_loads_unit_with_lessons_and_test(tmp_path):

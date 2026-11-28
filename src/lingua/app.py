@@ -3,6 +3,7 @@ from flask import Flask
 from src.lingua import events, modules
 from src.lingua.config.config import Config
 from src.lingua.content import ContentStore
+from src.lingua.course.access import init_access
 from src.lingua.database.db import init_db
 from src.lingua.extensions import init_extensions
 from src.lingua.routes import auth, errors, main
@@ -30,6 +31,7 @@ def init_services(app):
     init_extensions(app)
     init_db(app)
     init_security(app)
+    init_access(app)
 
 
 def register_blueprints(app):

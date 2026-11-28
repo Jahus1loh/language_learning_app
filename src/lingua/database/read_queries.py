@@ -1,31 +1,10 @@
+"""Loads SQL statements from the sql_queries folder by file name."""
+from functools import cache
 from pathlib import Path
 
-
-def read_account_exists():
-    with (
-        Path(__file__).parent.joinpath("sql_queries", "account_exists.sql").open() as f
-    ):
-        sql = f.read()
-    return sql
+QUERIES_DIR = Path(__file__).with_name("sql_queries")
 
 
-def read_insert_user():
-    with Path(__file__).parent.joinpath("sql_queries", "insert_user.sql").open() as f:
-        sql = (
-            f.read()
-        )
-    return sql
-
-
-def read_select_user():
-    with Path(__file__).parent.joinpath("sql_queries", "select_user.sql").open() as f:
-        sql = f.read()
-    return sql
-
-
-def read_select_user_by_id():
-    with Path(__file__).parent.joinpath(
-        "sql_queries", "select_user_by_id.sql"
-    ).open() as f:
-        sql = f.read()
-    return sql
+@cache
+def read_query(name):
+    return QUERIES_DIR.joinpath(f"{name}.sql").read_text(encoding="utf-8")

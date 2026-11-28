@@ -1,24 +1,21 @@
-import pytest
-
-from src.lingua.app import create_app
+LESSON_PAGES = ["/home", "/flashcards/", "/flashcards/food-a2", "/reading/", "/reading/market-b1"]
 
 
-@pytest.fixture
-def client(tmp_path):
-    app = create_app()
-    app.config.update(TESTING=True, DATA_DIR=tmp_path)
-    return app.test_client()
+def test_pages_load_when_logged_in(logged_in_client):
+    for url in LESSON_PAGES:
+        assert logged_in_client.get(url).status_code == 200, url
 
 
-def test_pages_load(client):
-    for url in ["/", "/flashcards/", "/flashcards/food-a2", "/reading/", "/reading/market-b1"]:
-        assert client.get(url).status_code == 200
+def test_pages_redirect_anonymous_users_to_login(client):
+    for url in LESSON_PAGES:
+        response = client.get(url)
+        assert response.status_code == 302 and response.location == "/", url
 
 
-def test_reading_scores_answers(client):
-    r = client.post("/reading/market-b1", data={"q1": 1, "q2": 2, "q3": 0})
-    assert b"3 of 3" in r.data
+def test_reading_scores_answers(logged_in_client):
+    response = logged_in_client.post("/reading/market-b1", data={"q1": 1, "q2": 2, "q3": 0})
+    assert b"3 of 3" in response.data
 
 
-def test_unknown_lesson_is_404(client):
-    assert client.get("/reading/nope").status_code == 404
+def test_unknown_lesson_is_404(logged_in_client):
+    assert logged_in_client.get("/reading/nope").status_code == 404

@@ -9,39 +9,30 @@ from src.lingua.routes import auth, errors, main
 from src.lingua.security import init_security
 
 
-def create_app(content_dir=None):
+def create_app(content_dir=None, overrides=None):
     app = Flask(__name__)
     app.config.from_object(Config)
-
+    app.config.update(overrides or {})
     validate_config(app)
-
-    init_extensions(app)
-    init_db(app)
-    init_security(app)
-
-    store = ContentStore(content_dir or Config.CONTENT_DIR)
-
-    app.extensions["store"] = store
-
+    init_services(app)
+    app.extensions["store"] = ContentStore(content_dir or Config.CONTENT_DIR)
     register_blueprints(app)
-
     return app
 
 
 def validate_config(app):
     secret_key = app.config["SECRET_KEY"]
-
     if len(secret_key) < 32 or secret_key.startswith("replace-this"):
-        raise SystemExit(
-            "Set SECRET_KEY in the .env file to a long random string first!"
-        )
+        raise SystemExit("Set SECRET_KEY in the .env file to a long random string first!")
+
+
+def init_services(app):
+    init_extensions(app)
+    init_db(app)
+    init_security(app)
 
 
 def register_blueprints(app):
-    app.register_blueprint(main.bp)
-    app.register_blueprint(events.bp)
-    app.register_blueprint(auth.bp)
+    for blueprint in (main.bp, events.bp, auth.bp, *(m.bp for m in modules.REGISTRY)):
+        app.register_blueprint(blueprint)
     errors.register_error_handlers(app)
-
-    for module in modules.REGISTRY:
-        app.register_blueprint(module.bp)

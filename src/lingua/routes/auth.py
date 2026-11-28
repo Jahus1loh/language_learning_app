@@ -1,4 +1,13 @@
-from flask import Blueprint, flash, redirect, render_template, request, session, url_for
+from flask import (
+    Blueprint,
+    current_app,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
 from werkzeug.security import check_password_hash
 
 from src.lingua.validators import login_required, validate_registration
@@ -19,6 +28,10 @@ LOGIN_FIELDS = ("username", "password")
 EXISTS_MSG = "An account with that username or email already exists!"
 SUCCESS_MSG = "You have successfully registered! You can now log in."
 BAD_LOGIN_MSG = "Incorrect username or password!"
+
+
+def login_rate_limit():
+    return current_app.config["LOGIN_RATE_LIMIT"]
 
 
 def _show_login(msg=""):
@@ -57,7 +70,7 @@ def _login_post():
 
 
 @bp.route("/", methods=["GET", "POST"])
-@limiter.limit("5 per minute", methods=["POST"])
+@limiter.limit(login_rate_limit, methods=["POST"])
 def login():
     if "loggedin" in session:
         return redirect(url_for("main.index"))
@@ -116,7 +129,7 @@ def _register_post():
 
 
 @bp.route("/register", methods=["GET", "POST"])
-@limiter.limit("5 per minute", methods=["POST"])
+@limiter.limit(login_rate_limit, methods=["POST"])
 def register():
     if "loggedin" in session:
         return redirect(url_for("main.home"))

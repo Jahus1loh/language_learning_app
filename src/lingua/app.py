@@ -19,7 +19,7 @@ def create_app(content_dir=None):
     init_db(app)
     init_security(app)
 
-    store = ContentStore(content_dir or Config.ROOT / "content")
+    store = ContentStore(content_dir or Config.CONTENT_DIR)
 
     app.extensions["store"] = store
 

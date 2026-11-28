@@ -3,7 +3,7 @@ from flask import Flask
 from src.lingua import events, modules
 from src.lingua.config.config import Config
 from src.lingua.content import ContentStore
-from src.lingua.database.db import init_db, test_db
+from src.lingua.database.db import init_db
 from src.lingua.extensions import init_extensions
 from src.lingua.routes import auth, errors, main
 from src.lingua.security import init_security

@@ -55,6 +55,7 @@ def _authenticate(username, password):
 
 def _start_session(account):
     session.clear()
+    session.permanent = True
     session["loggedin"] = True
     session["id"] = account["id"]
     session["username"] = account["username"]
@@ -73,7 +74,7 @@ def _login_post():
 @limiter.limit(login_rate_limit, methods=["POST"])
 def login():
     if "loggedin" in session:
-        return redirect(url_for("main.index"))
+        return redirect(url_for("main.home"))
     if request.method == "POST":
         return _login_post()
     return _show_login()
@@ -151,5 +152,5 @@ def profile():
     account = get_account_by_id(session["id"])
     if account is None:
         session.clear()
-        return redirect(url_for("login"))
+        return redirect(url_for("auth.login"))
     return render_template("profile.html", account=account)

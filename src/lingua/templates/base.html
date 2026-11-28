@@ -6,7 +6,7 @@
         <title>{% block title %}Lingua{% endblock %}</title>
         <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-        <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+        <script src="{{ url_for('static', filename='scripts.js') }}" defer></script>
     </head>
     <body>
         {% if 'loggedin' in session %}

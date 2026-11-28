@@ -16,3 +16,6 @@ host = "127.0.0.1"
 port = 3306
 user = "root"
 name = "pythonlogin"
+
+[course]
+pass_threshold = 0.8  # share of correct answers needed to pass a unit test

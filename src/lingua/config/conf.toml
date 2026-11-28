@@ -1,0 +1,18 @@
+# Non-secret application settings.
+# Secrets (SECRET_KEY, DB_PASSWORD) live in the .env file in the project root.
+
+[app]
+content_dir = "content"
+data_dir = "data"
+session_lifetime_minutes = 120
+secure_cookies = false  # set to true when served over HTTPS
+
+[security]
+password_hash_method = "scrypt:32768:8:3"
+login_rate_limit = "5 per minute"
+
+[db]
+host = "127.0.0.1"
+port = 3306
+user = "root"
+name = "pythonlogin"

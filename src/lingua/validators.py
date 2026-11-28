@@ -1,5 +1,6 @@
 import re
 from functools import wraps
+
 from flask import redirect, session, url_for
 
 USERNAME_RE = re.compile(r"[A-Za-z0-9]{3,20}")

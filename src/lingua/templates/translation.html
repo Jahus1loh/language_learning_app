@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<div class="page page-narrow">
+    {% include "_lesson_top.html" %}
+    <p class="unit-text">{{ lesson.intro or 'Translate each sentence into English.' }}</p>
+    {% include '_result.html' %}
+    <form method="post" data-lesson="{{ lesson.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% set input_class = 'is-wide' %}
+        {% for item in lesson['items'] %}
+        <div class="question" data-item="{{ item.id }}">
+            <label class="source-text" for="{{ item.id }}" lang="pl">{{ item.source }}</label>
+            {% include '_answer_input.html' %}
+            {% include '_mark.html' %}
+        </div>
+        {% endfor %}
+        {% if not result %}<button type="submit" class="btn">Check answers</button>{% endif %}
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='item-timer.js') }}"></script>{% endblock %}

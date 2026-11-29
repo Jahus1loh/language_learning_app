@@ -655,6 +655,12 @@ a.btn {
     white-space: nowrap;
 }
 
+/* Translation */
+.source-text {
+    display: block;
+    font: 1.0625rem/1.5 Georgia, serif;
+}
+
 /* Flashcards */
 .flashcard {
     display: flex;

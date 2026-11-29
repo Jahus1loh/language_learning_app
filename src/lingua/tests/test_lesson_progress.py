@@ -59,3 +59,11 @@ def test_ordering_needs_unit_one_passed_then_grades(logged_in_client, progress):
     progress.save_test_attempt(1, "a2-everyday-life", 10, 10, True)
     answers = {"o1": "have you ever been to spain", "o6": "When the bus arrived, we were waiting"}
     assert b"2 of 6" in logged_in_client.post(url, data=answers).data
+
+
+def test_translation_accepts_listed_variants(logged_in_client, progress):
+    progress.save_test_attempt(1, "a2-everyday-life", 10, 10, True)
+    answers = {"t2": "when is breakfast", "t5": "I would like to check out", "t1": "I have room"}
+    response = logged_in_client.post("/translation/hotel-translation-b1", data=answers)
+    assert b"2 of 5" in response.data
+    assert progress.lesson_results(1)["hotel-translation-b1"]["best_score"] == 2

@@ -36,3 +36,10 @@ def test_invalid_username_is_rejected(client):
 
 def test_logged_in_user_skips_login_page(logged_in_client):
     assert logged_in_client.get("/").location == "/home"
+
+
+def test_profile_shows_course_progress(logged_in_client, progress):
+    progress.save_lesson_result(1, "food-a2", 6, 6)
+    progress.save_test_attempt(1, "a2-everyday-life", 6, 10, False)
+    page = logged_in_client.get("/profile").data.decode()
+    assert "1 / 15" in page and "0 / 3" in page and "6/10" in page

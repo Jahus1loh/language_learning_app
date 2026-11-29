@@ -10,6 +10,8 @@ from flask import (
 )
 from werkzeug.security import check_password_hash
 
+from src.lingua.course.access import current_statuses
+from src.lingua.course.unlocking import course_summary
 from src.lingua.validators import login_required, validate_registration
 
 from ..database.accounts import (
@@ -153,4 +155,6 @@ def profile():
     if account is None:
         session.clear()
         return redirect(url_for("auth.login"))
-    return render_template("profile.html", account=account)
+    statuses = current_statuses()
+    return render_template("profile.html", account=account, statuses=statuses,
+                           summary=course_summary(statuses))

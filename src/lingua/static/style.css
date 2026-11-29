@@ -675,6 +675,55 @@ a.btn {
     border-left: 4px solid var(--error-text);
 }
 
+/* Profile progress */
+.progress-card {
+    margin-top: 1.5rem;
+}
+
+.progress-card h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+}
+
+.stats dt {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.stats dd {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.results {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+}
+
+.results th, .results td {
+    padding: 0.625rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--field-border);
+}
+
+.results thead th {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
 /* Flashcards */
 .flashcard {
     display: flex;

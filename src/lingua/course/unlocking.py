@@ -40,3 +40,15 @@ def course_status(units, progress):
 
 def status_of(statuses, unit_id):
     return next((status for status in statuses if status["unit"]["id"] == unit_id), None)
+
+
+def current_unit(statuses):
+    """The first unlocked unit whose test is not passed yet (None when all passed)."""
+    return next((s["unit"] for s in statuses if s["unlocked"] and not s["passed"]), None)
+
+
+def course_summary(statuses):
+    return {"units_passed": sum(s["passed"] for s in statuses), "units_total": len(statuses),
+            "lessons_done": sum(s["done"] for s in statuses),
+            "lessons_total": sum(len(s["unit"]["lessons"]) for s in statuses),
+            "current_unit": current_unit(statuses)}

@@ -1,4 +1,9 @@
-from src.lingua.course.unlocking import LearnerProgress, course_status, status_of
+from src.lingua.course.unlocking import (
+    LearnerProgress,
+    course_status,
+    course_summary,
+    status_of,
+)
 
 UNITS = [
     {"id": "u1", "lessons": [{"id": "l1"}, {"id": "l2"}], "test": {"id": "t1"}},
@@ -26,3 +31,9 @@ def test_test_opens_after_all_lessons():
 def test_passing_a_test_unlocks_next_unit():
     second = status_of(statuses(lessons=["l1", "l2"], passed_units=["u1"]), "u2")
     assert second["unlocked"] and second["done"] == 0
+
+
+def test_summary_counts_progress_and_current_unit():
+    summary = course_summary(statuses(lessons=["l1", "l2"], passed_units=["u1"]))
+    assert summary["units_passed"] == 1 and summary["lessons_done"] == 2
+    assert summary["lessons_total"] == 3 and summary["current_unit"]["id"] == "u2"

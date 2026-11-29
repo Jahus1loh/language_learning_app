@@ -1,0 +1,8 @@
+{% set parts = item.sentence.split('___', 1) %}
+<div class="question" data-item="{{ item.id }}">
+    <label class="gap-sentence" for="{{ item.id }}">
+        {{ parts[0] }}{% include '_answer_input.html' %}{{ parts[1] if parts|length > 1 }}
+    </label>
+    {% if item.hint and not result %}<small class="field-hint">Hint: {{ item.hint }}</small>{% endif %}
+    {% include '_mark.html' %}
+</div>

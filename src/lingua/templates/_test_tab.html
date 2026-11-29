@@ -9,6 +9,11 @@
         {% else %}Ready: {{ s.unit.test.questions|length }} questions.
         {% endif %}
     </p>
+    {% if s.test_unlocked %}
+    <a class="btn{{ ' btn-secondary' if s.passed }} test-start" href="{{ url_for('unit_test.take', unit_id=s.unit.id) }}">
+        {{ 'Retake test' if s.result else 'Take the test' }}
+    </a>
+    {% endif %}
 </section>
 {% else %}
 <p>No unit tests yet.</p>

@@ -661,6 +661,20 @@ a.btn {
     font: 1.0625rem/1.5 Georgia, serif;
 }
 
+/* Unit tests */
+.test-start {
+    width: auto;
+    padding: 0 1.25rem;
+}
+
+.result.is-passed {
+    border-left: 4px solid var(--success-text);
+}
+
+.result.is-failed {
+    border-left: 4px solid var(--error-text);
+}
+
 /* Flashcards */
 .flashcard {
     display: flex;

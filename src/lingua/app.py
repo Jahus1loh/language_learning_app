@@ -6,7 +6,7 @@ from src.lingua.content import ContentStore
 from src.lingua.course.access import init_access
 from src.lingua.database.db import init_db
 from src.lingua.extensions import init_extensions
-from src.lingua.routes import auth, errors, main
+from src.lingua.routes import auth, errors, main, unit_test
 from src.lingua.security import init_security
 
 
@@ -35,6 +35,7 @@ def init_services(app):
 
 
 def register_blueprints(app):
-    for blueprint in (main.bp, events.bp, auth.bp, *(m.bp for m in modules.REGISTRY)):
+    blueprints = (main.bp, events.bp, auth.bp, unit_test.bp, *(m.bp for m in modules.REGISTRY))
+    for blueprint in blueprints:
         app.register_blueprint(blueprint)
     errors.register_error_handlers(app)

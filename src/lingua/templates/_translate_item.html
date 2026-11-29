@@ -1,0 +1,6 @@
+{% set input_class = 'is-wide' %}
+<div class="question" data-item="{{ item.id }}">
+    <label class="source-text" for="{{ item.id }}" lang="pl">{{ item.source }}</label>
+    {% include '_answer_input.html' %}
+    {% include '_mark.html' %}
+</div>

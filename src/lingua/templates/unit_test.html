@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ test.title }}{% endblock %}
+{% block content %}
+<div class="page page-narrow">
+    <a class="back" href="{{ url_for('main.home', tab='test') }}">← Back to tests</a>
+    <h1>{{ test.title }}</h1>
+    <p class="unit-text">{{ unit.title }} · {{ unit.level }} · {{ test.questions|length }} questions ·
+        {{ pass_percent }}% to pass</p>
+    {% include '_test_result.html' %}
+    <form method="post" data-lesson="{{ test.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for item in test.questions %}
+        {% set q = item %}
+        {% include {'choice': '_choice_question.html', 'gap': '_gap_item.html',
+                    'order': '_order_item.html', 'translate': '_translate_item.html'}[item.kind] %}
+        {% endfor %}
+        {% if not result %}<button type="submit" class="btn">Submit test</button>{% endif %}
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='item-timer.js') }}"></script>
+<script src="{{ url_for('static', filename='ordering.js') }}"></script>
+{% endblock %}

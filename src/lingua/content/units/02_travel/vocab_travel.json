@@ -1,0 +1,13 @@
+{
+  "type": "vocabulary", "id": "travel-words-b1", "title": "Travel words", "level": "B1", "order": 1,
+  "cards": [
+    {"id": "t1", "front": "boarding pass", "back": "karta pokładowa", "example": "Please have your boarding pass ready."},
+    {"id": "t2", "front": "delay", "back": "opóźnienie", "example": "There is a two-hour delay on our flight."},
+    {"id": "t3", "front": "luggage", "back": "bagaż", "example": "How much luggage are you taking?"},
+    {"id": "t4", "front": "return ticket", "back": "bilet powrotny", "example": "A return ticket to Gdańsk, please."},
+    {"id": "t5", "front": "sightseeing", "back": "zwiedzanie", "example": "We spent the afternoon sightseeing."},
+    {"id": "t6", "front": "accommodation", "back": "zakwaterowanie", "example": "Accommodation in the city centre is expensive."},
+    {"id": "t7", "front": "to miss (a train)", "back": "spóźnić się (na pociąg)", "example": "Hurry up or we'll miss the train!"},
+    {"id": "t8", "front": "abroad", "back": "za granicą", "example": "Have you ever worked abroad?"}
+  ]
+}

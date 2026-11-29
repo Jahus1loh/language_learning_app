@@ -1,0 +1,14 @@
+{
+  "type": "grammar", "id": "present-perfect-b1", "title": "Present perfect or past simple?", "order": 2,
+  "rule": "Use the present perfect (have/has + past participle) for experiences and recent events when we don't say when they happened. It often goes with ever, never, already, yet and just: I've been to Italy twice. Have you ever tried sushi?\n\nUse the past simple when we say or ask when something happened (yesterday, last year, in 2019, two days ago): I went to Italy last summer. When did you arrive?",
+  "examples": ["She has never flown before.", "We visited Prague in 2022.", "Have you booked the hotel yet?"],
+  "items": [
+    {"id": "g1", "sentence": "I ___ to Portugal. (never / be)", "answer": "have never been", "answers": ["have never been", "'ve never been"]},
+    {"id": "g2", "sentence": "We ___ Rome last year. (visit)", "answer": "visited"},
+    {"id": "g3", "sentence": "Have you ever ___ Thai food? (try)", "answer": "tried"},
+    {"id": "g4", "sentence": "They ___ at the hotel two hours ago. (arrive)", "answer": "arrived"},
+    {"id": "g5", "sentence": "She has already ___ her suitcase. (pack)", "answer": "packed"},
+    {"id": "g6", "sentence": "I ___ my passport yesterday! (lose)", "answer": "lost"},
+    {"id": "g7", "sentence": "Has the train ___ yet? (leave)", "answer": "left"}
+  ]
+}

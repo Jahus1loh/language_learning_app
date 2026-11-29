@@ -1,0 +1,10 @@
+{
+  "type": "reading", "id": "remote-work-b2", "title": "Is remote work here to stay?", "level": "B2", "order": 4,
+  "text": "Since 2020, millions of office workers have discovered that much of their job can be done from a kitchen table. For many, the benefits are obvious: no commute, more time with family and the freedom to organise the day around their own rhythms. Surveys suggest that a large majority of people who have worked remotely would like to continue doing so at least part of the time.\n\nHowever, remote work is not without its critics. Some managers argue that creativity suffers when colleagues no longer meet by chance in corridors or over coffee. Younger employees, in particular, may miss out on learning by watching more experienced colleagues, and some report feeling isolated.\n\nAs a result, many companies have settled on a compromise. The so-called hybrid model, in which staff spend two or three days a week in the office, aims to combine the flexibility of home working with the social benefits of a shared workplace. Whether it will prove to be the best of both worlds or simply a temporary solution remains to be seen.",
+  "questions": [
+    {"id": "q1", "prompt": "According to the text, what is one obvious benefit of remote work?", "options": ["Higher salaries", "No travelling to work", "Better offices", "More meetings"], "answer": 1},
+    {"id": "q2", "prompt": "Why do some managers criticise remote work?", "options": ["It costs more", "Creativity may suffer without chance meetings", "Employees work too many hours", "Internet connections are poor"], "answer": 1},
+    {"id": "q3", "prompt": "Who may lose out most, according to the text?", "options": ["Senior managers", "Younger employees", "Parents", "Company owners"], "answer": 1},
+    {"id": "q4", "prompt": "What is the writer's view of the hybrid model?", "options": ["Clearly enthusiastic", "Strongly against it", "Not yet sure how it will work out", "Says it has already failed"], "answer": 2}
+  ]
+}

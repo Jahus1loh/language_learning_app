@@ -1,0 +1,13 @@
+{
+  "type": "vocabulary", "id": "work-words-b2", "title": "Work and careers", "level": "B2", "order": 1,
+  "cards": [
+    {"id": "w1", "front": "deadline", "back": "termin (ostateczny)", "example": "We have to meet the deadline by Friday."},
+    {"id": "w2", "front": "to apply for a job", "back": "ubiegać się o pracę", "example": "She applied for a job at a bank."},
+    {"id": "w3", "front": "salary", "back": "pensja", "example": "The salary is good, but the hours are long."},
+    {"id": "w4", "front": "promotion", "back": "awans", "example": "He got a promotion after two years."},
+    {"id": "w5", "front": "to be in charge of", "back": "kierować, odpowiadać za", "example": "Who is in charge of the project?"},
+    {"id": "w6", "front": "workload", "back": "obciążenie pracą", "example": "My workload has doubled this month."},
+    {"id": "w7", "front": "to resign", "back": "zrezygnować (z pracy)", "example": "She resigned to start her own company."},
+    {"id": "w8", "front": "flexible hours", "back": "elastyczne godziny pracy", "example": "Flexible hours help working parents a lot."}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "matching", "id": "work-collocations-b2", "title": "Collocations at work", "order": 3,
+  "intro": "Match each collocation with its Polish meaning.",
+  "pairs": [
+    {"id": "m1", "left": "meet a deadline", "right": "dotrzymać terminu"},
+    {"id": "m2", "left": "make a decision", "right": "podjąć decyzję"},
+    {"id": "m3", "left": "do overtime", "right": "pracować w nadgodzinach"},
+    {"id": "m4", "left": "take responsibility", "right": "wziąć odpowiedzialność"},
+    {"id": "m5", "left": "run a business", "right": "prowadzić firmę"},
+    {"id": "m6", "left": "attend a meeting", "right": "uczestniczyć w spotkaniu"}
+  ]
+}

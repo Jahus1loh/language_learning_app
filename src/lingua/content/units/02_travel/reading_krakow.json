@@ -1,0 +1,10 @@
+{
+  "type": "reading", "id": "krakow-trip-b1", "title": "A weekend in Kraków", "level": "B1", "order": 5,
+  "text": "Last spring, Tom and his sister Kate finally visited Kraków. They had wanted to go for years, but something had always got in the way. This time they booked cheap flights three months in advance and found a small apartment in Kazimierz, the old Jewish district.\n\nOn the first day it rained heavily, so they spent the morning in the underground museum beneath the Main Square. In the afternoon the sun came out and they walked up to Wawel Castle. Kate, who loves history, wanted to stay until closing time, while Tom was more interested in finding somewhere to eat.\n\nTheir journey home was less relaxing. Their flight was delayed by four hours, and they only got back to London after midnight. Even so, they both agree it was the best weekend they've had in a long time, and they're already planning their next visit.",
+  "questions": [
+    {"id": "q1", "prompt": "Why hadn't they visited Kraków before?", "options": ["It was too expensive", "Something always stopped them", "They didn't like travelling", "Kate was ill"], "answer": 1},
+    {"id": "q2", "prompt": "Where did they stay?", "options": ["In a hotel on the Main Square", "In an apartment in Kazimierz", "With friends", "Near Wawel Castle"], "answer": 1},
+    {"id": "q3", "prompt": "What did they do while it was raining?", "options": ["They stayed in the apartment", "They visited Wawel Castle", "They went to an underground museum", "They went shopping"], "answer": 2},
+    {"id": "q4", "prompt": "How do they feel about the trip now?", "options": ["Disappointed because of the delay", "It was their best weekend in a long time", "Tired and bored", "They never want to go back"], "answer": 1}
+  ]
+}

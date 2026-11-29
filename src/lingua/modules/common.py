@@ -1,4 +1,6 @@
 """Helpers shared by every learning module."""
+import random
+
 from flask import abort, render_template, request, session
 
 from src.lingua import events
@@ -28,6 +30,11 @@ def grade_and_record(lesson, items, answers):
     score = sum(marks.values())
     record_lesson(lesson, score, len(items))
     return {"marks": marks, "answers": answers, "score": score, "total": len(items)}
+
+
+def seeded_shuffle(values, seed):
+    """Shuffle in an order that is the same every time for the same seed."""
+    return random.Random(seed).sample(list(values), len(values))
 
 
 def form_lesson_views(bp, kind, template, context=lambda lesson: {}):

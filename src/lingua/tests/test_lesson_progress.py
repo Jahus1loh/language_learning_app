@@ -51,3 +51,11 @@ def test_matching_choices_are_shuffled_the_same_way_each_time():
     lesson = {"id": "x", "pairs": [{"right": word} for word in "abcdefgh"]}
     first = shuffled_choices(lesson)["choices"]
     assert first == shuffled_choices(lesson)["choices"] and sorted(first) == list("abcdefgh")
+
+
+def test_ordering_needs_unit_one_passed_then_grades(logged_in_client, progress):
+    url = "/ordering/travel-questions-b1"
+    assert logged_in_client.get(url).location == "/home"
+    progress.save_test_attempt(1, "a2-everyday-life", 10, 10, True)
+    answers = {"o1": "have you ever been to spain", "o6": "When the bus arrived, we were waiting"}
+    assert b"2 of 6" in logged_in_client.post(url, data=answers).data

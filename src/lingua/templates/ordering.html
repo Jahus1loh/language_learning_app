@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<div class="page page-narrow">
+    {% include "_lesson_top.html" %}
+    <p class="unit-text">{{ lesson.intro or 'Click the words in the right order, or type the sentence.' }}</p>
+    {% include '_result.html' %}
+    <form method="post" data-lesson="{{ lesson.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% set input_class = 'is-wide' %}
+        {% for item in lesson['items'] %}
+        <div class="question" data-item="{{ item.id }}">
+            {% if not result %}
+            <div class="chips" data-words="{{ item.id }}">
+                {% for word in scrambled[item.id] %}<button type="button" class="chip">{{ word }}</button>{% endfor %}
+                <button type="button" class="chip chip-clear" aria-label="Clear sentence {{ loop.index }}">Clear</button>
+            </div>
+            {% endif %}
+            <label class="visually-hidden" for="{{ item.id }}">Sentence {{ loop.index }}</label>
+            {% include '_answer_input.html' %}
+            {% include '_mark.html' %}
+        </div>
+        {% endfor %}
+        {% if not result %}<button type="submit" class="btn">Check answers</button>{% endif %}
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='item-timer.js') }}"></script>
+<script src="{{ url_for('static', filename='ordering.js') }}"></script>
+{% endblock %}

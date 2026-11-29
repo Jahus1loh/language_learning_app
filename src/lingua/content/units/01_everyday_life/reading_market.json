@@ -1,5 +1,5 @@
 {
-  "type": "reading", "id": "market-b1", "title": "Saturday at the market", "level": "A2", "order": 4,
+  "type": "reading", "id": "market-b1", "title": "Saturday at the market", "level": "A2", "order": 3,
   "text": "Every Saturday, Anna goes to the market near her flat. She likes to arrive early, because the vegetables are fresher and there are fewer people.\n\nLast week she wanted to make soup, so she bought carrots, onions and a large pumpkin. The seller, Mr Nowak, gave her some parsley for free. 'You are my best customer,' he said with a smile.\n\nAfter shopping, Anna met a friend for coffee. They talked for an hour and then walked home together.",
   "questions": [
     {"id": "q1", "prompt": "Why does Anna arrive early?", "options": ["The market closes soon", "The vegetables are fresher", "She meets a friend", "It is cheaper"], "answer": 1},

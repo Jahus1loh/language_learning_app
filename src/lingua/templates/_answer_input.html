@@ -1,0 +1,3 @@
+<input class="answer-input" type="text" id="{{ item.id }}" name="{{ item.id }}"
+       autocomplete="off" autocapitalize="none" spellcheck="false"
+       value="{{ result.answers.get(item.id, '') if result }}" {{ 'disabled' if result }} required>

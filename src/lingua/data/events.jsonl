@@ -3,3 +3,15 @@
 {"deck": "food-a2", "card": "f6", "known": false, "ms": 3398, "t": 1793471669.015237, "kind": "card_answered"}
 {"deck": "food-a2", "card": "f4", "known": true, "ms": 1948, "t": 1793471670.9654222, "kind": "card_answered"}
 {"deck": "food-a2", "card": "f1", "known": false, "ms": 8342, "account_id": 4, "t": 1795887550.1333618, "kind": "card_answered"}
+{"deck": "food-a2", "card": "f2", "known": true, "ms": 5780, "account_id": 4, "t": 1795910590.076117, "kind": "card_answered"}
+{"deck": "food-a2", "card": "f4", "known": true, "ms": 2273, "account_id": 4, "t": 1795910592.346698, "kind": "card_answered"}
+{"deck": "food-a2", "card": "f6", "known": true, "ms": 2677, "account_id": 4, "t": 1795910595.026182, "kind": "card_answered"}
+{"deck": "food-a2", "card": "f3", "known": true, "ms": 1865, "account_id": 4, "t": 1795910596.894728, "kind": "card_answered"}
+{"deck": "food-a2", "card": "f5", "known": true, "ms": 1665, "account_id": 4, "t": 1795910598.555851, "kind": "card_answered"}
+{"deck": "food-a2", "card": "f1", "known": true, "ms": 2166, "account_id": 4, "t": 1795910600.725225, "kind": "card_answered"}
+{"lesson": "food-a2", "score": 6, "total": 6, "account_id": 4, "t": 1795910600.740368, "kind": "lesson_completed"}
+{"lesson": "market-b1", "item": "q1", "ms": 11471, "account_id": 4, "t": 1795910615.476535, "kind": "item_answered"}
+{"lesson": "some-any-a2", "score": 1, "total": 6, "account_id": 1, "t": 1795910620.892737, "kind": "lesson_completed"}
+{"lesson": "market-b1", "item": "q2", "ms": 12217, "account_id": 4, "t": 1795910627.692559, "kind": "item_answered"}
+{"lesson": "market-b1", "item": "q3", "ms": 8534, "account_id": 4, "t": 1795910636.22694, "kind": "item_answered"}
+{"lesson": "market-b1", "score": 3, "total": 3, "account_id": 4, "t": 1795910637.681272, "kind": "lesson_completed"}

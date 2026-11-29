@@ -1,11 +1,13 @@
 """Helpers shared by every learning module."""
-from flask import abort, session
+from flask import abort, render_template, request, session
 
 from src.lingua import events
 from src.lingua.content import store
 from src.lingua.course.access import ensure_lesson_open
 from src.lingua.course.grading import grade
+from src.lingua.course.schema import SCHEMA
 from src.lingua.database import progress
+from src.lingua.validators import login_required
 
 
 def open_lesson(kind, lesson_id):
@@ -26,3 +28,19 @@ def grade_and_record(lesson, items, answers):
     score = sum(marks.values())
     record_lesson(lesson, score, len(items))
     return {"marks": marks, "answers": answers, "score": score, "total": len(items)}
+
+
+def form_lesson_views(bp, kind, template):
+    """Add the two views of a lesson answered in one form: show it, grade it."""
+    items_field = SCHEMA[kind][0]
+
+    def show(lesson_id):
+        return render_template(template, lesson=open_lesson(kind, lesson_id), result=None)
+
+    def submit(lesson_id):
+        lesson = open_lesson(kind, lesson_id)
+        result = grade_and_record(lesson, lesson[items_field], request.form)
+        return render_template(template, lesson=lesson, result=result)
+
+    bp.add_url_rule("/<lesson_id>", "lesson", login_required(show), methods=["GET"])
+    bp.add_url_rule("/<lesson_id>", "submit", login_required(submit), methods=["POST"])

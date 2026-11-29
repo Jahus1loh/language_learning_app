@@ -1,15 +1,15 @@
 {% extends "base.html" %}
-{% block title %}{{ text.title }}{% endblock %}
+{% block title %}{{ lesson.title }}{% endblock %}
 {% block content %}
 <div class="page page-narrow">
-    {% with lesson = text %}{% include '_lesson_top.html' %}{% endwith %}
+    {% include "_lesson_top.html" %}
     <article class="passage">
-        {% for paragraph in text.text.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}
+        {% for paragraph in lesson.text.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}
     </article>
     {% include '_result.html' %}
-    <form method="post" data-lesson="{{ text.id }}">
+    <form method="post" data-lesson="{{ lesson.id }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        {% for q in text.questions %}
+        {% for q in lesson.questions %}
         <fieldset class="question" data-item="{{ q.id }}">
             <legend>{{ q.prompt }}</legend>
             {% for option in q.options %}

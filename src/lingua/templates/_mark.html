@@ -1,0 +1,7 @@
+{% if result %}
+{% if result.marks[item.id] %}
+<small class="mark is-right">✓ Correct</small>
+{% else %}
+<small class="mark is-wrong">Correct answer: {{ item.answers[0] if item.answers else (item.answer if item.answer is string else item.right) }}</small>
+{% endif %}
+{% endif %}

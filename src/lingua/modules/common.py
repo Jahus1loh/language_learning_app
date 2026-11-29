@@ -30,17 +30,20 @@ def grade_and_record(lesson, items, answers):
     return {"marks": marks, "answers": answers, "score": score, "total": len(items)}
 
 
-def form_lesson_views(bp, kind, template):
-    """Add the two views of a lesson answered in one form: show it, grade it."""
+def form_lesson_views(bp, kind, template, context=lambda lesson: {}):
+    """Add the two views of a lesson answered in one form: show it, grade it.
+    `context(lesson)` can add extra template variables."""
     items_field = SCHEMA[kind][0]
 
+    def page(lesson, result):
+        return render_template(template, lesson=lesson, result=result, **context(lesson))
+
     def show(lesson_id):
-        return render_template(template, lesson=open_lesson(kind, lesson_id), result=None)
+        return page(open_lesson(kind, lesson_id), None)
 
     def submit(lesson_id):
         lesson = open_lesson(kind, lesson_id)
-        result = grade_and_record(lesson, lesson[items_field], request.form)
-        return render_template(template, lesson=lesson, result=result)
+        return page(lesson, grade_and_record(lesson, lesson[items_field], request.form))
 
     bp.add_url_rule("/<lesson_id>", "lesson", login_required(show), methods=["GET"])
     bp.add_url_rule("/<lesson_id>", "submit", login_required(submit), methods=["POST"])

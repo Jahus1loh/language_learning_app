@@ -1,3 +1,6 @@
+from src.lingua.modules.matching import shuffled_choices
+
+
 def test_reading_submission_is_graded_and_stored(logged_in_client, progress):
     response = logged_in_client.post("/reading/market-b1", data={"q1": 1, "q2": 0, "q3": 0})
     assert b"2 of 3" in response.data
@@ -34,3 +37,17 @@ def test_quiz_answers_are_graded_and_stored(logged_in_client, progress):
     answers = {"q1": 0, "q2": 1, "q3": 0, "q4": 1, "q5": 0}
     assert b"4 of 5" in logged_in_client.post("/quiz/cafe-quiz-a2", data=answers).data
     assert progress.lesson_results(1)["cafe-quiz-a2"]["best_score"] == 4
+
+
+def test_matching_pairs_are_graded_and_stored(logged_in_client, progress):
+    answers = {"m1": "wstawać", "m2": "brać prysznic", "m3": "robić zakupy"}
+    response = logged_in_client.post("/matching/routine-match-a2", data=answers)
+    assert "2 of 6" in response.data.decode()
+    assert progress.lesson_results(1)["routine-match-a2"]["best_score"] == 2
+
+
+
+def test_matching_choices_are_shuffled_the_same_way_each_time():
+    lesson = {"id": "x", "pairs": [{"right": word} for word in "abcdefgh"]}
+    first = shuffled_choices(lesson)["choices"]
+    assert first == shuffled_choices(lesson)["choices"] and sorted(first) == list("abcdefgh")

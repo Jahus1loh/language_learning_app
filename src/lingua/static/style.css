@@ -591,6 +591,28 @@ a.btn {
     color: var(--error-text);
 }
 
+/* Matching pairs */
+.match-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+.match-left {
+    font-weight: 600;
+}
+
+.match-select {
+    width: 100%;
+    margin: 0;
+}
+
+.match-row .mark {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
 /* Flashcards */
 .flashcard {
     display: flex;

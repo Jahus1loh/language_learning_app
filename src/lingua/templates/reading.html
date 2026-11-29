@@ -10,17 +10,7 @@
     <form method="post" data-lesson="{{ lesson.id }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% for q in lesson.questions %}
-        <fieldset class="question" data-item="{{ q.id }}">
-            <legend>{{ q.prompt }}</legend>
-            {% for option in q.options %}
-            {% set picked = result and result.answers.get(q.id) == loop.index0|string %}
-            <label class="choice{% if result and loop.index0 == q.answer %} right{% elif picked %} wrong{% endif %}">
-                <input type="radio" name="{{ q.id }}" value="{{ loop.index0 }}"
-                       {{ 'checked' if picked }} {{ 'disabled' if result }} required>
-                {{ option }}
-            </label>
-            {% endfor %}
-        </fieldset>
+        {% include '_choice_question.html' %}
         {% endfor %}
         {% if not result %}<button type="submit" class="btn">Check answers</button>{% endif %}
     </form>

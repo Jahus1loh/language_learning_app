@@ -1,4 +1,4 @@
-LESSON_PAGES = ["/home", "/home?tab=test", "/flashcards/food-a2", "/grammar/some-any-a2",
+LESSON_PAGES = ["/home", "/home?tab=test", "/flashcards/food-a2", "/grammar/some-any-a2", "/quiz/cafe-quiz-a2",
                 "/reading/market-b1"]
 
 

@@ -1,0 +1,11 @@
+<fieldset class="question" data-item="{{ q.id }}">
+    <legend>{{ q.prompt }}</legend>
+    {% for option in q.options %}
+    {% set picked = result and result.answers.get(q.id) == loop.index0|string %}
+    <label class="choice{% if result and loop.index0 == q.answer %} right{% elif picked %} wrong{% endif %}">
+        <input type="radio" name="{{ q.id }}" value="{{ loop.index0 }}"
+               {{ 'checked' if picked }} {{ 'disabled' if result }} required>
+        {{ option }}
+    </label>
+    {% endfor %}
+</fieldset>

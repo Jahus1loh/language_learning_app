@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<div class="page page-narrow">
+    {% include "_lesson_top.html" %}
+    {% if lesson.intro %}<p class="unit-text">{{ lesson.intro }}</p>{% endif %}
+    {% include '_result.html' %}
+    <form method="post" data-lesson="{{ lesson.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for q in lesson.questions %}
+        {% include '_choice_question.html' %}
+        {% endfor %}
+        {% if not result %}<button type="submit" class="btn">Check answers</button>{% endif %}
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='item-timer.js') }}"></script>{% endblock %}

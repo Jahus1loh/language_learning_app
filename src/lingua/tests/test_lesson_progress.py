@@ -28,3 +28,9 @@ def test_grammar_gaps_are_graded_and_stored(logged_in_client, progress):
     response = logged_in_client.post("/grammar/some-any-a2", data=answers)
     assert b"5 of 6" in response.data and b"Correct answer: many" in response.data
     assert progress.lesson_results(1)["some-any-a2"]["best_score"] == 5
+
+
+def test_quiz_answers_are_graded_and_stored(logged_in_client, progress):
+    answers = {"q1": 0, "q2": 1, "q3": 0, "q4": 1, "q5": 0}
+    assert b"4 of 5" in logged_in_client.post("/quiz/cafe-quiz-a2", data=answers).data
+    assert progress.lesson_results(1)["cafe-quiz-a2"]["best_score"] == 4

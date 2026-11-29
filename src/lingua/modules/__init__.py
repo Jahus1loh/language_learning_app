@@ -3,9 +3,9 @@ BLURB and a Flask blueprint `bp` whose `lesson` view shows one lesson.
 Add it to REGISTRY and its lessons become clickable in the course."""
 from flask import url_for
 
-from src.lingua.modules import flashcards, grammar, reading
+from src.lingua.modules import flashcards, grammar, quiz, reading
 
-REGISTRY = [flashcards, grammar, reading]
+REGISTRY = [flashcards, grammar, quiz, reading]
 BY_TYPE = {module.TYPE: module for module in REGISTRY}
 
 

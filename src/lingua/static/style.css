@@ -516,6 +516,28 @@ a:hover {
     color: var(--text-muted);
 }
 
+/* Lesson pages */
+.back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+}
+
+a.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.result {
+    margin: 0 0 1.5rem;
+}
+
+.result .score {
+    margin-top: 0;
+}
+
 /* Flashcards */
 .flashcard {
     display: flex;

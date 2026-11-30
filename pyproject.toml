@@ -1,7 +1,7 @@
 [project]
 name = "lingua"
 version = "0.1.0"
-description = "Add your description here"
+description = "Adaptive foreign-language learning app with fatigue detection"
 readme = "README.md"
 authors = [
     { name = "Jahus1loh", email = "jan@pastucha.pl" }

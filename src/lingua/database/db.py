@@ -32,3 +32,12 @@ def execute(query_name, params):
     with get_db().cursor(prepared=True) as cursor:
         cursor.execute(read_query(query_name), params)
     get_db().commit()
+
+
+def insert(query_name, params):
+    """Run an INSERT and return the new row's id."""
+    with get_db().cursor(prepared=True) as cursor:
+        cursor.execute(read_query(query_name), params)
+        row_id = cursor.lastrowid
+    get_db().commit()
+    return row_id

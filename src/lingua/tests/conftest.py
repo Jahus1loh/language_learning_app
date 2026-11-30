@@ -3,8 +3,9 @@ import pytest
 from src.lingua.app import create_app
 from src.lingua.config.config import Config
 from src.lingua.database import progress as progress_repository
+from src.lingua.database import vision as vision_repository
 from src.lingua.routes import auth
-from src.lingua.tests.fakes import FakeAccounts, FakeProgress
+from src.lingua.tests.fakes import FakeAccounts, FakeProgress, FakeVision
 
 TEST_CONFIG = {
     "TESTING": True,
@@ -14,6 +15,8 @@ TEST_CONFIG = {
 }
 ACCOUNT_FUNCTIONS = ("account_exists", "create_account", "get_account", "get_account_by_id")
 PROGRESS_FUNCTIONS = ("save_lesson_result", "lesson_results", "save_test_attempt", "unit_test_results")
+VISION_FUNCTIONS = ("has_consent", "give_consent", "withdraw_consent", "start_session",
+                    "end_session", "save_baseline", "save_window")
 
 
 @pytest.fixture
@@ -29,6 +32,14 @@ def progress(monkeypatch):
     fake = FakeProgress()
     for name in PROGRESS_FUNCTIONS:
         monkeypatch.setattr(progress_repository, name, getattr(fake, name))
+    return fake
+
+
+@pytest.fixture
+def vision_store(monkeypatch):
+    fake = FakeVision()
+    for name in VISION_FUNCTIONS:
+        monkeypatch.setattr(vision_repository, name, getattr(fake, name))
     return fake
 
 

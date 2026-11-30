@@ -60,3 +60,32 @@ def _merge(result, score, total, passed):
     result = result or {"passed": False, "best_score": 0, "total": total, "attempts": 0}
     return {"passed": result["passed"] or passed, "best_score": max(result["best_score"], score),
             "total": total, "attempts": result["attempts"] + 1}
+
+
+class FakeVision:
+    def __init__(self):
+        self.consents, self.sessions, self.windows = set(), {}, []
+
+    def has_consent(self, account_id):
+        return account_id in self.consents
+
+    def give_consent(self, account_id):
+        self.consents.add(account_id)
+
+    def withdraw_consent(self, account_id):
+        self.consents.discard(account_id)
+        self.sessions = {sid: s for sid, s in self.sessions.items() if s["account_id"] != account_id}
+
+    def start_session(self, account_id):
+        session_id = len(self.sessions) + 1
+        self.sessions[session_id] = {"account_id": account_id, "ended": False, "baseline": None}
+        return session_id
+
+    def end_session(self, session_id):
+        self.sessions[session_id]["ended"] = True
+
+    def save_baseline(self, session_id, baseline):
+        self.sessions[session_id]["baseline"] = baseline
+
+    def save_window(self, session_id, summary):
+        self.windows.append((session_id, summary))

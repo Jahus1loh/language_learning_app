@@ -6,6 +6,7 @@ is the camera-based feature extractor (EAR, MAR, blinks, PERCLOS, yawns).
 
 ## Setup
     uv sync                                            # installs app + dev tools
+    uv sync --extra vision                             # optional: camera monitoring (OpenCV, MediaPipe)
     uv sync --reinstall-package mysql-connector-python # once, after the old mysql packages were removed
     mysql -u root -p < src/lingua/database/schema.sql  # create the database and tables
 
@@ -44,6 +45,7 @@ unit. Progress is stored in MySQL (`lesson_progress`, `test_attempts`).
   `progress.py` stores lesson results and test attempts
 - `modules/`: one file per lesson type, listed in `modules.REGISTRY`; `common.py` has shared views
 - `routes/`: auth + profile, home (Learn/Test tabs), unit tests, error handlers
+- `vision/`: stage E2 adapter around `src/behavioral_monitor` (thresholds from `[vision]` in `conf.toml`)
 - `events.py`: `POST /api/events` and `record()` append answer times and scores to `data/events.jsonl`
 - `static/`: `api.js` (`postJSON` with CSRF), `item-timer.js` (per-item response times), module scripts
 - `tests/`: pytest suite; `tests/fakes.py` replaces the DB repositories

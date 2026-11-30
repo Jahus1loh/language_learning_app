@@ -28,6 +28,7 @@ summary_interval_seconds = 60 # one stored metrics row per minute
 poll_interval_ms = 1000       # how often the page asks for the live indicator
 idle_stop_seconds = 15        # stop the camera when the page stops asking (tab closed)
 stop_wait_seconds = 5         # how long a stop waits for the thread to save its last row
+arrow_tolerance = 0.1         # live value within ±10% of the baseline shows → instead of ↑/↓
 
 # Passed as-is to behavioral_monitor.FeatureExtractor (the colleague's defaults).
 [vision.extractor]

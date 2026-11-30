@@ -14,6 +14,7 @@ from src.lingua.course.access import current_statuses
 from src.lingua.course.unlocking import course_summary
 from src.lingua.validators import login_required, validate_registration
 
+from ..database import vision as vision_db
 from ..database.accounts import (
     AccountExistsError,
     account_exists,
@@ -160,4 +161,5 @@ def profile():
         return redirect(url_for("auth.login"))
     statuses = current_statuses()
     return render_template("profile.html", account=account, statuses=statuses,
-                           summary=course_summary(statuses))
+                           summary=course_summary(statuses),
+                           camera_consent=vision_db.has_consent(session["id"]))

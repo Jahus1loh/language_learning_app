@@ -63,3 +63,21 @@ def test_missing_camera_is_reported(app, logged_in_client):
     response = logged_in_client.post("/api/vision/start")
     assert response.status_code == 503
     assert response.get_json()["error"] == "The camera could not be opened."
+
+
+def test_pages_show_the_camera_indicator(logged_in_client):
+    page = logged_in_client.get("/home").get_data(as_text=True)
+    assert 'id="vision"' in page
+    assert "Zgoda na monitorowanie kamerą" in page
+
+
+def test_profile_offers_withdrawal_only_after_consent(logged_in_client):
+    assert "Withdraw consent" not in logged_in_client.get("/profile").get_data(as_text=True)
+    logged_in_client.post("/api/vision/consent")
+    assert "Withdraw consent" in logged_in_client.get("/profile").get_data(as_text=True)
+
+
+def test_withdrawal_is_confirmed_on_the_profile(logged_in_client):
+    logged_in_client.post("/api/vision/consent")
+    page = logged_in_client.post("/profile/vision/withdraw", follow_redirects=True)
+    assert "Your camera data has been deleted" in page.get_data(as_text=True)

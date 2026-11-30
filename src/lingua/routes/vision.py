@@ -2,6 +2,7 @@
 from flask import Blueprint, current_app, flash, redirect, session, url_for
 
 from src.lingua import vision
+from src.lingua.config.settings import section
 from src.lingua.database import vision as vision_db
 from src.lingua.validators import login_required
 from src.lingua.vision.monitor import CameraBusyError, CameraUnavailableError, Monitor
@@ -15,6 +16,13 @@ WITHDRAWN_MSG = "Consent withdrawn. Your camera data has been deleted."
 
 def init_vision(app, start_thread=start_camera_session):
     app.extensions["vision_monitor"] = Monitor(start_thread)
+
+
+@bp.app_context_processor
+def vision_settings():
+    settings = section("vision")
+    return {"vision_poll_ms": settings["poll_interval_ms"],
+            "vision_tolerance": settings["arrow_tolerance"]}
 
 
 def monitor():

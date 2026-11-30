@@ -1,0 +1,35 @@
+{# Navbar camera indicator (stage E2). Filled in by static/vision.js. #}
+<div class="vision" id="vision" data-poll-ms="{{ vision_poll_ms }}" data-tolerance="{{ vision_tolerance }}">
+    <button type="button" class="navbar-vision" aria-expanded="false" aria-controls="vision-panel" data-vision="toggle">
+        <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#video-camera"></use></svg>
+        <span class="vision-dot" data-state="off" data-vision="dot" aria-hidden="true"></span>
+        <span data-vision="label">Camera off</span>
+    </button>
+    <div class="vision-panel card" id="vision-panel" hidden>
+        <h2 class="vision-title">Fatigue monitoring</h2>
+        <p class="vision-status" data-vision="status" aria-live="polite">The camera is off.</p>
+        <table class="vision-metrics" data-vision="table" hidden>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Now</th><th scope="col"><span class="visually-hidden">Trend</span></th><th scope="col">Baseline</th></tr></thead>
+            <tbody data-vision="metrics"></tbody>
+        </table>
+        <p class="msg msg-error" data-vision="error" role="alert" hidden></p>
+        <button type="button" class="btn" data-vision="switch">Turn camera on</button>
+        <p class="vision-note">Video never leaves this computer. Only per-minute averages are saved.</p>
+    </div>
+    <dialog class="vision-consent card" data-vision="consent" aria-labelledby="vision-consent-title">
+        <h2 id="vision-consent-title">Zgoda na monitorowanie kamerą</h2>
+        <p>Aby wykrywać zmęczenie podczas nauki, aplikacja może korzystać z kamery Twojego komputera.
+           Obraz jest analizowany wyłącznie na tym komputerze. Nie jest nigdzie wysyłany ani zapisywany.</p>
+        <p><strong>Co zapisujemy:</strong> co minutę średnie wartości otwarcia oczu (EAR), otwarcia ust (MAR),
+           liczby mrugnięć na minutę, odsetka czasu z zamkniętymi oczami (PERCLOS) i liczby ziewnięć,
+           a także Twoje wartości bazowe z pierwszych minut każdej sesji. Nie zapisujemy obrazu ani punktów twarzy.</p>
+        <p>Są to dane biometryczne w rozumieniu art. 9 RODO. Podstawą ich przetwarzania jest Twoja wyraźna zgoda
+           (art. 9 ust. 2 lit. a RODO), a celem badanie zmęczenia podczas nauki w ramach projektu.</p>
+        <p>Zgoda jest dobrowolna. Bez niej możesz korzystać z aplikacji bez żadnych ograniczeń. Możesz ją wycofać
+           w każdej chwili na stronie <em>Profile</em>. Wtedy usuniemy wszystkie zapisane dane z kamery.</p>
+        <form method="dialog" class="row">
+            <button value="cancel" class="btn btn-secondary">Nie wyrażam zgody</button>
+            <button value="accept" class="btn">Wyrażam zgodę</button>
+        </form>
+    </dialog>
+</div>

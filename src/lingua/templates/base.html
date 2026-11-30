@@ -28,6 +28,7 @@
                         <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#user-circle"></use></svg>
                         Profile
                     </a>
+                    {% include '_vision_indicator.html' %}
                     <form action="{{ url_for('auth.logout') }}" method="post">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="navbar-logout">
@@ -43,6 +44,7 @@
             {% block content %}{% endblock %}
         </main>
         <script src="{{ url_for('static', filename='api.js') }}"></script>
+        {% if 'loggedin' in session %}<script src="{{ url_for('static', filename='vision.js') }}"></script>{% endif %}
         {% block scripts %}{% endblock %}
     </body>
 </html>

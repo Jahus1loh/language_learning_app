@@ -37,17 +37,19 @@ def seeded_shuffle(values, seed):
     return random.Random(seed).sample(list(values), len(values))
 
 
+def _render(template, context, lesson, result):
+    return render_template(template, lesson=lesson, result=result, **context(lesson))
+
+
 def _lesson_views(kind, template, context):
     """The (show, submit) view functions of a lesson answered in one form."""
-    def page(lesson, result):
-        return render_template(template, lesson=lesson, result=result, **context(lesson))
-
     def show(lesson_id):
-        return page(open_lesson(kind, lesson_id), None)
+        return _render(template, context, open_lesson(kind, lesson_id), None)
 
     def submit(lesson_id):
         lesson = open_lesson(kind, lesson_id)
-        return page(lesson, grade_and_record(lesson, lesson[SCHEMA[kind][0]], request.form))
+        result = grade_and_record(lesson, lesson[SCHEMA[kind][0]], request.form)
+        return _render(template, context, lesson, result)
 
     return show, submit
 

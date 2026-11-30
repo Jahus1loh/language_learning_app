@@ -1,26 +1,19 @@
 {% extends "base.html" %}
-{% block title %}{{ text.title }}{% endblock %}
+{% block title %}{{ lesson.title }}{% endblock %}
 {% block content %}
-<h1>{{ text.title }}</h1>
-<article class="passage">
-  {% for p in text.text.split('\n\n') %}<p>{{ p }}</p>{% endfor %}
-</article>
-{% if result %}
-<p class="score" role="status">You got {{ result.score }} of {{ text.questions|length }} right.</p>
-{% endif %}
-<form method="post">
-  {% for q in text.questions %}
-  <fieldset>
-    <legend>{{ q.prompt }}</legend>
-    {% for opt in q.options %}
-    <label class="{% if result %}{{ 'right' if loop.index0 == q.answer else ('wrong' if loop.index0 == result.picks[q.id] else '') }}{% endif %}">
-      <input type="radio" name="{{ q.id }}" value="{{ loop.index0 }}" {{ 'checked' if result and result.picks[q.id] == loop.index0 }} {{ 'disabled' if result }} required>
-      {{ opt }}
-    </label>
-    {% endfor %}
-  </fieldset>
-  {% endfor %}
-  {% if result %}<a class="lesson" href="{{ url_for('reading.lesson', lesson_id=text.id) }}">Try again</a>
-  {% else %}<button type="submit" class="primary">Check answers</button>{% endif %}
-</form>
+<div class="page page-narrow">
+    {% include "_lesson_top.html" %}
+    <article class="passage">
+        {% for paragraph in lesson.text.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}
+    </article>
+    {% include '_result.html' %}
+    <form method="post" data-lesson="{{ lesson.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for q in lesson.questions %}
+        {% include '_choice_question.html' %}
+        {% endfor %}
+        {% if not result %}<button type="submit" class="btn">Check answers</button>{% endif %}
+    </form>
+</div>
 {% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='item-timer.js') }}"></script>{% endblock %}

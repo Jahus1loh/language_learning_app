@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<div class="page page-narrow">
+    {% include "_lesson_top.html" %}
+    {% if lesson.intro %}<p class="unit-text">{{ lesson.intro }}</p>{% endif %}
+    {% include '_result.html' %}
+    <form method="post" data-lesson="{{ lesson.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for item in lesson.pairs %}
+        <div class="question match-row" data-item="{{ item.id }}">
+            <label class="match-left" for="{{ item.id }}">{{ item.left }}</label>
+            <select class="answer-input match-select" id="{{ item.id }}" name="{{ item.id }}"
+                    {{ 'disabled' if result }} required>
+                <option value="">Choose…</option>
+                {% for choice in choices %}
+                <option value="{{ choice }}" {{ 'selected' if result and result.answers.get(item.id) == choice }}>{{ choice }}</option>
+                {% endfor %}
+            </select>
+            {% include '_mark.html' %}
+        </div>
+        {% endfor %}
+        {% if not result %}<button type="submit" class="btn">Check answers</button>{% endif %}
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='item-timer.js') }}"></script>{% endblock %}

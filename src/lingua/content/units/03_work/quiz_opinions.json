@@ -1,0 +1,11 @@
+{
+  "type": "quiz", "id": "opinions-quiz-b2", "title": "Linking ideas and giving opinions", "order": 5,
+  "intro": "Choose the word or phrase that fits best.",
+  "questions": [
+    {"id": "q1", "prompt": "___ the high salary, she decided not to take the job.", "options": ["Although", "Despite", "However", "Because"], "answer": 1},
+    {"id": "q2", "prompt": "'I couldn't agree more.' means:", "options": ["I completely agree.", "I partly disagree.", "I don't have an opinion.", "I strongly disagree."], "answer": 0},
+    {"id": "q3", "prompt": "Working from home saves time. ___, it can be lonely.", "options": ["Therefore", "On the other hand", "Because of", "Unless"], "answer": 1},
+    {"id": "q4", "prompt": "Which phrase introduces a personal opinion?", "options": ["As far as I'm concerned,", "For example,", "In addition,", "As a result,"], "answer": 0},
+    {"id": "q5", "prompt": "You won't get a promotion ___ you work harder.", "options": ["if", "unless", "despite", "although"], "answer": 1}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "test", "id": "b2-work-test", "title": "Unit 3 test: Work & opinions",
+  "questions": [
+    {"id": "q1", "kind": "gap", "sentence": "If they ___ me, I would have gone to the conference. (invite)", "answer": "had invited", "answers": ["had invited", "'d invited"]},
+    {"id": "q2", "kind": "gap", "sentence": "She ___ the promotion if she hadn't worked so hard. (not / get)", "answer": "wouldn't have got", "answers": ["wouldn't have got", "would not have got", "wouldn't have gotten", "would not have gotten"]},
+    {"id": "q3", "kind": "choice", "prompt": "What does 'deadline' mean?", "options": ["pensja", "termin", "awans", "nadgodziny"], "answer": 1},
+    {"id": "q4", "kind": "choice", "prompt": "___ the bad weather, the meeting went ahead.", "options": ["Although", "Despite", "Unless", "However"], "answer": 1},
+    {"id": "q5", "kind": "translate", "source": "Musimy podjąć decyzję do piątku.", "answers": ["We have to make a decision by Friday.", "We must make a decision by Friday.", "We need to make a decision by Friday."]},
+    {"id": "q6", "kind": "order", "words": ["who", "is", "in", "charge", "of", "the", "project"], "answer": "Who is in charge of the project?"},
+    {"id": "q7", "kind": "choice", "prompt": "Which collocation is correct?", "options": ["do a decision", "make overtime", "meet a deadline", "attend a business"], "answer": 2},
+    {"id": "q8", "kind": "translate", "source": "Ona zrezygnowała z pracy w zeszłym miesiącu.", "answers": ["She resigned last month.", "She quit her job last month.", "She resigned from her job last month.", "She left her job last month."]},
+    {"id": "q9", "kind": "order", "words": ["if", "we", "had", "left", "earlier", "we", "would", "have", "caught", "the", "train"], "answer": "If we had left earlier, we would have caught the train.", "answers": ["If we had left earlier, we would have caught the train.", "We would have caught the train if we had left earlier."]},
+    {"id": "q10", "kind": "choice", "prompt": "'As far as I'm concerned' is used to:", "options": ["give your opinion", "give an example", "add information", "describe a result"], "answer": 0}
+  ]
+}

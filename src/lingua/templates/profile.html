@@ -28,5 +28,29 @@
             </div>
         </dl>
     </div>
+    <section class="card progress-card">
+        <h2>Your progress</h2>
+        <dl class="stats">
+            <div><dt>Units passed</dt><dd>{{ summary.units_passed }} / {{ summary.units_total }}</dd></div>
+            <div><dt>Lessons completed</dt><dd>{{ summary.lessons_done }} / {{ summary.lessons_total }}</dd></div>
+            <div><dt>Current unit</dt>
+                <dd>{{ summary.current_unit.title ~ ' (' ~ summary.current_unit.level ~ ')' if summary.current_unit else 'Course completed!' }}</dd></div>
+        </dl>
+        <div class="table-wrap">
+            <table class="results">
+                <thead><tr><th scope="col">Unit</th><th scope="col">Best test score</th><th scope="col">Attempts</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                {% for s in statuses %}
+                <tr>
+                    <th scope="row">{{ s.unit.title }} <span class="badge">{{ s.unit.level }}</span></th>
+                    <td>{{ s.result.best_score ~ '/' ~ s.result.total if s.result else '–' }}</td>
+                    <td>{{ s.result.attempts if s.result else 0 }}</td>
+                    <td>{{ 'Passed' if s.passed else ('Locked' if not s.unlocked else 'In progress') }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 </div>
 {% endblock %}

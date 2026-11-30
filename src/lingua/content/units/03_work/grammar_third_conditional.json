@@ -1,0 +1,13 @@
+{
+  "type": "grammar", "id": "third-conditional-b2", "title": "The third conditional", "order": 2,
+  "rule": "Use the third conditional to imagine a different past and its result: if + past perfect, would have + past participle.\n\nIf I had known about the meeting, I would have come. (But I didn't know, so I didn't come.)\n\nUse could have or might have for a less certain result: If we had left earlier, we might have caught the train.",
+  "examples": ["If she had applied, she would have got the job.", "We wouldn't have missed the deadline if we had started earlier."],
+  "items": [
+    {"id": "g1", "sentence": "If I ___ about the vacancy, I would have applied. (know)", "answer": "had known", "answers": ["had known", "'d known"]},
+    {"id": "g2", "sentence": "If she had asked for a raise, they ___ her one. (give)", "answer": "would have given", "answers": ["would have given", "'d have given"]},
+    {"id": "g3", "sentence": "We ___ the deadline if the client had replied on time. (not / miss)", "answer": "wouldn't have missed", "answers": ["wouldn't have missed", "would not have missed"]},
+    {"id": "g4", "sentence": "If he ___, he would have got a promotion. (not / resign)", "answer": "hadn't resigned", "answers": ["hadn't resigned", "had not resigned"]},
+    {"id": "g5", "sentence": "If you had prepared better, you ___ the interview. (might / pass)", "answer": "might have passed"},
+    {"id": "g6", "sentence": "Would you have taken the job if they ___ you more money? (offer)", "answer": "had offered", "answers": ["had offered", "'d offered"]}
+  ]
+}

@@ -1,6 +1,7 @@
 const deck = JSON.parse(document.getElementById("deck").textContent);
+const completeUrl = document.getElementById("study").dataset.completeUrl;
 const $ = (id) => document.getElementById(id);
-let queue = [], known = 0, shownAt = 0, flipped = false;
+let queue = [], known = 0, missed = new Set(), shownAt = 0, flipped = false;
 
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) {
@@ -13,18 +14,22 @@ function shuffle(a) {
 function start() {
   queue = shuffle([...deck.cards]);
   known = 0;
+  missed = new Set();
   $("done").hidden = true;
   $("study").hidden = false;
   show();
 }
 
+function finish() {
+  const score = deck.cards.length - missed.size;
+  $("study").hidden = true;
+  $("done").hidden = false;
+  $("summary").textContent = `You knew ${score} of ${deck.cards.length} cards on the first try.`;
+  postJSON(completeUrl, { score }).catch(() => {});
+}
+
 function show() {
-  if (!queue.length) {
-    $("study").hidden = true;
-    $("done").hidden = false;
-    $("summary").textContent = `You learned all ${deck.cards.length} cards.`;
-    return;
-  }
+  if (!queue.length) return finish();
   flipped = false;
   shownAt = performance.now();
   $("word").textContent = queue[0].front;
@@ -50,7 +55,10 @@ function answer(ok) {
                             known: ok, ms: Math.round(performance.now() - shownAt) })
     .catch(() => {});
   if (ok) known++;
-  else queue.splice(Math.min(3, queue.length), 0, card); // see it again in a few cards
+  else {
+    missed.add(card.id);
+    queue.splice(Math.min(3, queue.length), 0, card); // see it again in a few cards
+  }
   show();
 }
 

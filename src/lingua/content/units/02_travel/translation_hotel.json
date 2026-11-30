@@ -1,0 +1,11 @@
+{
+  "type": "translation", "id": "hotel-translation-b1", "title": "At the hotel", "order": 4,
+  "intro": "Translate into English. Small differences in wording are accepted when listed.",
+  "items": [
+    {"id": "t1", "source": "Mam rezerwację na dwie noce.", "answers": ["I have a reservation for two nights.", "I've got a reservation for two nights.", "I have a booking for two nights."]},
+    {"id": "t2", "source": "O której jest śniadanie?", "answers": ["What time is breakfast?", "When is breakfast?", "What time is breakfast served?"]},
+    {"id": "t3", "source": "Czy mogę zostawić tu bagaż?", "answers": ["Can I leave my luggage here?", "Could I leave my luggage here?", "Can I leave my bags here?", "Could I leave my bags here?"]},
+    {"id": "t4", "source": "Klimatyzacja w moim pokoju nie działa.", "answers": ["The air conditioning in my room doesn't work.", "The air conditioning in my room isn't working.", "The air conditioning in my room does not work."]},
+    {"id": "t5", "source": "Chciałbym się wymeldować.", "answers": ["I'd like to check out.", "I would like to check out."]}
+  ]
+}

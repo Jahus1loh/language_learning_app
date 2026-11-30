@@ -1,0 +1,15 @@
+{
+  "type": "test", "id": "b1-travel-test", "title": "Unit 2 test: Travel & holidays",
+  "questions": [
+    {"id": "q1", "kind": "choice", "prompt": "Which ticket lets you go somewhere and come back?", "options": ["a single ticket", "a return ticket", "a boarding pass", "a delay"], "answer": 1},
+    {"id": "q2", "kind": "gap", "sentence": "We ___ to Lisbon last May. (fly)", "answer": "flew"},
+    {"id": "q3", "kind": "gap", "sentence": "Have you ever ___ to Japan? (be)", "answer": "been"},
+    {"id": "q4", "kind": "order", "words": ["could", "you", "tell", "me", "where", "the", "museum", "is"], "answer": "Could you tell me where the museum is?"},
+    {"id": "q5", "kind": "translate", "source": "Nasz lot jest opóźniony.", "answers": ["Our flight is delayed.", "Our flight has been delayed."]},
+    {"id": "q6", "kind": "choice", "prompt": "Which sentence is correct?", "options": ["I have visited Paris last year.", "I visited Paris last year.", "I have visit Paris last year.", "I visiting Paris last year."], "answer": 1},
+    {"id": "q7", "kind": "translate", "source": "Gdzie jest najbliższy przystanek autobusowy?", "answers": ["Where is the nearest bus stop?", "Where's the nearest bus stop?"]},
+    {"id": "q8", "kind": "choice", "prompt": "What does 'sightseeing' mean?", "options": ["zwiedzanie", "zakwaterowanie", "opóźnienie", "bagaż"], "answer": 0},
+    {"id": "q9", "kind": "order", "words": ["she", "has", "already", "packed", "her", "suitcase"], "answer": "She has already packed her suitcase."},
+    {"id": "q10", "kind": "gap", "sentence": "They ___ a hotel yet. (not / book)", "answer": "haven't booked", "answers": ["haven't booked", "have not booked"]}
+  ]
+}

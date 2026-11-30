@@ -1,0 +1,13 @@
+{
+  "type": "grammar", "id": "some-any-a2", "title": "some, any, much, many", "order": 2,
+  "rule": "Use some in positive sentences and in offers: I'd like some bread. Would you like some tea?\n\nUse any in negatives and questions: We haven't got any milk. Is there any cheese?\n\nUse many with countable nouns (apples, eggs) and much with uncountable nouns (water, money), mostly in negatives and questions: How many eggs do we need? There isn't much sugar.",
+  "examples": ["I bought some apples.", "Do you have any questions?", "How much water do you drink?"],
+  "items": [
+    {"id": "g1", "sentence": "I'd like ___ coffee, please.", "answer": "some"},
+    {"id": "g2", "sentence": "There isn't ___ milk in the fridge.", "answer": "any"},
+    {"id": "g3", "sentence": "How ___ eggs do we need for the cake?", "answer": "many", "hint": "eggs are countable"},
+    {"id": "g4", "sentence": "We don't have ___ time before the film starts.", "answer": "much", "hint": "time is uncountable"},
+    {"id": "g5", "sentence": "Are there ___ tomatoes left?", "answer": "any"},
+    {"id": "g6", "sentence": "Would you like ___ cake?", "answer": "some", "hint": "an offer"}
+  ]
+}

@@ -27,21 +27,51 @@ All non-secret settings live in `src/lingua/config/conf.toml` and are loaded by
 `config/settings.py` (`pathlib` + `tomllib`). `config/config.py` turns them into the
 Flask `Config`.
 
+## How the course works
+The course is a list of **units** (A2 → B1 → B2). Each unit has **Learn** lessons and a
+**unit test**. Unit 1 is always open. A unit's test unlocks when all of its lessons are
+completed, and passing the test (≥ `pass_threshold`, 80% in `conf.toml`) unlocks the next
+unit. Progress is stored in MySQL (`lesson_progress`, `test_attempts`).
+
 ## Layout
 - `app.py`: app factory (`create_app(content_dir=None, overrides=None)`)
 - `config/`: `conf.toml`, settings loader, Flask config
-- `content.py`: loads and validates lesson JSON from `content/`; bad files are skipped and listed on the home page
-- `database/`: MySQL access; SQL lives in `sql_queries/<name>.sql` and is loaded with `read_query(name)`
-- `routes/`: auth (login, register, profile, logout), main pages, error handlers
-- `modules/`: one file per learning module (blueprint + `TITLE`, `TYPE`, `BLURB`), listed in `modules.REGISTRY`
-- `events.py`: `POST /api/events` and `record()` append answer times and scores to `data/events.jsonl` (input for the fatigue model)
-- `static/api.js`: `postJSON(url, body)` sends JSON with the CSRF token
+- `content.py`: `ContentStore`, the loaded units and lessons
+- `course/`: `schema.py` (JSON structure), `loader.py` (reads unit folders),
+  `grading.py` (answer checking, the pass rule), `unlocking.py` (what is open),
+  `access.py` (Flask helpers, `LockedError`)
+- `database/`: MySQL access; SQL lives in `sql_queries/<name>.sql` (`read_query(name)`),
+  `progress.py` stores lesson results and test attempts
+- `modules/`: one file per lesson type, listed in `modules.REGISTRY`; `common.py` has shared views
+- `routes/`: auth + profile, home (Learn/Test tabs), unit tests, error handlers
+- `events.py`: `POST /api/events` and `record()` append answer times and scores to `data/events.jsonl`
+- `static/`: `api.js` (`postJSON` with CSRF), `item-timer.js` (per-item response times), module scripts
 - `tests/`: pytest suite; `tests/fakes.py` replaces the DB repositories
 
-## JSON lesson format
-Vocabulary: `{"type":"vocabulary","id":"...","title":"...","level":"A2","cards":[{"id","front","back","example"?}]}`
-Reading: `{"type":"reading","id":"...","title":"...","level":"B1","text":"paragraphs separated by a blank line","questions":[{"id","prompt","options":[...],"answer":<index of correct option>}]}`
+## Content format
+    content/units/<nn_slug>/unit.json    {"id", "title", "level", "order", "description"?}
+    content/units/<nn_slug>/<lesson>.json
+    content/units/<nn_slug>/test.json
 
-## Add a module
-Create `modules/<name>.py` with `TITLE`, `TYPE`, `BLURB`, `bp`, add its item schema to
-`SCHEMA` in `content.py`, then add it to `REGISTRY`.
+Every lesson has `type`, `id` (unique in the whole course), `title`, `order`, plus its items:
+
+| type | items | item keys |
+|---|---|---|
+| `vocabulary` | `cards` | `id, front, back, example?` |
+| `reading` | `questions` | `id, prompt, options, answer` (index); also `text` |
+| `grammar` | `items` | `id, sentence` (with `___`), `answer, answers?, hint?`; also `rule, examples?` |
+| `quiz` | `questions` | `id, prompt, options, answer` (index) |
+| `matching` | `pairs` | `id, left, right` |
+| `ordering` | `items` | `id, words, answer, answers?` |
+| `translation` | `items` | `id, source, answers` |
+
+`test.json` has `type: "test"`, `id`, `title` and `questions`, each with a `kind`:
+`choice` (`prompt, options, answer`), `gap` (`sentence, answer`), `order` (`words, answer`)
+or `translate` (`source, answers`). Typed answers ignore case and punctuation; list extra
+accepted variants in `answers`. `uv run pytest` checks that every file loads and every
+stated answer is accepted.
+
+## Add a lesson type
+Create `modules/<name>.py` with `TITLE`, `TYPE`, `BLURB`, `bp` (most types only need
+`form_lesson_views(bp, TYPE, "<name>.html")`), add its schema to `SCHEMA` in
+`course/schema.py`, and add it to `REGISTRY`.

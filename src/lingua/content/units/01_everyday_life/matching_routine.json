@@ -1,0 +1,12 @@
+{
+  "type": "matching", "id": "routine-match-a2", "title": "My daily routine", "order": 5,
+  "intro": "Match each English phrase with its Polish translation.",
+  "pairs": [
+    {"id": "m1", "left": "get up", "right": "wstawać"},
+    {"id": "m2", "left": "have a shower", "right": "brać prysznic"},
+    {"id": "m3", "left": "go to work", "right": "chodzić do pracy"},
+    {"id": "m4", "left": "do the shopping", "right": "robić zakupy"},
+    {"id": "m5", "left": "cook dinner", "right": "gotować obiad"},
+    {"id": "m6", "left": "go to bed", "right": "iść spać"}
+  ]
+}

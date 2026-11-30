@@ -1,0 +1,20 @@
+{% for s in statuses if s.unit.test %}
+<section class="card unit{% if not s.test_unlocked %} is-locked{% endif %}">
+    {% include '_unit_header.html' %}
+    <p class="unit-text">
+        {% if not s.unlocked %}Locked: pass the previous unit's test first.
+        {% elif not s.test_unlocked %}Complete all lessons first ({{ s.done }} of {{ s.unit.lessons|length }} done).
+        {% elif s.passed %}Passed. Best score {{ s.result.best_score }}/{{ s.result.total }}.
+        {% elif s.result %}Not passed yet. Best score {{ s.result.best_score }}/{{ s.result.total }} after {{ s.result.attempts }} attempt(s).
+        {% else %}Ready: {{ s.unit.test.questions|length }} questions.
+        {% endif %}
+    </p>
+    {% if s.test_unlocked %}
+    <a class="btn{{ ' btn-secondary' if s.passed }} test-start" href="{{ url_for('unit_test.take', unit_id=s.unit.id) }}">
+        {{ 'Retake test' if s.result else 'Take the test' }}
+    </a>
+    {% endif %}
+</section>
+{% else %}
+<p>No unit tests yet.</p>
+{% endfor %}

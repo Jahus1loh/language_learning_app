@@ -1,0 +1,17 @@
+{% if result %}
+<div class="result card {{ 'is-passed' if result.passed else 'is-failed' }}" role="status">
+    <p class="score">{{ 'Passed!' if result.passed else 'Not passed yet.' }}
+        You got {{ result.score }} of {{ result.total }} right ({{ pass_percent }}% needed).</p>
+    {% if result.passed and next_unit %}
+    <p>Unit unlocked: <strong>{{ next_unit.title }}</strong> ({{ next_unit.level }}).</p>
+    {% elif result.passed %}
+    <p>That was the last unit. Congratulations on finishing the course!</p>
+    {% else %}
+    <p>Review the corrections below, revisit the lessons and try again.</p>
+    {% endif %}
+    <div class="row">
+        <a class="btn btn-secondary" href="{{ request.path }}">Retake test</a>
+        <a class="btn" href="{{ url_for('main.home') }}">Back to course</a>
+    </div>
+</div>
+{% endif %}

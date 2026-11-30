@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<div class="page page-narrow">
+    {% include "_lesson_top.html" %}
+    <section class="card rule">
+        {% for paragraph in lesson.rule.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}
+        {% if lesson.examples %}
+        <ul class="examples">{% for example in lesson.examples %}<li>{{ example }}</li>{% endfor %}</ul>
+        {% endif %}
+    </section>
+    {% include '_result.html' %}
+    <form method="post" data-lesson="{{ lesson.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for item in lesson['items'] %}
+        {% include '_gap_item.html' %}
+        {% endfor %}
+        {% if not result %}<button type="submit" class="btn">Check answers</button>{% endif %}
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='item-timer.js') }}"></script>{% endblock %}

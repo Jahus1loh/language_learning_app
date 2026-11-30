@@ -1,0 +1,11 @@
+{
+  "type": "quiz", "id": "cafe-quiz-a2", "title": "At the café", "order": 4,
+  "intro": "Choose what people usually say in these everyday situations.",
+  "questions": [
+    {"id": "q1", "prompt": "The waiter asks what you want. You say:", "options": ["I'd like a cup of tea, please.", "I like a cup of tea.", "Give tea.", "I am liking tea."], "answer": 0},
+    {"id": "q2", "prompt": "You want to pay. You ask:", "options": ["Can I have the menu?", "Could we have the bill, please?", "Where is the kitchen?", "How much are you?"], "answer": 1},
+    {"id": "q3", "prompt": "'Is everything OK with your meal?' A polite answer is:", "options": ["Yes, it's delicious, thanks.", "No problem.", "You're welcome.", "See you later."], "answer": 0},
+    {"id": "q4", "prompt": "Which word is a drink?", "options": ["bread", "juice", "cheese", "menu"], "answer": 1},
+    {"id": "q5", "prompt": "'Would you like anything else?' You don't want more. You say:", "options": ["Yes, please.", "No, that's all, thanks.", "I'm hungry.", "Not at all bill."], "answer": 1}
+  ]
+}

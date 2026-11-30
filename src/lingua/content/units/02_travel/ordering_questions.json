@@ -1,0 +1,11 @@
+{
+  "type": "ordering", "id": "travel-questions-b1", "title": "Questions travellers ask", "order": 3,
+  "items": [
+    {"id": "o1", "words": ["have", "you", "ever", "been", "to", "Spain"], "answer": "Have you ever been to Spain?"},
+    {"id": "o2", "words": ["what", "time", "does", "the", "train", "leave"], "answer": "What time does the train leave?"},
+    {"id": "o3", "words": ["could", "you", "tell", "me", "where", "the", "station", "is"], "answer": "Could you tell me where the station is?"},
+    {"id": "o4", "words": ["how", "long", "does", "it", "take", "to", "get", "there"], "answer": "How long does it take to get there?"},
+    {"id": "o5", "words": ["I", "have", "never", "flown", "before"], "answer": "I have never flown before."},
+    {"id": "o6", "words": ["we", "were", "waiting", "when", "the", "bus", "arrived"], "answers": ["We were waiting when the bus arrived.", "When the bus arrived we were waiting."], "answer": "We were waiting when the bus arrived."}
+  ]
+}

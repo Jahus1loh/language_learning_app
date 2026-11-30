@@ -1,5 +1,5 @@
 {
-  "type": "vocabulary", "id": "food-a2", "title": "Food and drink", "level": "A2",
+  "type": "vocabulary", "id": "food-a2", "title": "Food and drink", "level": "A2", "order": 1,
   "cards": [
     {"id": "f1", "front": "bread", "back": "chleb", "example": "I buy fresh bread every morning."},
     {"id": "f2", "front": "cheese", "back": "ser", "example": "Would you like some cheese?"},

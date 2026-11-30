@@ -1,0 +1,9 @@
+{% if result %}
+<div class="result card" role="status">
+    <p class="score">You got {{ result.score }} of {{ result.total }} right.</p>
+    <div class="row">
+        <a class="btn btn-secondary" href="{{ request.path }}">Try again</a>
+        <a class="btn" href="{{ url_for('main.home') }}">Back to course</a>
+    </div>
+</div>
+{% endif %}

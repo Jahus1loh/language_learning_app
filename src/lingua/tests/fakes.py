@@ -30,3 +30,33 @@ class FakeAccounts:
 
     def get_account_by_id(self, account_id):
         return self.rows.get(account_id)
+
+
+class FakeProgress:
+    def __init__(self):
+        self.lessons, self.attempts = {}, []
+
+    def save_lesson_result(self, account_id, lesson_id, score, total):
+        old = self.lessons.get((account_id, lesson_id), {"best_score": 0})
+        best = max(old["best_score"], score)
+        self.lessons[(account_id, lesson_id)] = {"best_score": best, "total": total}
+
+    def lesson_results(self, account_id):
+        return {lesson: row for (owner, lesson), row in self.lessons.items()
+                if owner == account_id}
+
+    def save_test_attempt(self, account_id, unit_id, score, total, passed):
+        self.attempts.append((account_id, unit_id, score, total, passed))
+
+    def unit_test_results(self, account_id):
+        results = {}
+        for owner, unit_id, score, total, passed in self.attempts:
+            if owner == account_id:
+                results[unit_id] = _merge(results.get(unit_id), score, total, passed)
+        return results
+
+
+def _merge(result, score, total, passed):
+    result = result or {"passed": False, "best_score": 0, "total": total, "attempts": 0}
+    return {"passed": result["passed"] or passed, "best_score": max(result["best_score"], score),
+            "total": total, "attempts": result["attempts"] + 1}

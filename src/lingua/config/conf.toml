@@ -26,6 +26,7 @@ calibration_seconds = 120     # report 4.1: observe 2-3 minutes before judging f
 calibration_min_frames = 300  # ~10 s of visible face, so a baseline is never built from a few frames
 summary_interval_seconds = 60 # one stored metrics row per minute
 poll_interval_ms = 1000       # how often the page asks for the live indicator
+idle_stop_seconds = 15        # stop the camera when the page stops asking (tab closed)
 
 # Passed as-is to behavioral_monitor.FeatureExtractor (the colleague's defaults).
 [vision.extractor]

@@ -22,6 +22,7 @@ from ..database.accounts import (
     get_account_by_id,
 )
 from ..extensions import limiter
+from .vision import stop_camera
 
 bp = Blueprint("auth", __name__)
 
@@ -143,6 +144,8 @@ def register():
 
 @bp.route("/logout", methods=["POST"])
 def logout():
+    if "id" in session:
+        stop_camera(session["id"])
     session.clear()
     flash("You have been logged out.")
     return redirect(url_for("auth.login"))

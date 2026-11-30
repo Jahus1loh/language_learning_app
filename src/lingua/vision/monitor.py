@@ -1,6 +1,8 @@
 """One camera per server: at most one learner's camera session runs at a time."""
 import threading
 
+from src.lingua.config.settings import section
+
 
 class CameraBusyError(Exception):
     """The camera is already used by another learner's session."""
@@ -32,9 +34,11 @@ class Monitor:
                 self.thread, self.account_id = self.start_thread(app, account_id), account_id
 
     def stop(self, account_id):
+        """Stop this learner's session and wait until its last row is saved."""
         with self.lock:
             if self.owned_by(account_id):
                 self.thread.stop()
+                self.thread.join(section("vision")["stop_wait_seconds"])
 
     def status(self, account_id):
         """The live snapshot, or state 'off' when this learner has no running session."""

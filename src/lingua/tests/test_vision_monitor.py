@@ -1,23 +1,7 @@
 import pytest
 
+from src.lingua.tests.fakes import FakeThread
 from src.lingua.vision.monitor import CameraBusyError, Monitor
-
-
-class FakeThread:
-    def __init__(self):
-        self.alive, self.touched = True, 0
-
-    def is_alive(self):
-        return self.alive
-
-    def stop(self):
-        self.alive = False
-
-    def touch(self):
-        self.touched += 1
-
-    def snapshot(self):
-        return {"state": "calibrating"}
 
 
 def monitor():

@@ -89,3 +89,23 @@ class FakeVision:
 
     def save_window(self, session_id, summary):
         self.windows.append((session_id, summary))
+
+
+class FakeThread:
+    def __init__(self):
+        self.alive, self.touched = True, 0
+
+    def is_alive(self):
+        return self.alive
+
+    def stop(self):
+        self.alive = False
+
+    def join(self, timeout):
+        pass
+
+    def touch(self):
+        self.touched += 1
+
+    def snapshot(self):
+        return {"state": "calibrating"}

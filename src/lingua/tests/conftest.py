@@ -5,7 +5,8 @@ from src.lingua.config.config import Config
 from src.lingua.database import progress as progress_repository
 from src.lingua.database import vision as vision_repository
 from src.lingua.routes import auth
-from src.lingua.tests.fakes import FakeAccounts, FakeProgress, FakeVision
+from src.lingua.tests.fakes import FakeAccounts, FakeProgress, FakeThread, FakeVision
+from src.lingua.vision.monitor import Monitor
 
 TEST_CONFIG = {
     "TESTING": True,
@@ -50,8 +51,10 @@ def content_dir():
 
 
 @pytest.fixture
-def app(tmp_path, accounts, progress, content_dir):
-    return create_app(content_dir, overrides={**TEST_CONFIG, "DATA_DIR": tmp_path})
+def app(tmp_path, accounts, progress, vision_store, content_dir):
+    flask_app = create_app(content_dir, overrides={**TEST_CONFIG, "DATA_DIR": tmp_path})
+    flask_app.extensions["vision_monitor"] = Monitor(lambda app, account_id: FakeThread())
+    return flask_app
 
 
 @pytest.fixture

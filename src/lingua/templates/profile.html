@@ -5,6 +5,12 @@
 {% block content %}
 <div class="page">
     <h1>Profile</h1>
+    {% for message in get_flashed_messages() %}
+    <p class="msg msg-success" role="status">
+        <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#check-circle"></use></svg>
+        {{ message }}
+    </p>
+    {% endfor %}
     <div class="card profile">
         <span class="avatar" aria-hidden="true">
             {{ account['username'][0]|upper }}
@@ -51,6 +57,20 @@
                 </tbody>
             </table>
         </div>
+    </section>
+    <section class="card progress-card">
+        <h2>Camera monitoring</h2>
+        {% if camera_consent %}
+        <p>You agreed to camera monitoring. The video is analysed only on this computer, and only
+           per-minute averages (eye and mouth opening, blinks, PERCLOS, yawns) are saved.</p>
+        <form method="post" action="{{ url_for('vision.withdraw') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-secondary">Withdraw consent and delete my camera data</button>
+        </form>
+        {% else %}
+        <p>Camera monitoring is off and no camera data is stored. You can turn it on with the
+           <strong>Camera</strong> button in the top bar. Learning works the same without it.</p>
+        {% endif %}
     </section>
 </div>
 {% endblock %}

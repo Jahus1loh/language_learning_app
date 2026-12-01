@@ -1,7 +1,7 @@
 [project]
 name = "lingua"
 version = "0.1.0"
-description = "Add your description here"
+description = "Adaptive foreign-language learning app with fatigue detection"
 readme = "README.md"
 authors = [
     { name = "Jahus1loh", email = "jan@pastucha.pl" }
@@ -17,6 +17,13 @@ dependencies = [
 
 [project.scripts]
 lingua = "lingua:main"
+
+[project.optional-dependencies]
+vision = [
+    "mediapipe==0.10.21",
+    "numpy==1.26.4",
+    "opencv-contrib-python==4.11.0.86",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]

@@ -31,7 +31,6 @@ def validate_registration(username, email, password):
     return next((e for e in errors if e), None)
 
 
-
 def login_required(view):
     @wraps(view)
     def wrapped_view(*args, **kwargs):

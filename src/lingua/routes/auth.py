@@ -14,6 +14,7 @@ from src.lingua.course.access import current_statuses
 from src.lingua.course.unlocking import course_summary
 from src.lingua.validators import login_required, validate_registration
 
+from ..database import vision as vision_db
 from ..database.accounts import (
     AccountExistsError,
     account_exists,
@@ -22,6 +23,7 @@ from ..database.accounts import (
     get_account_by_id,
 )
 from ..extensions import limiter
+from .vision import stop_camera
 
 bp = Blueprint("auth", __name__)
 
@@ -143,6 +145,8 @@ def register():
 
 @bp.route("/logout", methods=["POST"])
 def logout():
+    if "id" in session:
+        stop_camera(session["id"])
     session.clear()
     flash("You have been logged out.")
     return redirect(url_for("auth.login"))
@@ -157,4 +161,5 @@ def profile():
         return redirect(url_for("auth.login"))
     statuses = current_statuses()
     return render_template("profile.html", account=account, statuses=statuses,
-                           summary=course_summary(statuses))
+                           summary=course_summary(statuses),
+                           camera_consent=vision_db.has_consent(session["id"]))

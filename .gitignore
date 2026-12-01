@@ -12,3 +12,6 @@ wheels/
 # Tool caches
 .ruff_cache/
 .pytest_cache/
+
+# Learner data (events, metrics); personal data, never commit
+src/lingua/data/

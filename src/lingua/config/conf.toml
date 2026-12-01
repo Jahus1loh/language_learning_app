@@ -19,3 +19,25 @@ name = "pythonlogin"
 
 [course]
 pass_threshold = 0.8  # share of correct answers needed to pass a unit test
+
+[vision]
+camera_ids = [0, 1, 2]        # tried in order; the first that delivers an image is used
+calibration_seconds = 120     # report 4.1: observe 2-3 minutes before judging fatigue
+calibration_min_frames = 300  # ~10 s of visible face, so a baseline is never built from a few frames
+summary_interval_seconds = 60 # one stored metrics row per minute
+poll_interval_ms = 1000       # how often the page asks for the live indicator
+idle_stop_seconds = 15        # stop the camera when the page stops asking (tab closed)
+stop_wait_seconds = 5         # how long a stop waits for the thread to save its last row
+arrow_tolerance = 0.1         # live value within ±10% of the baseline shows → instead of ↑/↓
+
+# Passed as-is to behavioral_monitor.FeatureExtractor (the colleague's defaults).
+[vision.extractor]
+ear_threshold = 0.21
+blink_window_seconds = 60.0
+min_blink_duration = 0.05
+max_blink_duration = 1.0
+perclos_window_seconds = 60.0
+max_observation_gap_seconds = 0.5
+yawn_threshold = 0.6
+min_yawn_duration = 0.8
+metric_window_seconds = 60.0

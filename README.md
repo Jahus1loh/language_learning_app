@@ -6,8 +6,9 @@ is the camera-based feature extractor (EAR, MAR, blinks, PERCLOS, yawns).
 
 ## Setup
     uv sync                                            # installs app + dev tools
+    uv sync --extra vision                             # optional: camera monitoring (OpenCV, MediaPipe)
     uv sync --reinstall-package mysql-connector-python # once, after the old mysql packages were removed
-    mysql -u root -p < src/lingua/database/schema.sql  # create the database and tables
+    mysql -u root -p -h 127.0.0.1 < src/lingua/database/schema.sql  # create the database and tables (TCP, so the socket path does not matter)
 
 Create a `.env` file in the project root with the secrets:
 
@@ -33,6 +34,25 @@ The course is a list of **units** (A2 → B1 → B2). Each unit has **Learn** le
 completed, and passing the test (≥ `pass_threshold`, 80% in `conf.toml`) unlocks the next
 unit. Progress is stored in MySQL (`lesson_progress`, `test_attempts`).
 
+## Camera monitoring (stage E2)
+Install the extra with `uv sync --extra vision` and re-run `schema.sql` (it adds the
+`vision_*` tables). Then use the **Camera** button in the navbar. The first time, the learner
+accepts the consent dialog (RODO art. 9, stored in `vision_consents`). After that:
+
+- `vision/camera_thread.py` runs the colleague's `Camera`, `FaceDetector` and `FeatureExtractor`
+  (unchanged, from `src/behavioral_monitor`) in a background thread on this computer;
+- the first `calibration_seconds` (with at least `calibration_min_frames` face frames) give the
+  session baseline (`vision_sessions.baseline_*`);
+- every `summary_interval_seconds` one row of averages goes to `vision_metrics`; no video or
+  landmarks are stored;
+- `static/vision.js` polls `GET /api/vision/status` every `poll_interval_ms` and shows the live
+  values next to the baseline (↑ ↓ →, tolerance `arrow_tolerance`).
+
+The camera stops with the off button, on logout, or after `idle_stop_seconds` without polling
+(closed tab). One camera per server, so a second learner gets "camera in use". *Profile* →
+"Withdraw consent" deletes the consent and every stored camera row. All settings are in
+`[vision]` in `conf.toml`.
+
 ## Layout
 - `app.py`: app factory (`create_app(content_dir=None, overrides=None)`)
 - `config/`: `conf.toml`, settings loader, Flask config
@@ -41,9 +61,13 @@ unit. Progress is stored in MySQL (`lesson_progress`, `test_attempts`).
   `grading.py` (answer checking, the pass rule), `unlocking.py` (what is open),
   `access.py` (Flask helpers, `LockedError`)
 - `database/`: MySQL access; SQL lives in `sql_queries/<name>.sql` (`read_query(name)`),
-  `progress.py` stores lesson results and test attempts
+  `progress.py` stores lesson results and test attempts, `vision.py` camera consent/sessions/metrics
 - `modules/`: one file per lesson type, listed in `modules.REGISTRY`; `common.py` has shared views
 - `routes/`: auth + profile, home (Learn/Test tabs), unit tests, error handlers
+- `vision/`: stage E2 adapter around `src/behavioral_monitor`: `window.py` (averages), `calibration.py`,
+  `tracker.py` (baseline + minute rows + live snapshot), `camera_thread.py`, `monitor.py` (one camera),
+  `session.py`, `store.py`
+- `routes/vision.py`: `/api/vision/{status,consent,start,stop}` and `/profile/vision/withdraw`
 - `events.py`: `POST /api/events` and `record()` append answer times and scores to `data/events.jsonl`
 - `static/`: `api.js` (`postJSON` with CSRF), `item-timer.js` (per-item response times), module scripts
 - `tests/`: pytest suite; `tests/fakes.py` replaces the DB repositories

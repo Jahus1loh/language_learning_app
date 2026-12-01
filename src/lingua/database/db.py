@@ -12,18 +12,6 @@ def get_db():
     return g.db
 
 
-def test_db():
-    db = get_db()
-
-    print("DB connected:", db.is_connected())
-    print("DB host:", db.server_host)
-    print("DB port:", db.server_port)
-
-    with db.cursor() as cursor:
-        cursor.execute("SELECT DATABASE(), VERSION()")
-        print("DB info:", cursor.fetchone())
-
-
 def close_db(exception=None):
     db = g.pop("db", None)
     if db is not None:
@@ -41,6 +29,18 @@ def fetch_all(query_name, params):
 
 
 def execute(query_name, params):
+    """Run a statement and return how many rows it changed."""
     with get_db().cursor(prepared=True) as cursor:
         cursor.execute(read_query(query_name), params)
+        changed = cursor.rowcount
     get_db().commit()
+    return changed
+
+
+def insert(query_name, params):
+    """Run an INSERT and return the new row's id."""
+    with get_db().cursor(prepared=True) as cursor:
+        cursor.execute(read_query(query_name), params)
+        row_id = cursor.lastrowid
+    get_db().commit()
+    return row_id

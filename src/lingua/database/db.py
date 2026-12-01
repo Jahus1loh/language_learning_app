@@ -29,9 +29,12 @@ def fetch_all(query_name, params):
 
 
 def execute(query_name, params):
+    """Run a statement and return how many rows it changed."""
     with get_db().cursor(prepared=True) as cursor:
         cursor.execute(read_query(query_name), params)
+        changed = cursor.rowcount
     get_db().commit()
+    return changed
 
 
 def insert(query_name, params):

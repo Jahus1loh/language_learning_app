@@ -1,3 +1,7 @@
+import mysql.connector
+
+from src.lingua.database import vision as vision_db
+from src.lingua.routes.vision import init_vision
 from src.lingua.vision.monitor import CameraUnavailableError, Monitor
 
 
@@ -81,3 +85,17 @@ def test_withdrawal_is_confirmed_on_the_profile(logged_in_client):
     logged_in_client.post("/api/vision/consent")
     page = logged_in_client.post("/profile/vision/withdraw", follow_redirects=True)
     assert "Your camera data has been deleted" in page.get_data(as_text=True)
+
+
+def test_app_start_closes_sessions_left_open(app, vision_store):
+    vision_store.start_session(1)
+    init_vision(app)
+    assert vision_store.sessions[1]["ended"]
+
+
+def test_app_starts_even_without_the_database(app, monkeypatch):
+    def unreachable():
+        raise mysql.connector.InterfaceError("no server")
+    monkeypatch.setattr(vision_db, "close_open_sessions", unreachable)
+    init_vision(app)
+    assert "vision_monitor" in app.extensions

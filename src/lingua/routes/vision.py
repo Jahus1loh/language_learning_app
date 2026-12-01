@@ -1,4 +1,5 @@
 """Camera monitoring API for the navbar indicator, and consent withdrawal (stage E2)."""
+import mysql.connector
 from flask import Blueprint, current_app, flash, redirect, session, url_for
 
 from src.lingua import vision
@@ -16,6 +17,18 @@ WITHDRAWN_MSG = "Consent withdrawn. Your camera data has been deleted."
 
 def init_vision(app, start_thread=start_camera_session):
     app.extensions["vision_monitor"] = Monitor(start_thread)
+    close_stale_sessions(app)
+
+
+def close_stale_sessions(app):
+    """No camera runs yet when the app starts, so every open session is a leftover."""
+    try:
+        with app.app_context():
+            closed = vision_db.close_open_sessions()
+    except mysql.connector.Error as error:
+        return app.logger.warning("Could not close stale camera sessions: %s", error)
+    if closed:
+        app.logger.info("Closed %d camera session(s) left open by a restart.", closed)
 
 
 @bp.app_context_processor

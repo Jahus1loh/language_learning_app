@@ -84,6 +84,12 @@ class FakeVision:
     def end_session(self, session_id):
         self.sessions[session_id]["ended"] = True
 
+    def close_open_sessions(self):
+        open_ids = [sid for sid, s in self.sessions.items() if not s["ended"]]
+        for session_id in open_ids:
+            self.end_session(session_id)
+        return len(open_ids)
+
     def save_baseline(self, session_id, baseline):
         self.sessions[session_id]["baseline"] = baseline
 

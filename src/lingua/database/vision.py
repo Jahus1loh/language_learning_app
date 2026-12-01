@@ -31,6 +31,11 @@ def end_session(session_id):
     execute("end_vision_session", (session_id,))
 
 
+def close_open_sessions():
+    """Close sessions left open by a restart or crash; returns how many there were."""
+    return execute("close_open_vision_sessions", ())
+
+
 def save_baseline(session_id, baseline):
     execute("update_vision_baseline", (*metric_values(baseline), session_id))
 

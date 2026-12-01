@@ -17,7 +17,7 @@ TEST_CONFIG = {
 ACCOUNT_FUNCTIONS = ("account_exists", "create_account", "get_account", "get_account_by_id")
 PROGRESS_FUNCTIONS = ("save_lesson_result", "lesson_results", "save_test_attempt", "unit_test_results")
 VISION_FUNCTIONS = ("has_consent", "give_consent", "withdraw_consent", "start_session",
-                    "end_session", "save_baseline", "save_window")
+                    "end_session", "close_open_sessions", "save_baseline", "save_window")
 
 
 @pytest.fixture

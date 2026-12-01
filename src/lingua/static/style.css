@@ -876,6 +876,11 @@ a.btn {
     position: relative;
 }
 
+/* .msg sets display: flex, which would otherwise beat the hidden attribute */
+.vision [hidden] {
+    display: none;
+}
+
 .navbar-vision {
     display: inline-flex;
     align-items: center;

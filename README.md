@@ -8,7 +8,7 @@ is the camera-based feature extractor (EAR, MAR, blinks, PERCLOS, yawns).
     uv sync                                            # installs app + dev tools
     uv sync --extra vision                             # optional: camera monitoring (OpenCV, MediaPipe)
     uv sync --reinstall-package mysql-connector-python # once, after the old mysql packages were removed
-    mysql -u root -p < src/lingua/database/schema.sql  # create the database and tables
+    mysql -u root -p -h 127.0.0.1 < src/lingua/database/schema.sql  # create the database and tables (TCP, so the socket path does not matter)
 
 Create a `.env` file in the project root with the secrets:
 

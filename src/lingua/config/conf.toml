@@ -41,3 +41,19 @@ max_observation_gap_seconds = 0.5
 yawn_threshold = 0.38
 min_yawn_duration = 0.6
 metric_window_seconds = 60.0
+
+# Stage E3: camera fatigue score. Each measure is compared with the session baseline.
+# full_change = how far it must move from the baseline to count as fully tired (score 1);
+# positive means "higher is more tired", negative means "lower is more tired".
+[fatigue.vision.full_change]
+perclos = 15.0             # +15 percentage points of time with eyes closed
+blinks_per_minute = 10.0   # +10 blinks per minute
+yawns_per_minute = 1.0     # one more yawn per minute
+ear = -0.05                # eyes 0.05 less open
+
+# Share of each measure in the camera score (normalised, so they need not sum to 1).
+[fatigue.vision.weights]
+perclos = 0.4
+blinks_per_minute = 0.2
+yawns_per_minute = 0.25
+ear = 0.15

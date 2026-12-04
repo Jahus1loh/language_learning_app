@@ -6,6 +6,7 @@ from src.lingua.content import ContentStore
 from src.lingua.course.access import init_access
 from src.lingua.database.db import init_db
 from src.lingua.extensions import init_extensions
+from src.lingua.fatigue.event_buffer import init_event_buffer
 from src.lingua.routes import auth, errors, main, unit_test, vision
 from src.lingua.security import init_security
 
@@ -33,6 +34,7 @@ def init_services(app):
     init_security(app)
     init_access(app)
     vision.init_vision(app)
+    init_event_buffer(app)
 
 
 def register_blueprints(app):

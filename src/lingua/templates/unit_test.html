@@ -7,7 +7,7 @@
     <p class="unit-text">{{ unit.title }} · {{ unit.level }} · {{ test.questions|length }} questions ·
         {{ pass_percent }}% to pass</p>
     {% include '_test_result.html' %}
-    <form method="post" data-lesson="{{ test.id }}">
+    <form method="post" data-lesson="{{ test.id }}" data-activity="{{ test.type }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% for item in test.questions %}
         {% set q = item %}

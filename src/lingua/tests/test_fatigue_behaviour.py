@@ -79,3 +79,26 @@ def test_missing_sub_scores_are_left_out():
     weights = SETTINGS["weights"]
     expected = weights["slowdown"] / (weights["slowdown"] + weights["idle"])
     assert behaviour_score(events, now=events[-1]["t"]) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("bad_ms", ["abc", None, -5, True, [1]])
+def test_broken_answer_times_are_skipped(bad_ms):
+    events = answers([1000] * (BASELINE_ANSWERS + RECENT_ANSWERS))
+    events.append({"kind": "item_answered", "activity": "reading", "ms": bad_ms, "t": 99.0})
+    assert slowdown_score(events, SETTINGS) == 0.0
+
+
+@pytest.mark.parametrize("bad_event", [
+    {"kind": "card_answered", "ms": 1000, "t": 0.0},
+    {"kind": "card_answered", "known": "yes", "ms": 1000, "t": 0.0},
+    {"kind": "lesson_completed", "score": "8", "total": 10, "t": 0.0},
+    {"kind": "lesson_completed", "score": 8, "total": 0, "t": 0.0},
+])
+def test_broken_correctness_is_skipped(bad_event):
+    events = cards([True] * (2 * SAMPLES)) + [bad_event]
+    assert accuracy_score(events, SETTINGS) == 0.0
+
+
+def test_unhashable_activity_falls_back_to_text():
+    events = answers([1000] * (BASELINE_ANSWERS + RECENT_ANSWERS), activity={"x": 1})
+    assert slowdown_score(events, SETTINGS) == 0.0

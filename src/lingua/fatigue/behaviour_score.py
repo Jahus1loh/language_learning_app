@@ -14,12 +14,26 @@ def behaviour_settings():
     return section("fatigue")["behaviour"]
 
 
+def is_number(value):
+    """True for int and float, but not for bool (which Python counts as an int)."""
+    return isinstance(value, int | float) and not isinstance(value, bool)
+
+
+def is_valid_answer(event):
+    """Answers come from the browser, so a missing or broken time is skipped."""
+    return event["kind"] in ANSWER_KINDS and is_number(event.get("ms")) and event["ms"] >= 0
+
+
+def activity(event):
+    """The lesson type sent by the page, else the event kind (e.g. card_answered)."""
+    return str(event.get("activity") or event["kind"])
+
+
 def answer_times(events):
-    """{activity: [ms, ...]} in answer order; the activity is the lesson type, else the kind."""
+    """{activity: [ms, ...]} in answer order."""
     times = {}
-    for event in events:
-        if event["kind"] in ANSWER_KINDS:
-            times.setdefault(event.get("activity", event["kind"]), []).append(event["ms"])
+    for event in filter(is_valid_answer, events):
+        times.setdefault(activity(event), []).append(event["ms"])
     return times
 
 
@@ -37,13 +51,23 @@ def slowdown_score(events, settings):
     return clamp(mean(known) / settings["full_slowdown"]) if known else None
 
 
+def card_correctness(event):
+    known = event.get("known")
+    return float(known) if isinstance(known, bool) else None
+
+
+def score_ratio(event):
+    score, total = event.get("score"), event.get("total")
+    if is_number(score) and is_number(total) and total > 0:
+        return score / total
+    return None
+
+
 def correctness(event):
     """1/0 for a flashcard, score/total for a finished lesson or test, else None."""
     if event["kind"] == "card_answered":
-        return float(event["known"])
-    if event.get("total"):
-        return event["score"] / event["total"]
-    return None
+        return card_correctness(event)
+    return score_ratio(event)
 
 
 def accuracy_score(events, settings):

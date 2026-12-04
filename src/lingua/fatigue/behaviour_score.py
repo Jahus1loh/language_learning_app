@@ -1,0 +1,77 @@
+"""Behavioural fatigue score from this session's events: slower answers, fewer
+correct ones and long idle gaps, combined into one number from 0 (fresh) to 1 (tired).
+Events are the dicts written by events.record()."""
+from itertools import pairwise
+from statistics import mean, median
+
+from src.lingua.config.settings import section
+from src.lingua.fatigue.scoring import clamp, weighted_mean
+
+ANSWER_KINDS = ("card_answered", "item_answered")
+
+
+def behaviour_settings():
+    return section("fatigue")["behaviour"]
+
+
+def answer_times(events):
+    """{activity: [ms, ...]} in answer order; the activity is the lesson type, else the kind."""
+    times = {}
+    for event in events:
+        if event["kind"] in ANSWER_KINDS:
+            times.setdefault(event.get("activity", event["kind"]), []).append(event["ms"])
+    return times
+
+
+def activity_slowdown(times, settings):
+    """How much slower the recent answers are (0.5 = +50%); None until there are enough."""
+    first, last = settings["baseline_answers"], settings["recent_answers"]
+    if len(times) < first + last:
+        return None
+    return median(times[-last:]) / max(median(times[:first]), 1) - 1
+
+
+def slowdown_score(events, settings):
+    slowdowns = [activity_slowdown(times, settings) for times in answer_times(events).values()]
+    known = [slowdown for slowdown in slowdowns if slowdown is not None]
+    return clamp(mean(known) / settings["full_slowdown"]) if known else None
+
+
+def correctness(event):
+    """1/0 for a flashcard, score/total for a finished lesson or test, else None."""
+    if event["kind"] == "card_answered":
+        return float(event["known"])
+    if event.get("total"):
+        return event["score"] / event["total"]
+    return None
+
+
+def accuracy_score(events, settings):
+    samples = [sample for sample in map(correctness, events) if sample is not None]
+    size = settings["accuracy_samples"]
+    if len(samples) < 2 * size:
+        return None
+    drop = mean(samples[:size]) - mean(samples[-size:])
+    return clamp(drop / settings["full_accuracy_drop"])
+
+
+def idle_gaps(events, now, settings):
+    """Gaps between events in the recent window that were longer than idle_gap_seconds."""
+    since = now - settings["idle_window_seconds"]
+    times = [event["t"] for event in events if event["t"] >= since]
+    return sum(later - earlier > settings["idle_gap_seconds"] for earlier, later in pairwise(times))
+
+
+def idle_score(events, now, settings):
+    return clamp(idle_gaps(events, now, settings) / settings["full_idle_gaps"])
+
+
+def behaviour_score(events, now):
+    """0-1 fatigue from this session's events, or None before the first event."""
+    if not events:
+        return None
+    settings = behaviour_settings()
+    scores = {"slowdown": slowdown_score(events, settings),
+              "accuracy": accuracy_score(events, settings),
+              "idle": idle_score(events, now, settings)}
+    return weighted_mean(scores, settings["weights"])

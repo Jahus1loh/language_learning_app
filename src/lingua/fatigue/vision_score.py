@@ -1,24 +1,16 @@
 """Camera fatigue score: how far the learner's measures moved from their
 session baseline towards tiredness, as one number from 0 (fresh) to 1 (tired)."""
 from src.lingua.config.settings import section
+from src.lingua.fatigue.scoring import clamp, weighted_mean
 
 
 def vision_settings():
     return section("fatigue")["vision"]
 
 
-def clamp(value):
-    return min(max(value, 0.0), 1.0)
-
-
 def metric_score(live, base, full_change):
     """0 at the baseline, 1 once the measure moved `full_change` towards fatigue."""
     return clamp((live - base) / full_change)
-
-
-def weighted_mean(scores, weights):
-    total_weight = sum(weights[name] for name in scores)
-    return sum(scores[name] * weights[name] for name in scores) / total_weight
 
 
 def vision_score(means, baseline):

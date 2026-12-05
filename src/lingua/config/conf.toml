@@ -73,3 +73,13 @@ full_idle_gaps = 3          # this many idle gaps counts as fully tired
 slowdown = 0.5
 accuracy = 0.3
 idle = 0.2
+
+# Stage E3: one fatigue score from both sources; if one is missing the other is used alone.
+[fatigue.fusion.weights]
+camera = 0.6
+behaviour = 0.4
+
+[fatigue.levels]
+medium = 0.35     # fused score from which the learner counts as somewhat tired
+high = 0.65       # fused score from which the learner counts as very tired
+hold_seconds = 60 # a new level is shown only after it kept coming out for this long

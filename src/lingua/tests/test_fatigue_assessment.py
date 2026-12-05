@@ -25,7 +25,13 @@ def test_score_maps_to_level(score, level):
     assert level_of(score) == level
 
 
-HOLD = LIMITS["hold_seconds"]
+HOLD = 60  # the hold tests set their own time; conf.toml may use 0 (no hold)
+
+
+def held(seconds=HOLD):
+    hold = LevelHold()
+    hold.hold_seconds = seconds
+    return hold
 
 
 def checks(hold, timeline):
@@ -38,17 +44,22 @@ def test_first_level_is_shown_at_once():
 
 
 def test_new_level_waits_for_the_hold_time():
-    shown = checks(LevelHold(), [(0, "low"), (10, "high"), (10 + HOLD - 1, "high"),
+    shown = checks(held(), [(0, "low"), (10, "high"), (10 + HOLD - 1, "high"),
                                  (10 + HOLD, "high")])
     assert shown == ["low", "low", "low", "high"]
 
 
 def test_level_that_comes_and_goes_is_never_shown():
     timeline = [(second, "high" if second % 20 else "low") for second in range(0, 4 * HOLD, 10)]
-    assert set(checks(LevelHold(), timeline)) == {"low"}
+    assert set(checks(held(), timeline)) == {"low"}
 
 
 def test_going_back_restarts_the_hold():
-    shown = checks(LevelHold(), [(0, "low"), (1, "high"), (HOLD, "low"), (HOLD + 1, "high"),
+    shown = checks(held(), [(0, "low"), (1, "high"), (HOLD, "low"), (HOLD + 1, "high"),
                                  (HOLD + 2, "high")])
     assert shown[-1] == "low"
+
+
+def test_zero_hold_follows_every_change():
+    shown = checks(held(0), [(0, "low"), (1, "high"), (2, "medium")])
+    assert shown == ["low", "high", "medium"]

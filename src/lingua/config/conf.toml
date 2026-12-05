@@ -83,3 +83,6 @@ behaviour = 0.4
 medium = 0.35     # fused score from which the learner counts as somewhat tired
 high = 0.65       # fused score from which the learner counts as very tired
 hold_seconds = 60 # a new level is shown only after it kept coming out for this long
+
+[fatigue.page]
+poll_interval_ms = 5000  # how often the camera panel asks for the fatigue level

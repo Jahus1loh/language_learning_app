@@ -19,6 +19,7 @@
     --error-text: #be123c;
     --success-bg: #d9fbeb;
     --success-text: #0f734a;
+    --warning-text: #b45309;
     --shadow: 0 2px 6px rgb(26 34 48 / 0.05),
         0 16px 40px -16px rgb(26 34 48 / 0.2);
     --shadow-bar: 0 4px 20px rgb(26 34 48 / 0.07);
@@ -49,6 +50,7 @@
         --error-text: #fda4af;
         --success-bg: #0b3326;
         --success-text: #6ee7b7;
+        --warning-text: #fbbf24;
         --shadow: 0 2px 6px rgb(0 0 0 / 0.25), 0 20px 48px -16px rgb(0 0 0 / 0.7);
         --shadow-bar: 0 4px 20px rgb(0 0 0 / 0.4);
         color-scheme: dark;
@@ -994,4 +996,31 @@ a.btn {
 .vision-consent p {
     font-size: 0.9375rem;
     line-height: 1.55;
+}
+
+/* Fatigue level inside the camera panel (stage E3). */
+.fatigue {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+}
+.fatigue summary {
+    cursor: pointer;
+}
+.fatigue-level {
+    font-weight: 600;
+}
+.fatigue-level[data-level="low"] { color: var(--success-text); }
+.fatigue-level[data-level="medium"] { color: var(--warning-text); }
+.fatigue-level[data-level="high"] { color: var(--error-text); }
+.fatigue-sources {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1rem;
+    margin: 0.5rem 0 0;
+    color: var(--text-muted);
+}
+.fatigue-sources dd {
+    margin: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
 }

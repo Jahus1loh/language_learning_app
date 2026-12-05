@@ -8,6 +8,13 @@
     <div class="vision-panel card" id="vision-panel" hidden>
         <h2 class="vision-title">Fatigue monitoring</h2>
         <p class="vision-status" data-vision="status" aria-live="polite">The camera is off.</p>
+        <details class="fatigue" id="fatigue" data-poll-ms="{{ fatigue_poll_ms }}">
+            <summary>Fatigue: <span class="fatigue-level" data-fatigue="level">collecting data…</span></summary>
+            <dl class="fatigue-sources">
+                <dt>Camera</dt><dd data-fatigue="camera">–</dd>
+                <dt>Answers</dt><dd data-fatigue="behaviour">–</dd>
+            </dl>
+        </details>
         <table class="vision-metrics" data-vision="table" hidden>
             <thead><tr><th scope="col">Measure</th><th scope="col">Now</th><th scope="col"><span class="visually-hidden">Trend</span></th><th scope="col">Baseline</th></tr></thead>
             <tbody data-vision="metrics"></tbody>

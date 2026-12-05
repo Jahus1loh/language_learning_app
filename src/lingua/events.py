@@ -6,7 +6,7 @@ from pathlib import Path
 
 from flask import Blueprint, current_app, request, session
 
-from src.lingua.fatigue.event_buffer import event_buffer
+from src.lingua.fatigue.learner_state import learner_states
 from src.lingua.validators import login_required
 
 bp = Blueprint("events", __name__, url_prefix="/api")
@@ -28,7 +28,7 @@ def record(kind, **data):
     """Log the event to events.jsonl and keep it for this session's fatigue score."""
     event = {**data, "account_id": session.get("id"), "t": time.time(), "kind": kind}
     append_to_log(event)
-    event_buffer().add(event["account_id"], event)
+    learner_states().of(event["account_id"]).add_event(event)
 
 
 @bp.post("/events")

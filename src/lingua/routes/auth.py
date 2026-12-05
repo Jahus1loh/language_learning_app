@@ -12,7 +12,7 @@ from werkzeug.security import check_password_hash
 
 from src.lingua.course.access import current_statuses
 from src.lingua.course.unlocking import course_summary
-from src.lingua.fatigue.event_buffer import event_buffer
+from src.lingua.fatigue.learner_state import learner_states
 from src.lingua.validators import login_required, validate_registration
 
 from ..database import vision as vision_db
@@ -64,7 +64,7 @@ def _start_session(account):
     session["loggedin"] = True
     session["id"] = account["id"]
     session["username"] = account["username"]
-    event_buffer().clear(account["id"])
+    learner_states().forget(account["id"])
 
 
 def _login_post():
@@ -146,9 +146,9 @@ def register():
 
 
 def _forget_session(account_id):
-    """The camera and this session's events never outlive the login."""
+    """The camera and this session's fatigue state never outlive the login."""
     stop_camera(account_id)
-    event_buffer().clear(account_id)
+    learner_states().forget(account_id)
 
 
 @bp.route("/logout", methods=["POST"])

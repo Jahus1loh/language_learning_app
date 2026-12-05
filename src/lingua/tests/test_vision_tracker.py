@@ -1,3 +1,5 @@
+import pytest
+
 from src.lingua.config.settings import section
 from src.lingua.tests.test_vision_window import features
 from src.lingua.vision.tracker import SessionTracker
@@ -53,3 +55,16 @@ def test_flush_saves_the_partial_window_only_if_it_has_frames():
     tracker.process(None, now=6)
     tracker.flush(now=7)
     assert [row["frames"] for row in store.windows] == [0]
+
+
+def test_no_last_minute_before_the_first_window_ends():
+    tracker = SessionTracker(0, RecordingStore())
+    tracker.process(features(), now=1)
+    assert tracker.last_minute()[0] is None
+
+
+def test_finished_minute_is_kept_for_the_fatigue_score():
+    tracker = SessionTracker(0, RecordingStore())
+    run(tracker, frames=10, seconds=INTERVAL)
+    means, _ = tracker.last_minute()
+    assert means["ear"] == pytest.approx(features()["EAR"])

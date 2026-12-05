@@ -4,7 +4,7 @@ ANSWER = {"kind": "item_answered", "activity": "reading", "item": "q1", "ms": 15
 def buffered(app, accounts):
     """The events kept in memory for the test learner."""
     account_id = accounts.get_account("tester")["id"]
-    return app.extensions["fatigue_events"].events(account_id)
+    return app.extensions["fatigue_learners"].of(account_id).event_list()
 
 
 def test_posted_answer_is_kept_for_the_fatigue_score(app, accounts, logged_in_client):
@@ -29,3 +29,10 @@ def test_new_login_starts_with_no_events(app, accounts, logged_in_client):
 def test_lesson_form_says_which_activity_it_is(logged_in_client):
     page = logged_in_client.get("/reading/market-b1").get_data(as_text=True)
     assert 'data-activity="reading"' in page
+
+
+def test_logout_forgets_the_held_level(app, accounts, logged_in_client):
+    account_id = accounts.get_account("tester")["id"]
+    app.extensions["fatigue_learners"].of(account_id).held_level("high", now=0)
+    logged_in_client.post("/logout")
+    assert app.extensions["fatigue_learners"].of(account_id).hold.shown is None

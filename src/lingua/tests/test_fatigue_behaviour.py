@@ -102,3 +102,16 @@ def test_broken_correctness_is_skipped(bad_event):
 def test_unhashable_activity_falls_back_to_text():
     events = answers([1000] * (BASELINE_ANSWERS + RECENT_ANSWERS), activity={"x": 1})
     assert slowdown_score(events, SETTINGS) == 0.0
+
+
+def test_being_away_is_not_an_idle_gap():
+    back = SETTINGS["away_seconds"] + 1
+    events = answers([1000], start=0) + answers([1000], start=back)
+    assert idle_score(events, now=back, settings=SETTINGS) == 0.0
+
+
+@pytest.mark.parametrize("kind", ["intervention_accepted", "intervention_finished"])
+def test_pauses_around_our_interventions_are_not_idle(kind):
+    intervention = {"kind": kind, "t": 1.0}
+    events = answers([1000], start=0) + [intervention] + answers([1000], start=IDLE_GAP + 10)
+    assert idle_score(events, now=IDLE_GAP + 10, settings=SETTINGS) == 0.0

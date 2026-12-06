@@ -68,6 +68,7 @@ full_accuracy_drop = 0.3    # 30 percentage points fewer correct answers counts 
 idle_gap_seconds = 60       # no answer for this long is one idle gap
 idle_window_seconds = 600   # only gaps from the last 10 minutes count
 full_idle_gaps = 3          # this many idle gaps counts as fully tired
+away_seconds = 300          # a longer pause means the learner was away (welcome-back card), not tired
 
 [fatigue.behaviour.weights]
 slowdown = 0.5

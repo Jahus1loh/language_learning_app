@@ -79,11 +79,23 @@ def accuracy_score(events, settings):
     return clamp(drop / settings["full_accuracy_drop"])
 
 
+def is_intervention(event):
+    return event["kind"].startswith("intervention_")
+
+
+def is_idle_pause(earlier, later, settings):
+    """A pause from idle_gap_seconds up to away_seconds that none of our interventions caused."""
+    if is_intervention(earlier) or is_intervention(later):
+        return False
+    pause = later["t"] - earlier["t"]
+    return settings["idle_gap_seconds"] < pause <= settings["away_seconds"]
+
+
 def idle_gaps(events, now, settings):
-    """Gaps between events in the recent window that were longer than idle_gap_seconds."""
+    """Idle pauses between the events of the last idle_window_seconds."""
     since = now - settings["idle_window_seconds"]
-    times = [event["t"] for event in events if event["t"] >= since]
-    return sum(later - earlier > settings["idle_gap_seconds"] for earlier, later in pairwise(times))
+    recent = [event for event in events if event["t"] >= since]
+    return sum(is_idle_pause(earlier, later, settings) for earlier, later in pairwise(recent))
 
 
 def idle_score(events, now, settings):

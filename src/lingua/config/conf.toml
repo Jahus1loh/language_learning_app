@@ -85,5 +85,15 @@ medium = 0.35     # fused score from which the learner counts as somewhat tired
 high = 0.65       # fused score from which the learner counts as very tired
 hold_seconds = 0  # a new level is shown only after it kept coming out this long (0 = at once)
 
+# Stage E3: interventions (przerywniki). The welcome-back card after away_seconds
+# ([fatigue.behaviour]) has its own rule and ignores this cooldown.
+[fatigue.interventions]
+cooldown_seconds = 600   # no new fatigue intervention for 10 min after one was shown,
+                         # unless the level got higher since then
+
+[fatigue.interventions.by_level]
+medium = "micro_exercise"   # short eye or breathing exercise
+high = "break_menu"         # rest, workout or funny video, plus lighter content
+
 [fatigue.page]
 poll_interval_ms = 5000  # how often the camera panel asks for the fatigue level

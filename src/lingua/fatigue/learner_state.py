@@ -6,6 +6,7 @@ import threading
 from flask import current_app
 
 from src.lingua.fatigue.assessment import LevelHold
+from src.lingua.fatigue.interventions import InterventionHistory, next_intervention
 
 
 class LearnerState:
@@ -13,6 +14,7 @@ class LearnerState:
         self.lock = threading.Lock()
         self.events = []
         self.hold = LevelHold()
+        self.interventions = InterventionHistory()
 
     def add_event(self, event):
         with self.lock:
@@ -25,6 +27,14 @@ class LearnerState:
     def held_level(self, level, now):
         with self.lock:
             return self.hold.check(level, now)
+
+    def suggested_intervention(self, level, now):
+        with self.lock:
+            return next_intervention(level, self.interventions, self.events, now)
+
+    def intervention_shown(self, kind, level, now):
+        with self.lock:
+            self.interventions.record_shown(kind, level, now)
 
 
 class LearnerStates:

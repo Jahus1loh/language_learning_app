@@ -10,7 +10,7 @@ def test_status_needs_login(client):
 def test_nothing_known_before_the_first_answer(logged_in_client):
     status = logged_in_client.get("/api/fatigue/status").get_json()
     assert status == {"level": None, "score": None, "camera": None, "behaviour": None,
-                      "camera_on": False}
+                      "intervention": None, "camera_on": False}
 
 
 def test_answers_alone_give_a_level(logged_in_client):

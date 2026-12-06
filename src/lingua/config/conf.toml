@@ -92,6 +92,7 @@ cooldown_seconds = 600   # no new fatigue intervention for 10 min after one was 
                          # unless the level got higher since then
 content_folder = "interventions"  # exercises.json and videos.json, inside [app] content_dir
 rest_seconds = 120       # length of the plain rest in the break menu
+warmup_cards = 3         # easy flashcards on the welcome-back card
 
 [fatigue.interventions.by_level]
 medium = "micro_exercise"   # short eye or breathing exercise

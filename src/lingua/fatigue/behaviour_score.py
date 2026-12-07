@@ -71,11 +71,13 @@ def correctness(event):
 
 
 def accuracy_score(events, settings):
+    """The last accuracy_samples compared with all earlier ones, so a weak start
+    does not hide a later drop. None until there are as many earlier samples."""
     samples = [sample for sample in map(correctness, events) if sample is not None]
     size = settings["accuracy_samples"]
     if len(samples) < 2 * size:
         return None
-    drop = mean(samples[:size]) - mean(samples[-size:])
+    drop = mean(samples[:-size]) - mean(samples[-size:])
     return clamp(drop / settings["full_accuracy_drop"])
 
 

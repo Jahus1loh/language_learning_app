@@ -115,3 +115,17 @@ def test_pauses_around_our_interventions_are_not_idle(kind):
     intervention = {"kind": kind, "t": 1.0}
     events = answers([1000], start=0) + [intervention] + answers([1000], start=IDLE_GAP + 10)
     assert idle_score(events, now=IDLE_GAP + 10, settings=SETTINGS) == 0.0
+
+
+def test_weak_start_does_not_hide_a_later_drop():
+    events = cards([False] * SAMPLES + [True] * (3 * SAMPLES) + [False] * (SAMPLES // 2)
+                   + [True] * (SAMPLES - SAMPLES // 2))
+    earlier = (3 * SAMPLES) / (4 * SAMPLES)
+    recent = (SAMPLES - SAMPLES // 2) / SAMPLES
+    expected = min((earlier - recent) / SETTINGS["full_accuracy_drop"], 1.0)
+    assert accuracy_score(events, SETTINGS) == pytest.approx(expected)
+
+
+def test_baseline_is_every_sample_before_the_last_ones():
+    events = cards([True] * (2 * SAMPLES) + [False] * SAMPLES + [True] * SAMPLES)
+    assert accuracy_score(events, SETTINGS) == 0.0

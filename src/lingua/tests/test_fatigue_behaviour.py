@@ -129,3 +129,9 @@ def test_weak_start_does_not_hide_a_later_drop():
 def test_baseline_is_every_sample_before_the_last_ones():
     events = cards([True] * (2 * SAMPLES) + [False] * SAMPLES + [True] * SAMPLES)
     assert accuracy_score(events, SETTINGS) == 0.0
+
+
+def test_slow_start_does_not_hide_a_later_slowdown():
+    events = answers([3000] * BASELINE_ANSWERS + [1000] * (2 * BASELINE_ANSWERS)
+                     + [2000] * RECENT_ANSWERS)
+    assert slowdown_score(events, SETTINGS) == pytest.approx(1.0 / SETTINGS["full_slowdown"])

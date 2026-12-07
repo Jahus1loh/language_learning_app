@@ -60,8 +60,8 @@ ear = 0.15
 
 # Stage E3: behavioural fatigue score from this session's answers.
 [fatigue.behaviour]
-baseline_answers = 8        # first answers of each activity: the learner's normal pace
-recent_answers = 8          # latest answers of that activity, compared with the normal pace
+baseline_answers = 8        # earlier answers of an activity needed before slowdown counts
+recent_answers = 8          # latest answers of that activity, compared with all earlier ones
 full_slowdown = 1.0         # answering twice as slowly (+100%) counts as fully tired
 accuracy_samples = 8        # last correctness samples, compared with all earlier ones (flashcards, lesson and test scores)
 full_accuracy_drop = 0.3    # 30 percentage points fewer correct answers counts as fully tired

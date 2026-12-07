@@ -38,11 +38,13 @@ def answer_times(events):
 
 
 def activity_slowdown(times, settings):
-    """How much slower the recent answers are (0.5 = +50%); None until there are enough."""
-    first, last = settings["baseline_answers"], settings["recent_answers"]
-    if len(times) < first + last:
+    """How much slower the last recent_answers are than all earlier answers of the activity
+    (0.5 = +50%), so a slow start does not hide a later slowdown. None until there are
+    baseline_answers earlier ones."""
+    earlier_needed, last = settings["baseline_answers"], settings["recent_answers"]
+    if len(times) < earlier_needed + last:
         return None
-    return median(times[-last:]) / max(median(times[:first]), 1) - 1
+    return median(times[-last:]) / max(median(times[:-last]), 1) - 1
 
 
 def slowdown_score(events, settings):

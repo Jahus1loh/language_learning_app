@@ -1081,3 +1081,10 @@ a.btn {
     font-size: 1.25rem;
     color: var(--accent-soft-text);
 }
+
+/* Unit test card note while fatigue is high (stage E3). */
+.test-later {
+    margin: 0 0 0.75rem;
+    color: var(--warning-text);
+    font-weight: 600;
+}

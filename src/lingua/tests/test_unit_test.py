@@ -50,3 +50,8 @@ def test_test_tab_offers_the_test_when_ready(ready_client):
 def test_no_interventions_during_the_test(ready_client):
     page = ready_client.get(URL).get_data(as_text=True)
     assert "interventions.js" not in page and 'id="intervention-card"' not in page
+
+
+def test_ready_test_has_the_better_later_note(ready_client):
+    page = ready_client.get("/home?tab=test").get_data(as_text=True)
+    assert "data-fatigue-later hidden" in page

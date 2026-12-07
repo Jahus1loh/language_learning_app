@@ -22,8 +22,15 @@
     part("behaviour").textContent = percent(status.behaviour);
   }
 
+  function markTests(status) {
+    document.querySelectorAll("[data-fatigue-later]").forEach((note) => {
+      note.hidden = status.level !== "high";
+    });
+  }
+
   function announce(status) {
     render(status);
+    markTests(status);
     document.dispatchEvent(new CustomEvent("fatigue:status", { detail: status }));
   }
 

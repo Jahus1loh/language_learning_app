@@ -10,7 +10,7 @@
         {% endif %}
     </section>
     {% include '_result.html' %}
-    <form method="post" data-lesson="{{ lesson.id }}">
+    <form method="post" data-lesson="{{ lesson.id }}" data-activity="{{ lesson.type }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% for item in lesson['items'] %}
         {% include '_gap_item.html' %}

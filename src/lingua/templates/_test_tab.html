@@ -10,6 +10,8 @@
         {% endif %}
     </p>
     {% if s.test_unlocked %}
+    {# Shown by static/fatigue.js while the fatigue level is high (stage E3). #}
+    <p class="test-later" data-fatigue-later hidden>You seem tired. It may be better to take the test later.</p>
     <a class="btn{{ ' btn-secondary' if s.passed }} test-start" href="{{ url_for('unit_test.take', unit_id=s.unit.id) }}">
         {{ 'Retake test' if s.result else 'Take the test' }}
     </a>

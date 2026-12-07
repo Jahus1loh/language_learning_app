@@ -18,6 +18,7 @@ class SessionTracker:
         self.interval = section("vision")["summary_interval_seconds"]
         self.store = store
         self.features = None
+        self.last_means = None
 
     def process(self, features, now):
         """Take one frame's features (None when no face was found)."""
@@ -38,6 +39,7 @@ class SessionTracker:
         """Save the current window (if it saw any frame) and start a new one."""
         if self.window.face_frames + self.window.missed_frames:
             self.store.save_window(self.window.summary(now))
+            self.last_means = self.window.means()
         self.window = WindowAverage(now)
 
     def state(self):
@@ -50,3 +52,7 @@ class SessionTracker:
         live = live_values(self.features) if self.features else None
         return {"state": self.state(), "seconds_left": self.calibration.seconds_left(now),
                 "live": live, "baseline": self.calibration.baseline}
+
+    def last_minute(self):
+        """(means of the last finished minute, baseline) for the fatigue score."""
+        return self.last_means, self.calibration.baseline

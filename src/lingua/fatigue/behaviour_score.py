@@ -14,21 +14,37 @@ def behaviour_settings():
     return section("fatigue")["behaviour"]
 
 
+def is_number(value):
+    """True for int and float, but not for bool (which Python counts as an int)."""
+    return isinstance(value, int | float) and not isinstance(value, bool)
+
+
+def is_valid_answer(event):
+    """Answers come from the browser, so a missing or broken time is skipped."""
+    return event["kind"] in ANSWER_KINDS and is_number(event.get("ms")) and event["ms"] >= 0
+
+
+def activity(event):
+    """The lesson type sent by the page, else the event kind (e.g. card_answered)."""
+    return str(event.get("activity") or event["kind"])
+
+
 def answer_times(events):
-    """{activity: [ms, ...]} in answer order; the activity is the lesson type, else the kind."""
+    """{activity: [ms, ...]} in answer order."""
     times = {}
-    for event in events:
-        if event["kind"] in ANSWER_KINDS:
-            times.setdefault(event.get("activity", event["kind"]), []).append(event["ms"])
+    for event in filter(is_valid_answer, events):
+        times.setdefault(activity(event), []).append(event["ms"])
     return times
 
 
 def activity_slowdown(times, settings):
-    """How much slower the recent answers are (0.5 = +50%); None until there are enough."""
-    first, last = settings["baseline_answers"], settings["recent_answers"]
-    if len(times) < first + last:
+    """How much slower the last recent_answers are than all earlier answers of the activity
+    (0.5 = +50%), so a slow start does not hide a later slowdown. None until there are
+    baseline_answers earlier ones."""
+    earlier_needed, last = settings["baseline_answers"], settings["recent_answers"]
+    if len(times) < earlier_needed + last:
         return None
-    return median(times[-last:]) / max(median(times[:first]), 1) - 1
+    return median(times[-last:]) / max(median(times[:-last]), 1) - 1
 
 
 def slowdown_score(events, settings):
@@ -37,29 +53,53 @@ def slowdown_score(events, settings):
     return clamp(mean(known) / settings["full_slowdown"]) if known else None
 
 
-def correctness(event):
-    """1/0 for a flashcard, score/total for a finished lesson or test, else None."""
-    if event["kind"] == "card_answered":
-        return float(event["known"])
-    if event.get("total"):
-        return event["score"] / event["total"]
+def card_correctness(event):
+    known = event.get("known")
+    return float(known) if isinstance(known, bool) else None
+
+
+def score_ratio(event):
+    score, total = event.get("score"), event.get("total")
+    if is_number(score) and is_number(total) and total > 0:
+        return score / total
     return None
 
 
+def correctness(event):
+    """1/0 for a flashcard, score/total for a finished lesson or test, else None."""
+    if event["kind"] == "card_answered":
+        return card_correctness(event)
+    return score_ratio(event)
+
+
 def accuracy_score(events, settings):
+    """The last accuracy_samples compared with all earlier ones, so a weak start
+    does not hide a later drop. None until there are as many earlier samples."""
     samples = [sample for sample in map(correctness, events) if sample is not None]
     size = settings["accuracy_samples"]
     if len(samples) < 2 * size:
         return None
-    drop = mean(samples[:size]) - mean(samples[-size:])
+    drop = mean(samples[:-size]) - mean(samples[-size:])
     return clamp(drop / settings["full_accuracy_drop"])
 
 
+def is_intervention(event):
+    return event["kind"].startswith("intervention_")
+
+
+def is_idle_pause(earlier, later, settings):
+    """A pause from idle_gap_seconds up to away_seconds that none of our interventions caused."""
+    if is_intervention(earlier) or is_intervention(later):
+        return False
+    pause = later["t"] - earlier["t"]
+    return settings["idle_gap_seconds"] < pause <= settings["away_seconds"]
+
+
 def idle_gaps(events, now, settings):
-    """Gaps between events in the recent window that were longer than idle_gap_seconds."""
+    """Idle pauses between the events of the last idle_window_seconds."""
     since = now - settings["idle_window_seconds"]
-    times = [event["t"] for event in events if event["t"] >= since]
-    return sum(later - earlier > settings["idle_gap_seconds"] for earlier, later in pairwise(times))
+    recent = [event for event in events if event["t"] >= since]
+    return sum(is_idle_pause(earlier, later, settings) for earlier, later in pairwise(recent))
 
 
 def idle_score(events, now, settings):

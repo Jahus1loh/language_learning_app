@@ -7,7 +7,7 @@
         {% for paragraph in lesson.text.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}
     </article>
     {% include '_result.html' %}
-    <form method="post" data-lesson="{{ lesson.id }}">
+    <form method="post" data-lesson="{{ lesson.id }}" data-activity="{{ lesson.type }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% for q in lesson.questions %}
         {% include '_choice_question.html' %}

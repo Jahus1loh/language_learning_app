@@ -5,7 +5,7 @@
     {% include "_lesson_top.html" %}
     <p class="unit-text">{{ lesson.intro or 'Translate each sentence into English.' }}</p>
     {% include '_result.html' %}
-    <form method="post" data-lesson="{{ lesson.id }}">
+    <form method="post" data-lesson="{{ lesson.id }}" data-activity="{{ lesson.type }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% for item in lesson['items'] %}
         {% include '_translate_item.html' %}

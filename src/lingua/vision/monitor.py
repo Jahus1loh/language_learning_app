@@ -46,3 +46,7 @@ class Monitor:
             return {"state": "off"}
         self.thread.touch()
         return self.thread.snapshot()
+
+    def last_minute(self, account_id):
+        """(last minute means, baseline) of this learner's camera, or (None, None) when off."""
+        return self.thread.last_minute() if self.owned_by(account_id) else (None, None)

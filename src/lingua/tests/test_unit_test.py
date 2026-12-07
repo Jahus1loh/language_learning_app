@@ -45,3 +45,13 @@ def test_seventy_percent_is_not_enough(ready_client, progress, answers):
 
 def test_test_tab_offers_the_test_when_ready(ready_client):
     assert b"Take the test" in ready_client.get("/home?tab=test").data
+
+
+def test_no_interventions_during_the_test(ready_client):
+    page = ready_client.get(URL).get_data(as_text=True)
+    assert "interventions.js" not in page and 'id="intervention-card"' not in page
+
+
+def test_ready_test_has_the_better_later_note(ready_client):
+    page = ready_client.get("/home?tab=test").get_data(as_text=True)
+    assert "data-fatigue-later hidden" in page

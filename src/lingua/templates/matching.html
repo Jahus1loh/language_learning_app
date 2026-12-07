@@ -5,7 +5,7 @@
     {% include "_lesson_top.html" %}
     {% if lesson.intro %}<p class="unit-text">{{ lesson.intro }}</p>{% endif %}
     {% include '_result.html' %}
-    <form method="post" data-lesson="{{ lesson.id }}">
+    <form method="post" data-lesson="{{ lesson.id }}" data-activity="{{ lesson.type }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% for item in lesson.pairs %}
         <div class="question match-row" data-item="{{ item.id }}">

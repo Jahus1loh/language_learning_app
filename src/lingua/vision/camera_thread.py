@@ -26,6 +26,9 @@ class CameraThread(threading.Thread):
     def snapshot(self):
         return self.tracker.snapshot(time.monotonic())
 
+    def last_minute(self):
+        return self.tracker.last_minute()
+
     def _should_run(self):
         idle = time.monotonic() - self.last_touch > self.idle_limit
         return not (self.stopping.is_set() or idle)

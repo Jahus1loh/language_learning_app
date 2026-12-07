@@ -100,6 +100,7 @@ class FakeVision:
 class FakeThread:
     def __init__(self):
         self.alive, self.touched = True, 0
+        self.minute = (None, None)
 
     def is_alive(self):
         return self.alive
@@ -115,3 +116,6 @@ class FakeThread:
 
     def snapshot(self):
         return {"state": "calibrating"}
+
+    def last_minute(self):
+        return self.minute

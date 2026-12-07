@@ -10,7 +10,8 @@
   function logAnswer(itemId) {
     const now = performance.now();
     postJSON("/api/events", { kind: "item_answered", lesson: form.dataset.lesson,
-                              item: itemId, ms: Math.round(now - last) }).catch(() => {});
+                              activity: form.dataset.activity, item: itemId,
+                              ms: Math.round(now - last) }).catch(() => {});
     last = now;
   }
 

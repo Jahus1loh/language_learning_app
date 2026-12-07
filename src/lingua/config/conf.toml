@@ -60,16 +60,43 @@ ear = 0.15
 
 # Stage E3: behavioural fatigue score from this session's answers.
 [fatigue.behaviour]
-baseline_answers = 8        # first answers of each activity: the learner's normal pace
-recent_answers = 8          # latest answers of that activity, compared with the normal pace
+baseline_answers = 8        # earlier answers of an activity needed before slowdown counts
+recent_answers = 8          # latest answers of that activity, compared with all earlier ones
 full_slowdown = 1.0         # answering twice as slowly (+100%) counts as fully tired
-accuracy_samples = 8        # first / last correctness samples (flashcards, lesson and test scores)
+accuracy_samples = 8        # last correctness samples, compared with all earlier ones (flashcards, lesson and test scores)
 full_accuracy_drop = 0.3    # 30 percentage points fewer correct answers counts as fully tired
 idle_gap_seconds = 60       # no answer for this long is one idle gap
 idle_window_seconds = 600   # only gaps from the last 10 minutes count
 full_idle_gaps = 3          # this many idle gaps counts as fully tired
+away_seconds = 300          # a longer pause means the learner was away (welcome-back card), not tired
 
 [fatigue.behaviour.weights]
 slowdown = 0.5
 accuracy = 0.3
 idle = 0.2
+
+# Stage E3: one fatigue score from both sources; if one is missing the other is used alone.
+[fatigue.fusion.weights]
+camera = 0.6
+behaviour = 0.4
+
+[fatigue.levels]
+medium = 0.35     # fused score from which the learner counts as somewhat tired
+high = 0.65       # fused score from which the learner counts as very tired
+hold_seconds = 0  # a new level is shown only after it kept coming out this long (0 = at once)
+
+# Stage E3: interventions (przerywniki). The welcome-back card after away_seconds
+# ([fatigue.behaviour]) has its own rule and ignores this cooldown.
+[fatigue.interventions]
+cooldown_seconds = 600   # no new fatigue intervention for 10 min after one was shown,
+                         # unless the level got higher since then
+content_folder = "interventions"  # exercises.json and videos.json, inside [app] content_dir
+rest_seconds = 120       # length of the plain rest in the break menu
+warmup_cards = 3         # easy flashcards on the welcome-back card
+
+[fatigue.interventions.by_level]
+medium = "micro_exercise"   # short eye or breathing exercise
+high = "break_menu"         # rest, workout or funny video, plus lighter content
+
+[fatigue.page]
+poll_interval_ms = 5000  # how often the camera panel asks for the fatigue level

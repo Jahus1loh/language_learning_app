@@ -1,0 +1,34 @@
+{
+  "exercises": [
+    {
+      "id": "eyes", "intervention": "micro_exercise", "title": "Eye break (20-20-20)",
+      "steps": [
+        {"text": "Look at something at least 6 metres away.", "seconds": 20},
+        {"text": "Close your eyes and let them relax.", "seconds": 10},
+        {"text": "Open your eyes and blink slowly a few times.", "seconds": 10}
+      ]
+    },
+    {
+      "id": "breathing", "intervention": "micro_exercise", "title": "Slow breathing",
+      "steps": [
+        {"text": "Breathe in slowly through your nose.", "seconds": 4},
+        {"text": "Breathe out slowly through your mouth.", "seconds": 6},
+        {"text": "Breathe in slowly through your nose.", "seconds": 4},
+        {"text": "Breathe out slowly through your mouth.", "seconds": 6},
+        {"text": "Breathe in slowly through your nose.", "seconds": 4},
+        {"text": "Breathe out slowly through your mouth.", "seconds": 6}
+      ]
+    },
+    {
+      "id": "desk-workout", "intervention": "workout", "title": "Two-minute desk workout",
+      "steps": [
+        {"text": "Roll your shoulders backwards, slowly.", "seconds": 20},
+        {"text": "Tilt your head slowly from side to side.", "seconds": 20},
+        {"text": "Stand up and stretch your arms up high.", "seconds": 15},
+        {"text": "Do 10 slow squats (or stand up and sit down on your chair).", "seconds": 30},
+        {"text": "March on the spot.", "seconds": 30},
+        {"text": "Shake out your hands and arms.", "seconds": 10}
+      ]
+    }
+  ]
+}

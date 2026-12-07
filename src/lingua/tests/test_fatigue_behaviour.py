@@ -79,3 +79,59 @@ def test_missing_sub_scores_are_left_out():
     weights = SETTINGS["weights"]
     expected = weights["slowdown"] / (weights["slowdown"] + weights["idle"])
     assert behaviour_score(events, now=events[-1]["t"]) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("bad_ms", ["abc", None, -5, True, [1]])
+def test_broken_answer_times_are_skipped(bad_ms):
+    events = answers([1000] * (BASELINE_ANSWERS + RECENT_ANSWERS))
+    events.append({"kind": "item_answered", "activity": "reading", "ms": bad_ms, "t": 99.0})
+    assert slowdown_score(events, SETTINGS) == 0.0
+
+
+@pytest.mark.parametrize("bad_event", [
+    {"kind": "card_answered", "ms": 1000, "t": 0.0},
+    {"kind": "card_answered", "known": "yes", "ms": 1000, "t": 0.0},
+    {"kind": "lesson_completed", "score": "8", "total": 10, "t": 0.0},
+    {"kind": "lesson_completed", "score": 8, "total": 0, "t": 0.0},
+])
+def test_broken_correctness_is_skipped(bad_event):
+    events = cards([True] * (2 * SAMPLES)) + [bad_event]
+    assert accuracy_score(events, SETTINGS) == 0.0
+
+
+def test_unhashable_activity_falls_back_to_text():
+    events = answers([1000] * (BASELINE_ANSWERS + RECENT_ANSWERS), activity={"x": 1})
+    assert slowdown_score(events, SETTINGS) == 0.0
+
+
+def test_being_away_is_not_an_idle_gap():
+    back = SETTINGS["away_seconds"] + 1
+    events = answers([1000], start=0) + answers([1000], start=back)
+    assert idle_score(events, now=back, settings=SETTINGS) == 0.0
+
+
+@pytest.mark.parametrize("kind", ["intervention_accepted", "intervention_finished"])
+def test_pauses_around_our_interventions_are_not_idle(kind):
+    intervention = {"kind": kind, "t": 1.0}
+    events = answers([1000], start=0) + [intervention] + answers([1000], start=IDLE_GAP + 10)
+    assert idle_score(events, now=IDLE_GAP + 10, settings=SETTINGS) == 0.0
+
+
+def test_weak_start_does_not_hide_a_later_drop():
+    events = cards([False] * SAMPLES + [True] * (3 * SAMPLES) + [False] * (SAMPLES // 2)
+                   + [True] * (SAMPLES - SAMPLES // 2))
+    earlier = (3 * SAMPLES) / (4 * SAMPLES)
+    recent = (SAMPLES - SAMPLES // 2) / SAMPLES
+    expected = min((earlier - recent) / SETTINGS["full_accuracy_drop"], 1.0)
+    assert accuracy_score(events, SETTINGS) == pytest.approx(expected)
+
+
+def test_baseline_is_every_sample_before_the_last_ones():
+    events = cards([True] * (2 * SAMPLES) + [False] * SAMPLES + [True] * SAMPLES)
+    assert accuracy_score(events, SETTINGS) == 0.0
+
+
+def test_slow_start_does_not_hide_a_later_slowdown():
+    events = answers([3000] * BASELINE_ANSWERS + [1000] * (2 * BASELINE_ANSWERS)
+                     + [2000] * RECENT_ANSWERS)
+    assert slowdown_score(events, SETTINGS) == pytest.approx(1.0 / SETTINGS["full_slowdown"])

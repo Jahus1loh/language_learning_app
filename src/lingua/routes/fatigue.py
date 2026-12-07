@@ -7,11 +7,14 @@ from flask import Blueprint, request, session
 from src.lingua import events
 from src.lingua.config.settings import section
 from src.lingua.content import store
+from src.lingua.database import progress
 from src.lingua.fatigue.content import exercises, videos
-from src.lingua.fatigue.interventions import WELCOME_BACK
+from src.lingua.fatigue.interventions import BREAK_MENU, WELCOME_BACK
 from src.lingua.fatigue.learner_state import learner_states
+from src.lingua.fatigue.review import review_deck
 from src.lingua.fatigue.status import camera_score, fatigue_status
 from src.lingua.fatigue.warmup import warmup
+from src.lingua.modules import lesson_url
 from src.lingua.routes.vision import monitor
 from src.lingua.validators import login_required
 
@@ -38,10 +41,18 @@ def current_status(account_id):
     return state, fatigue_status(state, camera_score(monitor(), account_id), time.time())
 
 
-def with_warmup(status, state):
-    """The welcome-back card also needs its flashcards."""
+def review_link():
+    """The deck the break menu offers as lighter content, or None."""
+    deck = review_deck(store(), progress.lesson_results(session["id"]))
+    return {"id": deck["id"], "title": deck["title"], "url": lesson_url(deck)} if deck else None
+
+
+def with_extras(status, state):
+    """The welcome-back card needs its flashcards, the break menu a deck to review."""
     if status["intervention"] == WELCOME_BACK:
         status["warmup"] = warmup(store(), state.event_list())
+    if status["intervention"] == BREAK_MENU:
+        status["review"] = review_link()
     return status
 
 
@@ -50,7 +61,7 @@ def with_warmup(status, state):
 def status():
     account_id = session["id"]
     state, current = current_status(account_id)
-    return {**rounded(with_warmup(current, state)), "camera_on": monitor().owned_by(account_id)}
+    return {**rounded(with_extras(current, state)), "camera_on": monitor().owned_by(account_id)}
 
 
 @bp.get("/api/fatigue/content")

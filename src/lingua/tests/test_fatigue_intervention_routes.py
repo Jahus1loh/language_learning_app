@@ -80,3 +80,13 @@ def test_closing_the_welcome_card_ends_the_absence(app, accounts, logged_in_clie
 def test_content_lists_exercises_videos_and_rest(logged_in_client):
     content = logged_in_client.get("/api/fatigue/content").get_json()
     assert content["exercises"] and content["videos"] and content["rest_seconds"] > 0
+
+
+def test_break_menu_offers_the_completed_deck(tired_client, progress):
+    progress.save_lesson_result(1, "food-a2", 5, 5)
+    review = status(tired_client)["review"]
+    assert review["id"] == "food-a2" and review["url"] == "/flashcards/food-a2"
+
+
+def test_review_is_only_sent_with_the_break_menu(logged_in_client):
+    assert "review" not in status(logged_in_client)

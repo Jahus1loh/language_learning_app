@@ -8,6 +8,7 @@ from src.lingua.fatigue.assessment import LEVELS
 PRESENCE_KINDS = ("card_answered", "item_answered", "lesson_completed", "test_submitted",
                   "intervention_finished", "intervention_dismissed")
 WELCOME_BACK = "welcome_back"
+BREAK_MENU = "break_menu"
 
 
 def intervention_settings():

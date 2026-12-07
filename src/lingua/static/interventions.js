@@ -15,7 +15,8 @@
 
   // ---- reporting and content ----
   function report(action) {
-    postJSON("/api/fatigue/intervention", { type: open, action, choice }).catch(() => {});
+    const body = { type: open, action, choice: choice.slice(0, 40) };
+    return postJSON("/api/fatigue/intervention", body).catch(() => {});
   }
 
   async function loadContent() {
@@ -110,9 +111,24 @@
   }
 
   // ---- break menu: rest, workout or funny video ----
-  async function openBreak() {
+  async function openBreak(status) {
     await loadContent();
     show("break");
+    if (status.review) showReview(status.review);
+  }
+
+  function showReview(deck) {
+    part("review").textContent = `review the "${deck.title}" flashcards`;
+    part("review").href = deck.url;
+    part("review").dataset.deck = deck.id;
+    part("lighter").hidden = false;
+  }
+
+  async function startReview(link) {
+    choice = `review:${link.dataset.deck}`;
+    await report("accepted");
+    await report("finished");
+    window.location.assign(link.href);
   }
 
   function startRest(button) {
@@ -172,6 +188,7 @@
     rest: startRest,
     workout: startWorkout,
     video: startVideo,
+    review: startReview,
     flip: flipWarmupCard,
     next: nextWarmupCard,
   };
@@ -195,7 +212,9 @@
 
   function onClick(event) {
     const button = event.target.closest("[data-action]");
-    if (button) ACTIONS[button.dataset.action](button);
+    if (!button) return;
+    event.preventDefault();  // links too: the review link logs first, then navigates
+    ACTIONS[button.dataset.action](button);
   }
 
   document.addEventListener("fatigue:status", onStatus);

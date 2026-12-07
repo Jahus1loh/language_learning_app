@@ -1024,3 +1024,60 @@ a.btn {
     text-align: right;
     font-variant-numeric: tabular-nums;
 }
+
+/* Interventions (stage E3): corner card for short ones, dialog for the break menu. */
+.intervention-card {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 30;
+    width: min(22rem, calc(100vw - 2.5rem));
+    padding: 1.25rem;
+}
+.intervention-dialog {
+    width: min(36rem, calc(100vw - 2rem));
+    padding: 1.5rem;
+    border: none;
+}
+.intervention-dialog::backdrop {
+    background-color: rgb(14 19 25 / 0.55);
+}
+.intervention-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+}
+.intervention-text {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+}
+.intervention-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.intervention-step {
+    margin: 0.5rem 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+.intervention-clock {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    font-variant-numeric: tabular-nums;
+}
+.intervention-progress {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+.intervention-front {
+    margin: 0.5rem 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.intervention-back {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    color: var(--accent-soft-text);
+}

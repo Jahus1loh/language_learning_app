@@ -1,0 +1,60 @@
+{# Stage E3 interventions (przerywniki). static/interventions.js fills these in:
+   micro exercise and welcome-back in the corner card, the break menu in the dialog. #}
+<aside class="intervention-card card" id="intervention-card" hidden aria-live="polite">
+    <div data-body></div>
+</aside>
+<dialog class="intervention-dialog card" id="intervention-dialog" aria-label="Break">
+    <div data-body></div>
+</dialog>
+
+<template id="tpl-micro">
+    <h2 class="intervention-title">A short break for your eyes?</h2>
+    <p class="intervention-text">You look a little tired. Pick one, it takes less than a minute.</p>
+    <div class="intervention-actions" data-part="choices"></div>
+    <button type="button" class="btn btn-secondary" data-action="dismiss">Not now</button>
+</template>
+
+<template id="tpl-break">
+    <h2 class="intervention-title">You seem tired. Take a short break?</h2>
+    <p class="intervention-text">A few minutes away from learning helps you remember more afterwards.</p>
+    <div class="intervention-actions">
+        <button type="button" class="btn" data-action="rest" data-title="Rest"
+                data-text="Look away from the screen, stretch and drink some water.">Rest</button>
+        <button type="button" class="btn" data-action="workout">Desk workout</button>
+        <button type="button" class="btn" data-action="video">Funny video</button>
+    </div>
+    <button type="button" class="btn btn-secondary" data-action="dismiss">Not now</button>
+</template>
+
+<template id="tpl-steps">
+    <h2 class="intervention-title" data-part="title"></h2>
+    <p class="intervention-step" data-part="step" aria-live="polite"></p>
+    <p class="intervention-clock" data-part="clock"></p>
+    <progress class="intervention-progress" data-part="progress" max="1" value="0"></progress>
+    <button type="button" class="btn btn-secondary" data-action="dismiss">Stop</button>
+</template>
+
+{# YouTube does not play embedded videos on a local http page (error 153),
+   so the clip opens on YouTube in a new tab and "I'm back" ends the break. #}
+<template id="tpl-video">
+    <h2 class="intervention-title">Time for a laugh</h2>
+    <p class="intervention-text">Watch <strong data-part="title"></strong>
+        (<span data-part="length"></span>) and come back when you're ready.</p>
+    <div class="intervention-actions">
+        <a class="btn" data-part="link" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+        <button type="button" class="btn btn-secondary" data-action="finish">I'm back</button>
+    </div>
+</template>
+
+<template id="tpl-welcome">
+    <h2 class="intervention-title">Welcome back!</h2>
+    <div data-part="cards">
+        <p class="intervention-text">Warm up with a few words from <strong data-part="deck"></strong>.</p>
+        <p class="intervention-front" data-part="front"></p>
+        <p class="intervention-back" data-part="back" hidden></p>
+        <button type="button" class="btn" data-action="flip" data-part="flip">Show answer</button>
+        <button type="button" class="btn" data-action="next" data-part="next" hidden>Next</button>
+    </div>
+    <button type="button" class="btn" data-action="finish" data-part="continue" hidden>Continue</button>
+    <button type="button" class="btn btn-secondary" data-action="dismiss">Skip</button>
+</template>

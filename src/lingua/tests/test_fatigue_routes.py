@@ -33,3 +33,9 @@ def test_camera_minute_is_used_when_the_camera_runs(app, vision_store, logged_in
 def test_camera_panel_has_the_fatigue_box(logged_in_client):
     page = logged_in_client.get("/home").get_data(as_text=True)
     assert 'id="fatigue"' in page and "fatigue.js" in page
+
+
+def test_learning_pages_can_show_interventions(logged_in_client):
+    page = logged_in_client.get("/reading/market-b1").get_data(as_text=True)
+    assert 'id="intervention-dialog"' in page and "interventions.js" in page
+

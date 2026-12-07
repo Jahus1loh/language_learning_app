@@ -22,10 +22,15 @@
     part("behaviour").textContent = percent(status.behaviour);
   }
 
+  function announce(status) {
+    render(status);
+    document.dispatchEvent(new CustomEvent("fatigue:status", { detail: status }));
+  }
+
   async function refresh() {
     try {
       const response = await fetch("/api/fatigue/status");
-      if (response.ok) render(await response.json());
+      if (response.ok) announce(await response.json());
     } finally {
       setTimeout(refresh, pollMs);
     }

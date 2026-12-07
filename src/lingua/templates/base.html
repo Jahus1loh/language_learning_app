@@ -45,7 +45,9 @@
         </main>
         <script src="{{ url_for('static', filename='api.js') }}"></script>
         {% if 'loggedin' in session %}<script src="{{ url_for('static', filename='vision.js') }}"></script>
-        <script src="{{ url_for('static', filename='fatigue.js') }}"></script>{% endif %}
+        <script src="{{ url_for('static', filename='fatigue.js') }}"></script>
+        {% block interventions %}{% include '_interventions.html' %}
+        <script src="{{ url_for('static', filename='interventions.js') }}"></script>{% endblock %}{% endif %}
         {% block scripts %}{% endblock %}
     </body>
 </html>

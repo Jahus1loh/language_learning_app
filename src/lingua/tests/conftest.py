@@ -88,6 +88,8 @@ def new_learner_client(client, accounts):
 
 @pytest.fixture
 def logged_in_client(new_learner_client, accounts, levels):
-    """A learner who already chose a level in the survey."""
+    """A learner who already chose a level and rated sleepiness at this login."""
     levels.save_level(accounts.get_account("tester")["id"], "A2")
+    with new_learner_client.session_transaction() as flask_session:
+        flask_session["sleepiness_rated"] = True
     return new_learner_client

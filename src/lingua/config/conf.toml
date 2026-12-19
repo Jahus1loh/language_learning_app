@@ -112,3 +112,11 @@ poll_interval_ms = 5000  # how often the camera panel asks for the fatigue level
 A2 = "Elementary"
 B1 = "Intermediate"
 B2 = "Upper intermediate"
+
+# Karolinska Sleepiness Scale (1-9), asked at every login; standard labels on the odd steps.
+[survey.sleepiness_labels]
+1 = "Extremely alert"
+3 = "Alert"
+5 = "Neither alert nor sleepy"
+7 = "Sleepy, but no effort to keep awake"
+9 = "Extremely sleepy, fighting sleep"

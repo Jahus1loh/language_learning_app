@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Welcome back{% endblock %}
+{% block interventions %}{% endblock %}
+{% block content %}
+<div class="page page-narrow">
+    <h1>Welcome back!</h1>
+    <p class="unit-text">One quick question before you start.</p>
+    {% if msg %}
+    <p class="msg msg-error" role="alert">
+        <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#alert-circle"></use></svg>
+        {{ msg }}
+    </p>
+    {% endif %}
+    <form method="post" action="{{ url_for('sleepiness.sleepiness') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% include "_sleepiness_question.html" %}
+        <button type="submit" class="btn">Continue</button>
+    </form>
+</div>
+{% endblock %}

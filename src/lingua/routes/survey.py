@@ -4,11 +4,13 @@ from flask import Blueprint, flash, redirect, render_template, request, session,
 from src.lingua import events
 from src.lingua.content import store
 from src.lingua.database import levels
+from src.lingua.routes.sleepiness import save_rating
 from src.lingua.survey.levels import NOT_SURE, level_options, read_answer
+from src.lingua.survey.sleepiness import kss_options, read_rating
 from src.lingua.validators import login_required
 
 bp = Blueprint("survey", __name__)
-CHOOSE_MSG = "Please choose a level to start from."
+CHOOSE_MSG = "Please choose a level and rate how sleepy you feel."
 CHANGED_MSG = "Your level is now {level}."
 
 
@@ -24,14 +26,16 @@ def save_answer(level, unsure, source="survey"):
 
 def show_survey(msg=""):
     return render_template("survey.html", options=level_options(store().units),
-                           not_sure=NOT_SURE, msg=msg)
+                           not_sure=NOT_SURE, kss=kss_options(), msg=msg)
 
 
 def survey_post():
     answer = read_answer(store().units, request.form.get("level", ""))
-    if answer is None:
+    rating = read_rating(request.form.get("sleepiness", ""))
+    if answer is None or rating is None:
         return show_survey(CHOOSE_MSG)
     save_answer(*answer)
+    save_rating(rating)
     return redirect(url_for("main.home"))
 
 

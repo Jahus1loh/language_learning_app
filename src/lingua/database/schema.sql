@@ -81,3 +81,13 @@ CREATE TABLE IF NOT EXISTS `vision_metrics` (
     CONSTRAINT `fk_vision_metrics_session` FOREIGN KEY (`session_id`)
         REFERENCES `vision_sessions` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Pilot study: the English level the learner chose in the first-login survey.
+CREATE TABLE IF NOT EXISTS `learner_levels` (
+    `account_id` int UNSIGNED NOT NULL,
+    `level` varchar(8) NOT NULL,
+    `chosen_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`account_id`),
+    CONSTRAINT `fk_learner_levels_account` FOREIGN KEY (`account_id`)
+        REFERENCES `accounts` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

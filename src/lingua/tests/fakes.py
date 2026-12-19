@@ -62,6 +62,17 @@ def _merge(result, score, total, passed):
             "total": total, "attempts": result["attempts"] + 1}
 
 
+class FakeLevels:
+    def __init__(self):
+        self.levels = {}
+
+    def chosen_level(self, account_id):
+        return self.levels.get(account_id)
+
+    def save_level(self, account_id, level):
+        self.levels[account_id] = level
+
+
 class FakeVision:
     def __init__(self):
         self.consents, self.sessions, self.windows = set(), {}, []

@@ -8,7 +8,7 @@ from src.lingua.config.settings import section
 
 load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 
-APP, DB, SECURITY = section("app"), section("db"), section("security")
+APP, DB, SECURITY, STUDY = section("app"), section("db"), section("security"), section("study")
 
 
 def env_or(key, default):
@@ -42,3 +42,4 @@ class Config:
     DB_CONFIG = db_config()
     PASSWORD_HASH_METHOD = SECURITY["password_hash_method"]
     LOGIN_RATE_LIMIT = SECURITY["login_rate_limit"]
+    DEVICE_ID = env_or("DEVICE_ID", STUDY["device_id"])

@@ -20,6 +20,7 @@ TEST_CONFIG = {
     "SECRET_KEY": "test-secret-key-that-is-long-enough-123",
     "WTF_CSRF_ENABLED": False,
     "RATELIMIT_ENABLED": False,
+    "DEVICE_ID": "test",
 }
 ACCOUNT_FUNCTIONS = ("account_exists", "create_account", "get_account", "get_account_by_id")
 PROGRESS_FUNCTIONS = ("save_lesson_result", "lesson_results", "save_test_attempt", "unit_test_results")

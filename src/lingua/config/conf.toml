@@ -17,6 +17,10 @@ port = 3306
 user = "root"
 name = "pythonlogin"
 
+[study]
+device_id = "local"  # written on every logged event; set DEVICE_ID=A / B in each laptop's .env,
+                     # because account ids restart at 1 in every device's own database
+
 [course]
 pass_threshold = 0.8  # share of correct answers needed to pass a unit test
 

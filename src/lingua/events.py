@@ -26,8 +26,8 @@ def append_to_log(event):
 
 
 def new_event(kind, data):
-    return {**data, "account_id": session.get("id"), "session_id": session.get("session_id"),
-            "t": time.time(), "kind": kind}
+    return {**data, "device": current_app.config["DEVICE_ID"], "account_id": session.get("id"),
+            "session_id": session.get("session_id"), "t": time.time(), "kind": kind}
 
 
 def record(kind, **data):

@@ -16,6 +16,7 @@ def test_events_carry_the_id_of_their_login(app, logged_in_client):
     logged_in_client.post("/api/events", json=ANSWER)
     started, answered = logged(app)
     assert started["kind"] == "session_started" and started["session_id"]
+    assert started["device"] == answered["device"] == "test"
     assert answered["session_id"] == started["session_id"]
 
 

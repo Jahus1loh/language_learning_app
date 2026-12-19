@@ -7,11 +7,13 @@ from pathlib import Path
 
 from flask import Blueprint, current_app, request, session
 
+from src.lingua.config.settings import section
 from src.lingua.fatigue.learner_state import learner_states
 from src.lingua.validators import login_required
 
 bp = Blueprint("events", __name__, url_prefix="/api")
 EVENTS_FILE = "events.jsonl"
+UNSCORED_KINDS = {"activity_summary"}  # study data only; in the score they would split pauses
 
 
 def _events_path():
@@ -53,5 +55,12 @@ def start_session_log():
 @login_required
 def post_event():
     body = request.get_json(silent=True) or {}
-    record(str(body.pop("kind", "unknown")), **body)
+    kind = str(body.pop("kind", "unknown"))
+    log = log_only if kind in UNSCORED_KINDS else record
+    log(kind, **body)
     return "", 204
+
+
+@bp.app_context_processor
+def activity_settings():
+    return {"activity_summary_ms": section("activity")["summary_seconds"] * 1000}

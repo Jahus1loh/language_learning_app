@@ -79,7 +79,15 @@ def client(app):
 
 
 @pytest.fixture
-def logged_in_client(client, accounts):
+def new_learner_client(client, accounts):
+    """Logged in for the first time: the level survey is not answered yet."""
     accounts.create_account("tester", "tester@example.com", "password123")
     client.post("/", data={"username": "tester", "password": "password123"})
     return client
+
+
+@pytest.fixture
+def logged_in_client(new_learner_client, accounts, levels):
+    """A learner who already chose a level in the survey."""
+    levels.save_level(accounts.get_account("tester")["id"], "A2")
+    return new_learner_client

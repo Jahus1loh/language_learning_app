@@ -105,3 +105,10 @@ sample_seconds = 10   # one fatigue_sample line every 10 s while a page is open
 
 [fatigue.page]
 poll_interval_ms = 5000  # how often the camera panel asks for the fatigue level
+
+# Pilot study: the first-login survey asks which level the learner wants to start from.
+# The levels themselves come from the units' "level" field; these are their names.
+[survey.level_names]
+A2 = "Elementary"
+B1 = "Intermediate"
+B2 = "Upper intermediate"

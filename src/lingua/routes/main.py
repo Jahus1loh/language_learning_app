@@ -1,8 +1,9 @@
-from flask import Blueprint, render_template, request
+from flask import Blueprint, redirect, render_template, request, url_for
 
 from src.lingua import modules
 from src.lingua.content import store
 from src.lingua.course.access import current_progress, current_statuses
+from src.lingua.routes.survey import survey_needed
 from src.lingua.validators import login_required
 
 bp = Blueprint("main", __name__)
@@ -22,6 +23,8 @@ def selected_tab():
 @bp.get("/home")
 @login_required
 def home():
+    if survey_needed():
+        return redirect(url_for("survey.survey"))
     learner = current_progress()
     return render_template("home.html", tab=selected_tab(), statuses=current_statuses(learner),
                            completed=learner.lessons, errors=store().errors)

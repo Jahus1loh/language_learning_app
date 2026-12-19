@@ -13,7 +13,8 @@ from src.lingua.validators import login_required
 
 bp = Blueprint("events", __name__, url_prefix="/api")
 EVENTS_FILE = "events.jsonl"
-UNSCORED_KINDS = {"activity_summary"}  # study data only; in the score they would split pauses
+# Study data only: in the fatigue score they would split the learner's pauses.
+UNSCORED_KINDS = {"activity_summary", "inactivity_started", "inactivity_ended"}
 
 
 def _events_path():
@@ -63,4 +64,7 @@ def post_event():
 
 @bp.app_context_processor
 def activity_settings():
-    return {"activity_summary_ms": section("activity")["summary_seconds"] * 1000}
+    settings = section("activity")
+    return {"activity_summary_ms": settings["summary_seconds"] * 1000,
+            "inactive_ms": settings["inactive_seconds"] * 1000,
+            "title_blink_ms": settings["title_blink_ms"]}

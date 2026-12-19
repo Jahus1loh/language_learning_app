@@ -48,7 +48,8 @@
         <script src="{{ url_for('static', filename='vision.js') }}"></script>
         <script src="{{ url_for('static', filename='fatigue.js') }}"></script>
         {% block interventions %}{% include '_interventions.html' %}
-        <script src="{{ url_for('static', filename='interventions.js') }}"></script>{% endblock %}{% endif %}
+        <script src="{{ url_for('static', filename='interventions.js') }}"></script>{% endblock %}
+        <script src="{{ url_for('static', filename='inactivity.js') }}" data-inactive-ms="{{ inactive_ms }}" data-blink-ms="{{ title_blink_ms }}"></script>{% endif %}
         {% block scripts %}{% endblock %}
     </body>
 </html>

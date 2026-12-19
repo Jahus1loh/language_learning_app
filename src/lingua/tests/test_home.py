@@ -7,7 +7,7 @@ from src.lingua.tests.builders import gap_test, vocab_lesson, write_unit
 def content_dir(tmp_path):
     root = tmp_path / "content"
     write_unit(root, "u1", 1, {"a.json": vocab_lesson("l1"), "test.json": gap_test("t1")})
-    write_unit(root, "u2", 2, {"b.json": vocab_lesson("l2"), "test.json": gap_test("t2")})
+    write_unit(root, "u2", 2, {"b.json": vocab_lesson("l2"), "test.json": gap_test("t2")}, "B1")
     return root
 
 

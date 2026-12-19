@@ -36,3 +36,9 @@ def test_unknown_level_shows_the_survey_again(new_learner_client, levels):
 
 def test_survey_is_skipped_once_answered(logged_in_client):
     assert logged_in_client.get("/survey").location.endswith("/home")
+
+
+def test_chosen_level_opens_its_lessons(new_learner_client):
+    assert new_learner_client.get("/reading/krakow-trip-b1").status_code == 302
+    new_learner_client.post("/survey", data={"level": "B1"})
+    assert new_learner_client.get("/reading/krakow-trip-b1").status_code == 200

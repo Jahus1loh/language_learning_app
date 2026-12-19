@@ -3,7 +3,7 @@ from flask import flash, redirect, session, url_for
 
 from src.lingua.content import store
 from src.lingua.course.unlocking import LearnerProgress, course_status, status_of
-from src.lingua.database import progress
+from src.lingua.database import levels, progress
 
 LOCKED_UNIT_MSG = "Pass the previous unit's test to open this unit."
 LOCKED_TEST_MSG = "Complete every lesson of this unit to unlock its test."
@@ -16,7 +16,7 @@ class LockedError(Exception):
 def current_progress():
     account_id = session["id"]
     lessons, tests = progress.lesson_results(account_id), progress.unit_test_results(account_id)
-    return LearnerProgress(lessons, tests)
+    return LearnerProgress(lessons, tests, levels.chosen_level(account_id))
 
 
 def current_statuses(learner=None):

@@ -1,4 +1,5 @@
-from src.lingua.survey.levels import NOT_SURE, course_levels, level_options, read_answer
+from src.lingua.course.unlocking import course_levels
+from src.lingua.survey.levels import NOT_SURE, level_options, read_answer
 
 UNITS = [{"level": "A2", "title": "Food"}, {"level": "B1", "title": "Travel"},
          {"level": "B1", "title": "Hotels"}]

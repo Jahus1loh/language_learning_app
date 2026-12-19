@@ -1,12 +1,8 @@
 """The levels offered in the first-login survey, taken from the course units."""
 from src.lingua.config.settings import section
+from src.lingua.course.unlocking import course_levels
 
 NOT_SURE = "not_sure"
-
-
-def course_levels(units):
-    """Levels in course order, each once (e.g. ["A2", "B1", "B2"])."""
-    return list(dict.fromkeys(unit["level"] for unit in units))
 
 
 def topics_of(units, level):

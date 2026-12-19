@@ -1,9 +1,8 @@
 """events.jsonl -> events.csv: one row per event, one column per field.
 Fields an event does not have stay empty (e.g. "rating" outside sleepiness_rated)."""
 import json
-from datetime import UTC, datetime
 
-from src.lingua.export.csv_files import write_csv
+from src.lingua.export.csv_files import utc_text, write_csv
 
 FIRST_COLUMNS = ["device", "account_id", "session_id", "t", "time_utc", "kind"]
 
@@ -29,8 +28,7 @@ def flat(value):
 
 def as_row(event):
     """The event with flat cells and a readable UTC time next to the Unix time t."""
-    time_utc = datetime.fromtimestamp(event["t"], UTC).isoformat(timespec="milliseconds")
-    return {**{key: flat(value) for key, value in event.items()}, "time_utc": time_utc}
+    return {**{key: flat(value) for key, value in event.items()}, "time_utc": utc_text(event["t"])}
 
 
 def columns(rows):
@@ -39,8 +37,7 @@ def columns(rows):
     return FIRST_COLUMNS + sorted(others)
 
 
-def export_events(events_path, csv_path):
-    """Write events.csv and return how many events it holds."""
-    rows = [as_row(event) for event in read_events(events_path)]
+def export_events(events, csv_path):
+    """Write events.csv from the events read by read_events."""
+    rows = [as_row(event) for event in events]
     write_csv(csv_path, rows, columns(rows))
-    return len(rows)

@@ -42,3 +42,20 @@ def test_chosen_level_opens_its_lessons(new_learner_client):
     assert new_learner_client.get("/reading/krakow-trip-b1").status_code == 302
     new_learner_client.post("/survey", data={"level": "B1"})
     assert new_learner_client.get("/reading/krakow-trip-b1").status_code == 200
+
+
+def test_profile_shows_the_chosen_level(logged_in_client):
+    page = logged_in_client.get("/profile").get_data(as_text=True)
+    assert '<option value="A2" selected>' in page
+
+
+def test_level_can_be_changed_on_profile(app, logged_in_client, levels):
+    response = logged_in_client.post("/profile/level", data={"level": "B2"},
+                                     follow_redirects=True)
+    assert "Your level is now B2." in response.get_data(as_text=True)
+    assert levels.chosen_level(1) == "B2" and logged(app)[-1]["source"] == "profile"
+
+
+def test_unknown_level_on_profile_changes_nothing(logged_in_client, levels):
+    logged_in_client.post("/profile/level", data={"level": "C2"})
+    assert levels.chosen_level(1) == "A2"

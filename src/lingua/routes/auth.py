@@ -24,6 +24,7 @@ from ..database.accounts import (
     get_account_by_id,
 )
 from ..extensions import limiter
+from .survey import level_context
 from .vision import stop_camera
 
 bp = Blueprint("auth", __name__)
@@ -170,4 +171,5 @@ def profile():
     statuses = current_statuses()
     return render_template("profile.html", account=account, statuses=statuses,
                            summary=course_summary(statuses),
-                           camera_consent=vision_db.has_consent(session["id"]))
+                           camera_consent=vision_db.has_consent(session["id"]),
+                           **level_context())

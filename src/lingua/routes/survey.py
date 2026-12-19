@@ -1,5 +1,5 @@
 """First-login survey: the English level the learner wants to start from."""
-from flask import Blueprint, redirect, render_template, request, session, url_for
+from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 
 from src.lingua import events
 from src.lingua.content import store
@@ -9,16 +9,17 @@ from src.lingua.validators import login_required
 
 bp = Blueprint("survey", __name__)
 CHOOSE_MSG = "Please choose a level to start from."
+CHANGED_MSG = "Your level is now {level}."
 
 
 def survey_needed():
     return levels.chosen_level(session["id"]) is None
 
 
-def save_answer(level, unsure):
+def save_answer(level, unsure, source="survey"):
     """Stored for unlocking; logged (not scored, so it never opens an idle pause)."""
     levels.save_level(session["id"], level)
-    events.log_only("level_chosen", level=level, unsure=unsure, source="survey")
+    events.log_only("level_chosen", level=level, unsure=unsure, source=source)
 
 
 def show_survey(msg=""):
@@ -42,3 +43,19 @@ def survey():
     if request.method == "POST":
         return survey_post()
     return show_survey()
+
+
+def level_context():
+    """What the Profile page needs for its level selector."""
+    return {"chosen_level": levels.chosen_level(session["id"]),
+            "level_options": level_options(store().units)}
+
+
+@bp.post("/profile/level")
+@login_required
+def change_level():
+    answer = read_answer(store().units, request.form.get("level", ""))
+    if answer:
+        save_answer(*answer, source="profile")
+        flash(CHANGED_MSG.format(level=answer[0]))
+    return redirect(url_for("auth.profile"))

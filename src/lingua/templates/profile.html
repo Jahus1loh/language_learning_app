@@ -59,6 +59,22 @@
         </div>
     </section>
     <section class="card progress-card">
+        <h2>English level</h2>
+        <p>Units up to this level are open. If you choose a lower level, higher units lock
+           again until you pass their tests; your completed lessons are kept.</p>
+        <form method="post" action="{{ url_for('survey.change_level') }}" class="level-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="level">My level</label>
+            <select name="level" id="level">
+                {% for option in level_options %}
+                <option value="{{ option.level }}"{% if option.level == chosen_level %} selected{% endif %}>
+                    {{ option.level }} – {{ option.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-secondary">Save level</button>
+        </form>
+    </section>
+    <section class="card progress-card">
         <h2>Camera monitoring</h2>
         {% if camera_consent %}
         <p>You agreed to camera monitoring. The video is analysed only on this computer, and only

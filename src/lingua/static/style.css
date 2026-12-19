@@ -785,6 +785,30 @@ a.btn {
     filter: brightness(0.95);
 }
 
+/* Profile: English level */
+.level-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.level-form select {
+    height: 2.75rem;
+    padding: 0 0.875rem;
+    font: inherit;
+    color: var(--text);
+    background-color: var(--field-bg);
+    border: 1px solid var(--field-border);
+    border-radius: 0.625rem;
+}
+
+.level-form .btn {
+    width: auto;
+    margin-top: 0;
+    padding: 0 1.25rem;
+}
+
 /* Reading */
 .passage {
     max-width: 34rem;

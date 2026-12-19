@@ -505,6 +505,12 @@ a:hover {
     border-radius: 999px;
 }
 
+/* The unit the learner starts or continues from (first-login survey level) */
+.badge-start {
+    color: #ffffff;
+    background-color: var(--accent);
+}
+
 .unit-progress {
     width: 100%;
     height: 0.5rem;

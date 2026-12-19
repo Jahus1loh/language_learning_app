@@ -59,3 +59,10 @@ def test_level_can_be_changed_on_profile(app, logged_in_client, levels):
 def test_unknown_level_on_profile_changes_nothing(logged_in_client, levels):
     logged_in_client.post("/profile/level", data={"level": "C2"})
     assert levels.chosen_level(1) == "A2"
+
+
+def test_home_marks_the_unit_to_start_from(new_learner_client):
+    new_learner_client.post("/survey", data={"level": "B1"})
+    page = new_learner_client.get("/home").get_data(as_text=True)
+    assert page.count("Start here") == 1
+    assert page.index("everyday life") < page.index("Start here") < page.index("Travel")

@@ -56,12 +56,20 @@ def with_extras(status, state):
     return status
 
 
+def log_fatigue(state, status):
+    """The regular fatigue sample and level changes, for the report (not for the score)."""
+    for kind, data in state.log_lines(status, time.time()):
+        events.log_only(kind, **data)
+
+
 @bp.get("/api/fatigue/status")
 @login_required
 def status():
     account_id = session["id"]
     state, current = current_status(account_id)
-    return {**rounded(with_extras(current, state)), "camera_on": monitor().owned_by(account_id)}
+    shown = rounded(with_extras(current, state))
+    log_fatigue(state, shown)
+    return {**shown, "camera_on": monitor().owned_by(account_id)}
 
 
 @bp.get("/api/fatigue/content")

@@ -1,4 +1,4 @@
-"""Averages the live features over a time window: one stored row per minute,
+"""Averages the live features over a time window: one stored row per summary interval,
 and the learner's baseline during calibration."""
 from src.lingua.config.settings import section
 

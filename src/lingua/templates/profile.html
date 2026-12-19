@@ -62,7 +62,7 @@
         <h2>Camera monitoring</h2>
         {% if camera_consent %}
         <p>You agreed to camera monitoring. The video is analysed only on this computer, and only
-           per-minute averages (eye and mouth opening, blinks, PERCLOS, yawns) are saved.</p>
+           averages over short time windows (eye and mouth opening, blinks, PERCLOS, yawns) are saved.</p>
         <form method="post" action="{{ url_for('vision.withdraw') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn btn-secondary">Withdraw consent and delete my camera data</button>

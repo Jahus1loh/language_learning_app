@@ -24,11 +24,21 @@ def append_to_log(event):
         events_file.write(json.dumps(event) + "\n")
 
 
+def new_event(kind, data):
+    return {**data, "account_id": session.get("id"), "t": time.time(), "kind": kind}
+
+
 def record(kind, **data):
     """Log the event to events.jsonl and keep it for this session's fatigue score."""
-    event = {**data, "account_id": session.get("id"), "t": time.time(), "kind": kind}
+    event = new_event(kind, data)
     append_to_log(event)
     learner_states().of(event["account_id"]).add_event(event)
+
+
+def log_only(kind, **data):
+    """Log to events.jsonl but keep it out of the fatigue score (e.g. the fatigue log
+    itself, which would otherwise split the learner's pauses in two)."""
+    append_to_log(new_event(kind, data))
 
 
 @bp.post("/events")

@@ -22,9 +22,9 @@ pass_threshold = 0.8  # share of correct answers needed to pass a unit test
 
 [vision]
 camera_ids = [0, 1, 2]        # tried in order; the first that delivers an image is used
-calibration_seconds = 120     # report 4.1: observe 2-3 minutes before judging fatigue
+calibration_seconds = 30      # pilot sessions last 5-8 min, so a short baseline (report 4.1 says 2-3 min)
 calibration_min_frames = 300  # ~10 s of visible face, so a baseline is never built from a few frames
-summary_interval_seconds = 60 # one stored metrics row per minute
+summary_interval_seconds = 15 # one stored metrics row every 15 s (rates inside stay per minute)
 poll_interval_ms = 1000       # how often the page asks for the live indicator
 idle_stop_seconds = 15        # stop the camera when the page stops asking (tab closed)
 stop_wait_seconds = 5         # how long a stop waits for the thread to save its last row
@@ -97,6 +97,11 @@ warmup_cards = 3         # easy flashcards on the welcome-back card
 [fatigue.interventions.by_level]
 medium = "micro_exercise"   # short eye or breathing exercise
 high = "break_menu"         # rest, workout or funny video, plus lighter content
+
+# Stage E3: fatigue timeline in events.jsonl, for before/after charts in the report.
+[fatigue.log]
+sample_seconds = 10   # one fatigue_sample line every 10 s while a page is open
+                      # (fatigue_level_changed is written at once on every change)
 
 [fatigue.page]
 poll_interval_ms = 5000  # how often the camera panel asks for the fatigue level

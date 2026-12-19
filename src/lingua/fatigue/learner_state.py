@@ -7,6 +7,7 @@ from flask import current_app
 
 from src.lingua.fatigue.assessment import LevelHold
 from src.lingua.fatigue.interventions import InterventionHistory, next_intervention
+from src.lingua.fatigue.level_log import LevelLog
 
 
 class LearnerState:
@@ -15,6 +16,7 @@ class LearnerState:
         self.events = []
         self.hold = LevelHold()
         self.interventions = InterventionHistory()
+        self.level_log = LevelLog()
 
     def add_event(self, event):
         with self.lock:
@@ -35,6 +37,10 @@ class LearnerState:
     def intervention_shown(self, kind, level, now):
         with self.lock:
             self.interventions.record_shown(kind, level, now)
+
+    def log_lines(self, status, now):
+        with self.lock:
+            return self.level_log.lines(status, now)
 
 
 class LearnerStates:

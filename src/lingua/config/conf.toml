@@ -28,6 +28,11 @@ summary_seconds = 15  # one activity_summary line every 15 s, the same rhythm as
 inactive_seconds = 60 # no mouse, key, scroll or touch for this long shows "Still there?"
 title_blink_ms = 1000 # the background tab's title blinks "Still there?" at this pace
 
+# Pilot study: `uv run python -m src.lingua.export` writes CSV files to
+# <[app] data_dir>/<folder>/<DEVICE_ID>/ (inside data/, so never committed).
+[export]
+folder = "export"
+
 [course]
 pass_threshold = 0.8  # share of correct answers needed to pass a unit test
 

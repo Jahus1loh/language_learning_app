@@ -2,6 +2,7 @@
 These answer times and scores feed the fatigue model (stage E3)."""
 import json
 import time
+import uuid
 from pathlib import Path
 
 from flask import Blueprint, current_app, request, session
@@ -25,7 +26,8 @@ def append_to_log(event):
 
 
 def new_event(kind, data):
-    return {**data, "account_id": session.get("id"), "t": time.time(), "kind": kind}
+    return {**data, "account_id": session.get("id"), "session_id": session.get("session_id"),
+            "t": time.time(), "kind": kind}
 
 
 def record(kind, **data):
@@ -39,6 +41,12 @@ def log_only(kind, **data):
     """Log to events.jsonl but keep it out of the fatigue score (e.g. the fatigue log
     itself, which would otherwise split the learner's pauses in two)."""
     append_to_log(new_event(kind, data))
+
+
+def start_session_log():
+    """A new id for this login, put on every later event, so the data splits into sessions."""
+    session["session_id"] = uuid.uuid4().hex
+    log_only("session_started")
 
 
 @bp.post("/events")

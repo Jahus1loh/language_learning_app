@@ -47,8 +47,8 @@ def test_shown_intervention_starts_the_cooldown(tired_client):
 def test_every_step_is_logged_with_the_fatigue(app, tired_client):
     for action in ("shown", "accepted", "finished"):
         report(tired_client, type="break_menu", action=action, choice="workout")
-    assert logged_kinds(app) == ["intervention_shown", "intervention_accepted",
-                                 "intervention_finished"]
+    assert logged_kinds(app) == ["session_started", "intervention_shown",
+                                 "intervention_accepted", "intervention_finished"]
 
 
 @pytest.mark.parametrize("body", [{"type": "nap", "action": "shown"},

@@ -10,6 +10,7 @@ from flask import (
 )
 from werkzeug.security import check_password_hash
 
+from src.lingua import events
 from src.lingua.course.access import current_statuses
 from src.lingua.course.unlocking import course_summary
 from src.lingua.fatigue.learner_state import learner_states
@@ -66,6 +67,7 @@ def _start_session(account):
     session["id"] = account["id"]
     session["username"] = account["username"]
     learner_states().forget(account["id"])
+    events.start_session_log()
 
 
 def _login_post():
@@ -148,6 +150,7 @@ def register():
 
 def _forget_session(account_id):
     """The camera and this session's fatigue state never outlive the login."""
+    events.log_only("session_ended")
     stop_camera(account_id)
     learner_states().forget(account_id)
 

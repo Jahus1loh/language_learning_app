@@ -28,8 +28,9 @@ def test_rating_is_logged_once_per_login(app, new_learner_client, levels):
     levels.save_level(1, "A2")
     response = new_learner_client.post("/sleepiness", data={"sleepiness": "6"})
     assert response.location.endswith("/home")
-    assert logged(app)[-1] | {"t": 0} == {"kind": "sleepiness_rated", "rating": 6,
-                                          "moment": "login", "account_id": 1, "t": 0}
+    assert logged(app)[-1] | {"t": 0, "session_id": "s"} == {
+        "kind": "sleepiness_rated", "rating": 6, "moment": "login",
+        "account_id": 1, "session_id": "s", "t": 0}
     assert new_learner_client.get("/sleepiness").location.endswith("/home")
 
 

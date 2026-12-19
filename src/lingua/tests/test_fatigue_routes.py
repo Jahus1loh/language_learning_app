@@ -52,7 +52,8 @@ def test_fatigue_timeline_is_logged_but_not_scored(app, accounts, logged_in_clie
     logged_in_client.get("/api/fatigue/status")
     logged_in_client.get("/api/fatigue/status")
     kinds = [line["kind"] for line in logged(app)]
-    assert kinds == ["item_answered", "fatigue_level_changed", "fatigue_sample"]
+    assert kinds == ["session_started", "item_answered", "fatigue_level_changed",
+                     "fatigue_sample"]
     account_id = accounts.get_account("tester")["id"]
     scored = app.extensions["fatigue_learners"].of(account_id).event_list()
     assert [event["kind"] for event in scored] == ["item_answered"]

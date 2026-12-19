@@ -21,9 +21,9 @@ def test_survey_offers_every_course_level(new_learner_client):
 def test_chosen_level_is_stored_and_logged(app, new_learner_client, levels):
     response = new_learner_client.post("/survey", data=ANSWERS)
     assert response.location.endswith("/home") and levels.chosen_level(1) == "B1"
-    assert logged(app)[-2] | {"t": 0} == {"kind": "level_chosen", "level": "B1",
-                                          "unsure": False, "source": "survey",
-                                          "account_id": 1, "t": 0}
+    assert logged(app)[-2] | {"t": 0, "session_id": "s"} == {
+        "kind": "level_chosen", "level": "B1", "unsure": False, "source": "survey",
+        "account_id": 1, "session_id": "s", "t": 0}
 
 
 def test_not_sure_starts_at_the_first_level(new_learner_client, levels):

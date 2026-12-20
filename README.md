@@ -102,8 +102,8 @@ shown during unit tests. Exercises and videos are in `content/interventions/*.js
 Every step is logged (`intervention_shown/accepted/dismissed/finished`).
 
 ## Pilot study
-Each participant uses the app for about 5–8 minutes, so the timings in `conf.toml` are
-short (30 s calibration, camera rows every 15 s, 2 min cooldown). The study runs on two
+Each participant learns for about 8 minutes, so the timings in `conf.toml` are short
+(60 s calibration, camera rows every 15 s, 2 min cooldown). The study runs on two
 laptops, each with its own MySQL database. Account ids restart at 1 on every laptop, so
 every logged row carries `device` (`DEVICE_ID` from `.env`): a participant is
 **`device` + `account_id`**.

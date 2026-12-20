@@ -38,7 +38,7 @@ pass_threshold = 0.8  # share of correct answers needed to pass a unit test
 
 [vision]
 camera_ids = [0, 1, 2]        # tried in order; the first that delivers an image is used
-calibration_seconds = 30      # pilot sessions last 5-8 min, so a short baseline (report 4.1 says 2-3 min)
+calibration_seconds = 60      # 1 min baseline (supervisor: 1-2 min) in an 8 min pilot session
 calibration_min_frames = 300  # ~10 s of visible face, so a baseline is never built from a few frames
 summary_interval_seconds = 15 # one stored metrics row every 15 s (rates inside stay per minute)
 poll_interval_ms = 1000       # how often the page asks for the live indicator

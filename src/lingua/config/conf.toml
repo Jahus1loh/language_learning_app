@@ -85,6 +85,8 @@ idle_gap_seconds = 60       # no answer for this long is one idle gap
 idle_window_seconds = 300   # only gaps from the last 5 minutes count
 full_idle_gaps = 3          # this many idle gaps counts as fully tired
 away_seconds = 120          # a longer pause means the learner was away (welcome-back card), not tired
+idle_only_cap = 0.5         # while pauses are the only signal (too few answers to compare yet),
+                            # they count at most this much: medium (eye break), never high
 
 [fatigue.behaviour.weights]
 slowdown = 0.5

@@ -135,3 +135,23 @@ def test_slow_start_does_not_hide_a_later_slowdown():
     events = answers([3000] * BASELINE_ANSWERS + [1000] * (2 * BASELINE_ANSWERS)
                      + [2000] * RECENT_ANSWERS)
     assert slowdown_score(events, SETTINGS) == pytest.approx(1.0 / SETTINGS["full_slowdown"])
+
+
+def paused_answers(count, start=0.0):
+    """count answers, each after a pause that counts as idle (not long enough to be away)."""
+    return [{"kind": "item_answered", "activity": "reading", "ms": 1000,
+             "t": start + index * (IDLE_GAP + 1)} for index in range(count)]
+
+
+def test_pauses_alone_count_at_most_as_medium():
+    events = paused_answers(SETTINGS["full_idle_gaps"] + 1)
+    assert idle_score(events, now=events[-1]["t"], settings=SETTINGS) == 1.0
+    assert behaviour_score(events, now=events[-1]["t"]) == SETTINGS["idle_only_cap"]
+
+
+def test_pauses_are_not_capped_once_answers_can_be_compared():
+    steady = answers([1000] * (BASELINE_ANSWERS + RECENT_ANSWERS))
+    events = steady + paused_answers(SETTINGS["full_idle_gaps"] + 1, start=steady[-1]["t"] + 1)
+    weights = SETTINGS["weights"]
+    full_idle = weights["idle"] / (weights["slowdown"] + weights["idle"])  # idle at 1.0, not capped
+    assert behaviour_score(events, now=events[-1]["t"]) == pytest.approx(full_idle)

@@ -53,14 +53,14 @@ def test_rows_before_any_login_have_no_session():
 
 def test_every_table_row_gets_the_device(tmp_path):
     connection = FakeConnection(["account_id", "level"], [{"account_id": 1, "level": "B1"}])
-    export_table(connection, "export_participants", tmp_path / "participants.csv")
+    export_table(connection, tmp_path / "participants.csv", {}, "export_participants")
     assert read_csv(tmp_path / "participants.csv") == [
         {"device": Config.DEVICE_ID, "account_id": "1", "level": "B1"}]
 
 
 def test_empty_table_still_has_its_header(tmp_path):
-    export_table(FakeConnection(["account_id", "level"], []), "export_participants",
-                 tmp_path / "participants.csv")
+    export_table(FakeConnection(["account_id", "level"], []), tmp_path / "participants.csv",
+                 {}, "export_participants")
     header = (tmp_path / "participants.csv").read_text(encoding="utf-8").strip()
     assert header == "device,account_id,level"
 
@@ -72,3 +72,15 @@ def test_camera_rows_get_login_session_and_readable_time(tmp_path):
     row = read_csv(tmp_path / "vision.csv")[0]
     assert row["session_id"] == "late" and row["perclos"] == "4.5"
     assert row["time_utc"] == "1970-01-01T00:03:30.000+00:00"
+
+
+def test_timed_rows_get_the_login_session_they_happened_in(tmp_path):
+    connection = FakeConnection(["account_id", "taken_t"], [{"account_id": 1, "taken_t": 150}])
+    export_table(connection, tmp_path / "tests.csv", session_starts(EVENTS),
+                 "export_test_attempts", "taken_t")
+    assert read_csv(tmp_path / "tests.csv") == [
+        {"device": Config.DEVICE_ID, "session_id": "early", "account_id": "1", "taken_t": "150"}]
+
+
+def test_rows_without_a_time_have_no_session():
+    assert session_at(session_starts(EVENTS), 1, None) is None

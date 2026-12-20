@@ -15,6 +15,8 @@ def session_starts(events):
 
 def session_at(starts, account_id, t):
     """The login session running at time t, or None if it started before session ids."""
+    if t is None:
+        return None
     times = starts.get(account_id, [])
     index = bisect_right([start for start, _ in times], float(t)) - 1
     return times[index][1] if index >= 0 else None

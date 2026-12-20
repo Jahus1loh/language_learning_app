@@ -15,3 +15,9 @@ wheels/
 
 # Learner data (events, metrics); personal data, never commit
 src/lingua/data/
+
+# Editor settings (personal)
+.vscode/
+
+# Output of the colleague's standalone camera script (local data)
+src/behavioral_monitor/data/*.jsonl

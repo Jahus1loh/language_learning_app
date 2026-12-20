@@ -1,4 +1,4 @@
-"""Stores camera-monitoring consent, sessions, baselines and per-minute metrics."""
+"""Stores camera-monitoring consent, sessions, baselines and metrics averaged over short windows."""
 from src.lingua.database.db import execute, fetch_all, insert
 from src.lingua.vision.window import METRICS
 

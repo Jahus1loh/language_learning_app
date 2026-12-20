@@ -106,6 +106,13 @@ def idle_score(events, now, settings):
     return clamp(idle_gaps(events, now, settings) / settings["full_idle_gaps"])
 
 
+def capped_when_alone(scores, settings):
+    """Pauses alone (no answers to compare yet) count at most idle_only_cap."""
+    if scores["slowdown"] is None and scores["accuracy"] is None and scores["idle"] is not None:
+        return {**scores, "idle": min(scores["idle"], settings["idle_only_cap"])}
+    return scores
+
+
 def behaviour_score(events, now):
     """0-1 fatigue from this session's events, or None before the first event."""
     if not events:
@@ -114,4 +121,4 @@ def behaviour_score(events, now):
     scores = {"slowdown": slowdown_score(events, settings),
               "accuracy": accuracy_score(events, settings),
               "idle": idle_score(events, now, settings)}
-    return weighted_mean(scores, settings["weights"])
+    return weighted_mean(capped_when_alone(scores, settings), settings["weights"])

@@ -1,6 +1,9 @@
 <header class="unit-head">
     <div>
         <span class="badge">{{ s.unit.level }}</span>
+        {% if tab == 'learn' and current and s.unit.id == current.id %}
+        <span class="badge badge-start">{{ 'Start here' if s.done == 0 else 'Continue here' }}</span>
+        {% endif %}
         <h2>{{ s.unit.title }}</h2>
         {% if s.unit.description %}<p class="unit-text">{{ s.unit.description }}</p>{% endif %}
     </div>

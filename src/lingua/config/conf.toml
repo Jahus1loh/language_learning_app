@@ -17,14 +17,30 @@ port = 3306
 user = "root"
 name = "pythonlogin"
 
+[study]
+device_id = "local"  # written on every logged event; set DEVICE_ID=A / B in each laptop's .env,
+                     # because account ids restart at 1 in every device's own database
+
+# Pilot study: mouse, keyboard, scroll and touch activity, logged for the analysis only
+# (never part of the fatigue score, which reads pauses between answers).
+[activity]
+summary_seconds = 15  # one activity_summary line every 15 s, the same rhythm as the camera rows
+inactive_seconds = 60 # no mouse, key, scroll or touch for this long shows "Still there?"
+title_blink_ms = 1000 # the background tab's title blinks "Still there?" at this pace
+
+# Pilot study: `uv run python -m src.lingua.export` writes CSV files to
+# <[app] data_dir>/<folder>/<DEVICE_ID>/ (inside data/, so never committed).
+[export]
+folder = "export"
+
 [course]
 pass_threshold = 0.8  # share of correct answers needed to pass a unit test
 
 [vision]
 camera_ids = [0, 1, 2]        # tried in order; the first that delivers an image is used
-calibration_seconds = 120     # report 4.1: observe 2-3 minutes before judging fatigue
+calibration_seconds = 30      # pilot sessions last 5-8 min, so a short baseline (report 4.1 says 2-3 min)
 calibration_min_frames = 300  # ~10 s of visible face, so a baseline is never built from a few frames
-summary_interval_seconds = 60 # one stored metrics row per minute
+summary_interval_seconds = 15 # one stored metrics row every 15 s (rates inside stay per minute)
 poll_interval_ms = 1000       # how often the page asks for the live indicator
 idle_stop_seconds = 15        # stop the camera when the page stops asking (tab closed)
 stop_wait_seconds = 5         # how long a stop waits for the thread to save its last row
@@ -60,15 +76,17 @@ ear = 0.15
 
 # Stage E3: behavioural fatigue score from this session's answers.
 [fatigue.behaviour]
-baseline_answers = 8        # earlier answers of an activity needed before slowdown counts
-recent_answers = 8          # latest answers of that activity, compared with all earlier ones
+baseline_answers = 4        # earlier answers of an activity needed before slowdown counts (short pilot sessions)
+recent_answers = 4          # latest answers of that activity, compared with all earlier ones
 full_slowdown = 1.0         # answering twice as slowly (+100%) counts as fully tired
-accuracy_samples = 8        # last correctness samples, compared with all earlier ones (flashcards, lesson and test scores)
+accuracy_samples = 4        # last correctness samples, compared with all earlier ones (flashcards, lesson and test scores)
 full_accuracy_drop = 0.3    # 30 percentage points fewer correct answers counts as fully tired
 idle_gap_seconds = 60       # no answer for this long is one idle gap
-idle_window_seconds = 600   # only gaps from the last 10 minutes count
+idle_window_seconds = 300   # only gaps from the last 5 minutes count
 full_idle_gaps = 3          # this many idle gaps counts as fully tired
-away_seconds = 300          # a longer pause means the learner was away (welcome-back card), not tired
+away_seconds = 120          # a longer pause means the learner was away (welcome-back card), not tired
+idle_only_cap = 0.5         # while pauses are the only signal (too few answers to compare yet),
+                            # they count at most this much: medium (eye break), never high
 
 [fatigue.behaviour.weights]
 slowdown = 0.5
@@ -88,15 +106,35 @@ hold_seconds = 0  # a new level is shown only after it kept coming out this long
 # Stage E3: interventions (przerywniki). The welcome-back card after away_seconds
 # ([fatigue.behaviour]) has its own rule and ignores this cooldown.
 [fatigue.interventions]
-cooldown_seconds = 600   # no new fatigue intervention for 10 min after one was shown,
+cooldown_seconds = 120   # no new fatigue intervention for 2 min after one was shown,
                          # unless the level got higher since then
 content_folder = "interventions"  # exercises.json and videos.json, inside [app] content_dir
-rest_seconds = 120       # length of the plain rest in the break menu
+rest_seconds = 60        # length of the plain rest in the break menu
 warmup_cards = 3         # easy flashcards on the welcome-back card
 
 [fatigue.interventions.by_level]
 medium = "micro_exercise"   # short eye or breathing exercise
 high = "break_menu"         # rest, workout or funny video, plus lighter content
 
+# Stage E3: fatigue timeline in events.jsonl, for before/after charts in the report.
+[fatigue.log]
+sample_seconds = 10   # one fatigue_sample line every 10 s while a page is open
+                      # (fatigue_level_changed is written at once on every change)
+
 [fatigue.page]
 poll_interval_ms = 5000  # how often the camera panel asks for the fatigue level
+
+# Pilot study: the first-login survey asks which level the learner wants to start from.
+# The levels themselves come from the units' "level" field; these are their names.
+[survey.level_names]
+A2 = "Elementary"
+B1 = "Intermediate"
+B2 = "Upper intermediate"
+
+# Karolinska Sleepiness Scale (1-9), asked at every login; standard labels on the odd steps.
+[survey.sleepiness_labels]
+1 = "Extremely alert"
+3 = "Alert"
+5 = "Neither alert nor sleepy"
+7 = "Sleepy, but no effort to keep awake"
+9 = "Extremely sleepy, fighting sleep"

@@ -12,9 +12,9 @@ def gap_test(test_id):
             "questions": [{"id": "q1", "kind": "gap", "sentence": "I ___ tea.", "answer": "drink"}]}
 
 
-def write_unit(root, folder, order, files):
+def write_unit(root, folder, order, files, level="A2"):
     unit_dir = root / "units" / folder
     unit_dir.mkdir(parents=True)
-    unit = {"id": folder, "title": folder, "level": "A2", "order": order}
+    unit = {"id": folder, "title": folder, "level": level, "order": order}
     for name, data in {"unit.json": unit, **files}.items():
         (unit_dir / name).write_text(json.dumps(data), encoding="utf-8")

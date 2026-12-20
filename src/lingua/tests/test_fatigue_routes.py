@@ -1,3 +1,5 @@
+import json
+
 from src.lingua.tests.fakes import FakeThread
 
 ANSWER = {"kind": "item_answered", "activity": "reading", "item": "q1", "ms": 1500}
@@ -39,3 +41,19 @@ def test_learning_pages_can_show_interventions(logged_in_client):
     page = logged_in_client.get("/reading/market-b1").get_data(as_text=True)
     assert 'id="intervention-dialog"' in page and "interventions.js" in page
 
+
+def logged(app):
+    path = app.config["DATA_DIR"] / "events.jsonl"
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def test_fatigue_timeline_is_logged_but_not_scored(app, accounts, logged_in_client):
+    logged_in_client.post("/api/events", json=ANSWER)
+    logged_in_client.get("/api/fatigue/status")
+    logged_in_client.get("/api/fatigue/status")
+    kinds = [line["kind"] for line in logged(app)]
+    assert kinds == ["session_started", "item_answered", "fatigue_level_changed",
+                     "fatigue_sample"]
+    account_id = accounts.get_account("tester")["id"]
+    scored = app.extensions["fatigue_learners"].of(account_id).event_list()
+    assert [event["kind"] for event in scored] == ["item_answered"]

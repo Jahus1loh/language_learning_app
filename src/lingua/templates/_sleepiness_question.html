@@ -1,0 +1,9 @@
+<fieldset class="question">
+    <legend>How sleepy do you feel right now?</legend>
+    {% for step in kss %}
+    <label class="choice">
+        <input type="radio" name="sleepiness" value="{{ step.value }}" required>
+        <strong>{{ step.value }}</strong>{% if step.label %} – {{ step.label }}{% endif %}
+    </label>
+    {% endfor %}
+</fieldset>

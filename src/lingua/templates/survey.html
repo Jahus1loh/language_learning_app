@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block interventions %}{% endblock %}
+{% block content %}
+<div class="page page-narrow">
+    <h1>Welcome to Lingua!</h1>
+    <p class="unit-text">Which level of English would you like to study? You will start there,
+        and easier units stay open too. You can change this later on your Profile.</p>
+    {% if msg %}
+    <p class="msg msg-error" role="alert">
+        <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#alert-circle"></use></svg>
+        {{ msg }}
+    </p>
+    {% endif %}
+    <form method="post" action="{{ url_for('survey.survey') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <fieldset class="question">
+            <legend>My level</legend>
+            {% for option in options %}
+            <label class="choice">
+                <input type="radio" name="level" value="{{ option.level }}" required>
+                <strong>{{ option.level }} – {{ option.name }}</strong>: {{ option.topics }}
+            </label>
+            {% endfor %}
+            <label class="choice">
+                <input type="radio" name="level" value="{{ not_sure }}" required>
+                I'm not sure, start from the beginning
+            </label>
+        </fieldset>
+        {% include "_sleepiness_question.html" %}
+        <button type="submit" class="btn">Start learning</button>
+    </form>
+</div>
+{% endblock %}

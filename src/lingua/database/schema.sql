@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS `test_attempts` (
         REFERENCES `accounts` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Stage E2: camera monitoring. Only per-minute averages are stored, never video or landmarks.
+-- Stage E2: camera monitoring. Only short-window averages are stored, never video or landmarks.
 CREATE TABLE IF NOT EXISTS `vision_consents` (
     `account_id` int UNSIGNED NOT NULL,
     `consented_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -80,4 +80,14 @@ CREATE TABLE IF NOT EXISTS `vision_metrics` (
     KEY `session` (`session_id`),
     CONSTRAINT `fk_vision_metrics_session` FOREIGN KEY (`session_id`)
         REFERENCES `vision_sessions` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Pilot study: the English level the learner chose in the first-login survey.
+CREATE TABLE IF NOT EXISTS `learner_levels` (
+    `account_id` int UNSIGNED NOT NULL,
+    `level` varchar(8) NOT NULL,
+    `chosen_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`account_id`),
+    CONSTRAINT `fk_learner_levels_account` FOREIGN KEY (`account_id`)
+        REFERENCES `accounts` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

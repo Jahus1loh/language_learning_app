@@ -195,8 +195,16 @@ to its own MySQL database (`lingua_sim`), its own folder (`src/lingua/data/sim/`
     uv run python -m simulation reset    # delete all SIM data (lingua_sim + data/sim), set up again
     uv run python -m simulation run      # every scripted learner, in real time (session_seconds)
     uv run python -m simulation run 60   # a quick 60-second check
+    uv run python -m simulation survey   # made-up questionnaire rows to src/lingua/data/sim/survey.csv
     uv run python -m simulation server   # the app on port 5001 with the SIM settings
     uv run python -m simulation export   # CSV files to src/lingua/data/sim/export/SIM/
+    uv run python -m analysis --sim      # analyse the dry run (output in src/lingua/data/sim/analysis/)
+
+A full dry run is `reset`, `run`, `survey`, `export`, then `analysis --sim`. The questionnaire
+answers are set per learner in `simulation/conf.toml` (`[survey]`, `[learners.survey]`) to fit
+each learner's behaviour, and every row says `SIMULATED, not a real participant` in `comments`.
+`--sim` takes `[paths]` and `[participants]` from `simulation/conf.toml` `[analysis]`, so the
+dry run is never mixed with the pilot.
 
 `reset` only drops a database whose name ends in `_sim` (never the real one) and only deletes
 a folder whose name ends in `sim` inside `src/lingua/data/`. Run it before each dry run, so
@@ -210,6 +218,7 @@ The app reads `DATA_DIR` from the environment (relative to the project root) bef
 ## Analysis of the pilot data
     uv sync --extra analysis           # pandas + matplotlib
     uv run python -m analysis          # reads the exports, writes tables/figures
+    uv run python -m analysis --sim    # the same for the simulated dry run (see above)
 
 Settings are in `analysis/conf.toml`:
 

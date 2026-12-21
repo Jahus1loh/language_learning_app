@@ -7,13 +7,14 @@
     export   write the SIM data as CSV files (like `python -m src.lingua.export`)
     run      start the SIM app and run every scripted learner in real time
              (`run 60` for a quick 60-second check instead of session_seconds)
+    survey   write the learners' made-up questionnaire answers (labelled SIMULATED)
 """
 import sys
 
 from simulation.environment import use_simulation_environment
-from simulation.settings import section
+from simulation.settings import PROJECT_ROOT, section
 
-USAGE = "Usage: uv run python -m simulation {setup|reset|server|export|run [seconds]}"
+USAGE = "Usage: uv run python -m simulation {setup|reset|server|export|run [seconds]|survey}"
 
 
 def setup():
@@ -46,7 +47,15 @@ def run(seconds=None):
     run_learners(seconds)
 
 
-COMMANDS = {"setup": setup, "reset": reset, "server": server, "export": export, "run": run}
+def survey():
+    from simulation.survey import write_survey
+    path = PROJECT_ROOT / section("analysis")["paths"]["survey_file"]
+    write_survey(path, section("learners"), section("survey"))
+    print(f"Simulated questionnaire answers written to {path}.")
+
+
+COMMANDS = {"setup": setup, "reset": reset, "server": server, "export": export, "run": run,
+            "survey": survey}
 
 
 def main(arguments):

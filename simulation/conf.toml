@@ -27,6 +27,49 @@ welcome_back = { choice = "warmup", seconds = 15 }
 # right answers; after tired_after_seconds (0 = never) answers take tired_slowdown times
 # longer and are right with tired_accuracy. pauses = [start, length] in seconds without any
 # answer, mouse or key (60–120 s = idle gap, over 120 s = away). breaks = accept | dismiss.
+# Simulated questionnaire answers (pre-test + post-test), written by `python -m simulation survey`
+# to [analysis.paths] survey_file. Codes as in docs/survey_codebook.md. Made up to fit each
+# learner's behaviour below: a functional test of the analysis, never participant data.
+# Each row = [survey.common] + the learner's [learners.survey]; participant, kss_pre (= the
+# learner's login kss), cefr (from level) and comments (= label) are filled in by the script.
+[survey]
+label = "SIMULATED, not a real participant"
+cefr_codes = { A2 = 1, B1 = 2, B2 = 3 }
+
+[survey.common]
+age = 22
+gender = 3
+vision = 1
+use_freq = 2
+sleep_h = 7.0
+meal = 2
+caffeine = 0
+energy = 0
+nicotine = 0
+meds = 0
+tlx_physical = 3
+diff_translate = 2
+sym_blur = 0
+sym_head = 0
+dist_phone = 0
+dist_noise = 0
+dist_person = 0
+dist_other = 0
+camera_effect = 1
+tech_ok = 1
+light_ok = 1
+
+# Used by `python -m analysis --sim` in place of analysis/conf.toml's [paths] and [participants],
+# so the dry run is analysed from the simulation's own folder and never mixed with the pilot.
+[analysis.paths]
+export_dir = "src/lingua/data/sim/export"
+survey_file = "src/lingua/data/sim/survey.csv"
+output_dir = "src/lingua/data/sim/analysis"
+
+[analysis.participants]
+devices = ["SIM"]
+last_dev_account = { SIM = 0 }
+
 [[learners]]
 code = "S01"
 about = "steady: same pace and accuracy all session, dismisses breaks"
@@ -39,6 +82,23 @@ tired_slowdown = 1.0
 tired_accuracy = 0.85
 pauses = []
 breaks = "dismiss"
+
+[learners.survey]    # this learner's own questionnaire answers
+mental_pre = 3
+kss_post = 3
+mental_post = 4
+tlx_mental = 8
+tlx_temporal = 6
+tlx_performance = 5
+tlx_effort = 8
+tlx_frustration = 4
+diff_vocab = 2
+diff_grammar = 2
+diff_pace = 2
+sym_eyes = 0
+sym_neck = 0
+distraction = 1
+# int_helped, int_disturbed left out (empty): no break is expected to appear
 
 [[learners]]
 code = "S02"
@@ -53,6 +113,25 @@ tired_accuracy = 0.4
 pauses = []
 breaks = "accept"
 
+[learners.survey]    # this learner's own questionnaire answers
+sleep_h = 6.0
+mental_pre = 4
+kss_post = 7
+mental_post = 7
+tlx_mental = 15
+tlx_temporal = 12
+tlx_performance = 13
+tlx_effort = 15
+tlx_frustration = 12
+diff_vocab = 3
+diff_grammar = 4
+diff_pace = 3
+sym_eyes = 1
+sym_neck = 1
+int_helped = 4
+int_disturbed = 2
+distraction = 1
+
 [[learners]]
 code = "S03"
 about = "idle pauses: two pauses of 80 s (idle gaps, 'Still there?'), accepts breaks"
@@ -66,6 +145,25 @@ tired_accuracy = 0.8
 pauses = [[120, 80], [270, 80]]
 breaks = "accept"
 
+[learners.survey]    # this learner's own questionnaire answers
+mental_pre = 5
+kss_post = 6
+mental_post = 6
+tlx_mental = 10
+tlx_temporal = 7
+tlx_performance = 8
+tlx_effort = 9
+tlx_frustration = 7
+diff_vocab = 2
+diff_grammar = 2
+diff_pace = 2
+sym_eyes = 0
+sym_neck = 0
+int_helped = 3
+int_disturbed = 3
+distraction = 3      # phone, many times: explains the idle pauses (teacher's flag rule)
+dist_phone = 1
+
 [[learners]]
 code = "S04"
 about = "away: leaves for 150 s after 3 min (welcome-back card), accepts breaks"
@@ -78,3 +176,24 @@ tired_slowdown = 1.0
 tired_accuracy = 0.75
 pauses = [[180, 150]]
 breaks = "accept"
+
+[learners.survey]    # this learner's own questionnaire answers
+sleep_h = 5.5
+energy = 1           # energy drink (teacher's flag rule)
+mental_pre = 6
+kss_post = 6
+mental_post = 5      # the long break rested them a little
+tlx_mental = 13
+tlx_temporal = 9
+tlx_performance = 10
+tlx_effort = 12
+tlx_frustration = 8
+diff_vocab = 4
+diff_grammar = 4
+diff_pace = 3
+sym_eyes = 0
+sym_neck = 1
+int_helped = 4
+int_disturbed = 2
+distraction = 2
+dist_person = 1

@@ -122,3 +122,32 @@ def test_a_passed_unit_is_revised_without_its_test():
     simulated.passed.add("u1")
     assert simulated.study_unit(UNIT)
     assert simulated.browser.opened() == ["/quiz/quiz"]
+
+
+def test_answer_time_after_a_break_leaves_the_break_out(monkeypatch):
+    simulated = learner(answers=[True])
+    simulated.last_answer = 0.0  # the previous answer, just before the break
+    clock = iter([40.0, 45.0])  # the break ends at 40 s, the next answer comes at 45 s
+    monkeypatch.setattr("simulation.learner.time.monotonic", lambda: next(clock))
+    simulated.resume_learning()
+    assert simulated.ms_since_last_answer() == 5000
+
+
+def interrupted_wait(simulated, now):
+    """A wait that a 40 s break interrupts once; after that time passes normally."""
+    def wait(seconds):
+        if now[0] == 0.0:
+            now[0] = 40.0
+            simulated.resume_learning()
+        else:
+            now[0] += seconds
+    return wait
+
+
+def test_after_a_break_the_answer_still_takes_its_full_time(monkeypatch):
+    now = [0.0]
+    monkeypatch.setattr("simulation.learner.time.monotonic", lambda: now[0])
+    simulated = learner()
+    simulated.last_answer, simulated.wait = 0.0, interrupted_wait(simulated, now)
+    simulated.wait_for_answer(6.0)
+    assert simulated.ms_since_last_answer() == 6000

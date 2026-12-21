@@ -78,6 +78,11 @@ class SimulatedLearner:
             self.wait(self.breaks["dismiss_seconds"])
             self.report(kind, "dismissed")
         self.in_break = False
+        self.resume_learning()
+
+    def resume_learning(self):
+        """Like the page's "learning:resumed": the answer timer starts again after a pause."""
+        self.last_answer = time.monotonic()
 
     def do_break(self, kind):
         choice = self.breaks[kind]["choice"]
@@ -111,13 +116,20 @@ class SimulatedLearner:
         self.wait(seconds - self.inactive_seconds)
         self.event("inactivity_ended", seconds=seconds, back_by="mousemove",
                    nudge_shown=True, page=self.page_path)
+        self.resume_learning()
 
     # ---- answering ----
     def think(self):
         """Take any due pause, then the time this answer needs; True if it is right."""
         self.take_due_pause()
-        self.wait(self.persona.answer_seconds(self.elapsed()))
+        self.wait_for_answer(self.persona.answer_seconds(self.elapsed()))
         return self.persona.answers_correctly(self.elapsed())
+
+    def wait_for_answer(self, seconds):
+        """Until `seconds` have passed on the answer timer. A break restarts that timer (as
+        on the page), so after one the learner still needs its full answer time."""
+        while (remaining := seconds - (time.monotonic() - self.last_answer)) > 0:
+            self.wait(remaining)
 
     def ms_since_last_answer(self):
         """Like item-timer.js: from the previous answer, or from opening the page."""

@@ -28,7 +28,7 @@ defaults from `src/lingua/config/conf.toml` are used.
 
 ## Run
     uv run flask --app src.lingua.run run --debug      # http://127.0.0.1:5000
-    uv run pytest                                      # no MySQL needed (in-memory fakes)
+    uv run --extra vision --extra analysis pytest      # no MySQL needed (in-memory fakes)
     uv run ruff check src/lingua
 
 ## Configuration
@@ -160,7 +160,7 @@ committed), overwriting the previous export. If MySQL is off, only `events.csv` 
 | `events.csv` | event | `device, account_id, session_id, t, time_utc, kind` + the fields above |
 | `vision_metrics.csv` | 15 s camera window | `device, session_id, account_id, camera_session_id, t, time_utc`, EAR, MAR, blinks, PERCLOS, yawns, face coverage |
 | `camera_sessions.csv` | camera start→stop | `device, session_id, camera_session_id, account_id, started_t, ended_t`, baselines |
-| `participants.csv` | account | `device, account_id, registered_t, level, level_chosen_t` (no username or email) |
+| `participants.csv` | account | `device, account_id, code, registered_t, level, level_chosen_t` (`code` = the login only if it is a participant code such as `P01A`, else empty; no email) |
 | `lesson_progress.csv` | completed lesson | `device, session_id, account_id, lesson_id, best_score, total, completed_t` (first completion) |
 | `test_attempts.csv` | test attempt | `device, session_id, attempt_id, account_id, unit_id, score, total, passed, taken_t` |
 
@@ -180,6 +180,77 @@ binding function that fills gaps):
     events = pd.concat([pd.read_csv(f"export/{d}/events.csv") for d in "AB"])
     events["participant"] = events["device"] + "-" + events["account_id"].astype(str)
 
+## Analysis of the pilot data
+    uv sync --extra analysis           # pandas + matplotlib
+    uv run python -m analysis          # reads the exports, writes tables/figures
+
+Settings are in `analysis/conf.toml`:
+
+- `[paths]`: the export folder (one subfolder per device, as written by
+  `python -m src.lingua.export`), `survey_file` and `output_dir` (both inside the git-ignored
+  `src/lingua/data/`).
+- `[participants] last_dev_account`: the highest development account id on each laptop.
+  Those accounts, and every event logged before `device`/`session_id` existed, are left out.
+  **Set it before analysing pilot data.**
+
+Questionnaire answers (`docs/questionnaire.md`) are typed into `survey.csv` with the header of
+`analysis/survey_template.csv`. Until that file exists the questionnaire parts are skipped.
+Participants are linked by code: a login such as `P01A` is exported as `code` in
+`participants.csv` (pattern `participant_code_pattern` in `[study]`), other logins never are.
+
+`analysis/load.py` combines both devices into one table per file, keeps only pilot rows and adds
+`participant` (`device-account_id`, e.g. `A-7`) and `t_rel` (seconds since the session started).
+
+## Project status and next steps
+Done (all on `main`):
+
+- Stages E1–E3: course, camera monitoring, fatigue score and interventions.
+- Pilot study: first-login level survey, KSS at every login, `device` + `session_id` on every
+  event, activity log every 15 s, "Still there?" after 60 s, pilot timings (60 s calibration,
+  8 min of learning), pause-only fatigue capped at *medium*, CSV export with participant codes.
+- Docs: `docs/report_template.md` (8-page report outline in Polish: research questions P1–P4,
+  procedure, data preparation, which tables and figures to make from which columns) and
+  `docs/questionnaire.md` (participant questionnaire: before / after with NASA-TLX / control).
+- Analysis step a: `analysis/` package with settings and loading.
+
+Next:
+
+1. **Analysis step b, tables** (`docs/report_template.md`, section D): *Tab. 1* one row per
+   participant (code, device, questionnaire background, KSS and fatigue before/after, RTLX,
+   answers, % correct, interventions shown/accepted, mean fatigue score) and *Tab. 2* camera
+   quality (median FPS, median face coverage, % windows excluded). Write them as CSV to
+   `output_dir`. Real FPS = `frames / face_coverage / window_seconds`, because `frames` counts
+   only frames with a face; exclude windows with `face_coverage < 0.5` or FPS < 15
+   (thresholds go into `analysis/conf.toml`).
+2. **Analysis step c, figures** (PNG to `output_dir`): Rys. 2 one participant's timeline
+   (`fatigue_sample` score/camera/behaviour over `t_rel`, dashed threshold lines at 0.35/0.65,
+   intervention markers, inactive periods shaded), Rys. 3 before→after KSS and fatigue 1–10,
+   Rys. 4 app fatigue score vs subjective rating, Rys. 5 every participant's score over
+   normalised time with the median, Rys. 6 intervention outcomes per type. One y-axis per chart,
+   thin 2 px lines, categorical colours in a fixed order (`#257de0`, `#f47230`, `#00b894`),
+   threshold lines dashed in grey `#666666`.
+3. **Run the pilot** on both laptops (*Pilot study* above), type the questionnaires into
+   `survey.csv`, set `last_dev_account`, export, run the analysis.
+4. **Write the report** from `docs/report_template.md`.
+
+### How we work on this project
+- Small steps: implement one part, show it, get it approved, then commit and push to `main`.
+  Any design decision is asked about (with suggestions), never guessed.
+- Functions about 5 lines, 10 at most; clear names; small modules.
+- Tunable values go into `conf.toml` (app: `src/lingua/config/conf.toml`, analysis:
+  `analysis/conf.toml`), loaded with `pathlib` + `tomllib`.
+- Every change comes with tests; run `uv run --extra vision --extra analysis pytest` and
+  `uv run ruff check src/lingua analysis`. Check app changes in the running app too.
+- Commit messages describe the change in plain words; no AI co-author lines.
+- Things that are easy to get wrong:
+  - Events that must not change the fatigue score (study data) are written with
+    `events.log_only()` or listed in `UNSCORED_KINDS`; `events.record()` feeds the score, and
+    an extra event between answers would split the learner's pauses.
+  - Scripts must not call `create_app()` against the real database: its start-up closes camera
+    sessions that are still running (the export uses its own connection for that reason).
+  - Account ids restart at 1 on every laptop: a participant is always `device` + `account_id`.
+  - Times in the exports are Unix seconds (`t`, `*_t`) and match between JSON and MySQL.
+
 ## Layout
 - `app.py`: app factory (`create_app(content_dir=None, overrides=None)`)
 - `config/`: `conf.toml`, settings loader, Flask config
@@ -197,6 +268,8 @@ binding function that fills gaps):
 - `fatigue/`: stage E3 scores, level, interventions and their content, `level_log.py`
   (fatigue timeline), `learner_state.py` (per-login state in memory)
 - `export/`: pilot-study CSV export (`uv run python -m src.lingua.export`)
+- In the project root (not in `src/lingua`): `analysis/` (pilot-data analysis: `load.py`,
+  `conf.toml`, tests) and `docs/` (report template, participant questionnaire)
 - `vision/`: stage E2 adapter around `src/behavioral_monitor`: `window.py` (averages), `calibration.py`,
   `tracker.py` (baseline + minute rows + live snapshot), `camera_thread.py`, `monitor.py` (one camera),
   `session.py`, `store.py`

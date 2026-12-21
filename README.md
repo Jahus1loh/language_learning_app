@@ -82,6 +82,10 @@ Two scores from 0 (fresh) to 1 (tired) are combined into one fatigue level:
   (last `accuracy_samples` against all earlier ones) and idle pauses (between
   `idle_gap_seconds` and `away_seconds`, in the last `idle_window_seconds`). While pauses are
   the only signal they count at most `idle_only_cap`, so they alone never reach *high*.
+  Answer times leave breaks out: when a break closes or the learner comes back from
+  "Still there?", the page sends `learning:resumed` and `flashcards.js` / `item-timer.js`
+  start timing again (otherwise the first answer after a 40 s exercise looked 40 s slow and
+  led straight to the break menu; found in the simulated dry run).
 - **Fusion** (`fatigue/assessment.py`): camera 0.6 / behaviour 0.4 (`[fatigue.fusion.weights]`),
   one alone if the other is missing. Level *low* < 0.35 ≤ *medium* < 0.65 ≤ *high*
   (`[fatigue.levels]`).

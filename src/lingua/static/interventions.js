@@ -1,7 +1,8 @@
 // Interventions (przerywniki, stage E3). fatigue.js sends every status as a
 // "fatigue:status" event. When the server suggests an intervention it is shown here:
 // the micro exercise and welcome-back in the corner card, the break menu in a dialog.
-// Every step is reported to /api/fatigue/intervention for the evaluation.
+// Every step is reported to /api/fatigue/intervention for the evaluation. Closing sends
+// "learning:resumed", so the answer timers do not count the break as answering time.
 (function () {
   const card = document.getElementById("intervention-card");
   const dialog = document.getElementById("intervention-dialog");
@@ -52,6 +53,7 @@
     if (dialog.open) dialog.close();
     open = null;
     choice = "";
+    document.dispatchEvent(new CustomEvent("learning:resumed"));
   }
 
   function end(action) {

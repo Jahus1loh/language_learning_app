@@ -82,7 +82,8 @@ ear = 0.15
 baseline_answers = 4        # earlier answers of an activity needed before slowdown counts (short pilot sessions)
 recent_answers = 4          # latest answers of that activity, compared with all earlier ones
 full_slowdown = 1.0         # answering twice as slowly (+100%) counts as fully tired
-accuracy_samples = 4        # last correctness samples, compared with all earlier ones (flashcards, lesson and test scores)
+accuracy_samples = 8        # last correctness samples, compared with all earlier ones (flashcards, lesson and test scores);
+                            # with 4, one missed flashcard after a perfect start counted as 83% of fully tired (dry run)
 full_accuracy_drop = 0.3    # 30 percentage points fewer correct answers counts as fully tired
 idle_gap_seconds = 60       # no answer for this long is one idle gap
 idle_window_seconds = 300   # only gaps from the last 5 minutes count

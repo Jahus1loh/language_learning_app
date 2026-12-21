@@ -2,7 +2,8 @@
 // it logs inactivity_started, shows the corner card and, if the tab is in the background,
 // blinks the tab title. The card is missing on unit tests (nothing is shown there) and is
 // not shown while an intervention is open. The next activity hides it and logs
-// inactivity_ended with how long the learner was inactive.
+// inactivity_ended with how long the learner was inactive, and sends "learning:resumed"
+// so the answer timers do not count the pause (the server still sees it as an idle gap).
 (function () {
   const settings = document.currentScript.dataset;
   const inactiveMs = Number(settings.inactiveMs);
@@ -60,6 +61,7 @@
     inactive = null;
     if (nudge) nudge.hidden = true;
     stopBlink();
+    document.dispatchEvent(new CustomEvent("learning:resumed"));
   }
 
   function onActivity(event) {

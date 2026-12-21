@@ -66,6 +66,8 @@ $("card").onclick = flip;
 $("again").onclick = () => answer(false);
 $("got").onclick = () => answer(true);
 $("restart").onclick = start;
+// After a break or "Still there?" the card's time starts again: the pause is not answering.
+document.addEventListener("learning:resumed", () => { shownAt = performance.now(); });
 document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") answer(false);
   if (e.key === "ArrowRight") answer(true);

@@ -27,6 +27,7 @@ vision = [
 analysis = [
     "matplotlib>=3.9",
     "pandas>=2.2",
+    "scipy>=1.11",
 ]
 
 [build-system]

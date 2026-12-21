@@ -10,5 +10,7 @@ next) and **How we work on this project** (workflow and code conventions). In sh
 - Run `uv run --extra vision --extra analysis pytest` and `uv run ruff check src/lingua analysis simulation`
   before proposing a commit.
 - No AI co-author lines in commits or pull requests.
-- The report outline is `docs/report_template.md` (Polish); the next coding task is analysis
-  step b (tables) in `analysis/`.
+- The report outline is `docs/report_template.md` (Polish). Analysis steps b and c are done;
+  next: run the pilot sessions, then fill in the report draft (`src/lingua/data/raport/`,
+  git-ignored). Never edit `.py` files while the app runs with `--debug` during a session:
+  the reloader restarts the app and ends the participant's camera session.

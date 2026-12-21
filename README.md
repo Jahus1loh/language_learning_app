@@ -252,9 +252,15 @@ Done (all on `main`):
 - Docs: `docs/report_template.md` (8-page report outline in Polish: research questions P1–P4,
   procedure, data preparation, which tables and figures to make from which columns) and
   `docs/questionnaire.md` (participant questionnaire: before / after with NASA-TLX / control).
-- Analysis step a: `analysis/` package with settings and loading.
+- Analysis steps a–c: loading; *Tab. 1–4* (one row per session: sessions, camera quality,
+  blink check, exploratory Wilcoxon/Spearman tests) and *Rys. 2–7* as CSV/PNG in `output_dir`.
+- Simulated dry run (`simulation/`), which found and fixed two scoring issues before the pilot.
 
 Next:
+
+Steps 1 and 2 below are done (kept for reference); the pilot runs on 21–22.12.2026 with the
+app frozen (no personal PERCLOS threshold or head tilt yet). The report draft is in the
+git-ignored `src/lingua/data/raport/`.
 
 1. **Analysis step b, tables** (`docs/report_template.md`, section D): *Tab. 1* one row per
    participant (code, device, questionnaire background, KSS and fatigue before/after, RTLX,

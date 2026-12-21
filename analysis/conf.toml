@@ -11,5 +11,21 @@ devices = ["A", "B"]
 # Highest development (test) account id on each device: those accounts and everything
 # logged before session ids existed are left out. Set before running on pilot data.
 [participants.last_dev_account]
-A = 0
+A = 7   # this Mac: 5 test accounts, ids up to 7 (checked 21.12.2026)
 B = 0
+
+# Camera windows (Tab. 2) and the camera indicators after calibration.
+[camera]
+min_face_coverage = 0.5   # a window with the face seen in less of its time is excluded
+min_fps = 15              # real FPS = frames / face_coverage / window_seconds; slower windows excluded
+calibration_seconds = 60  # the start of each camera session is the baseline (the app's [vision])
+compare_seconds = 120     # camera indicators: the first vs the last 2 minutes after calibration
+
+[figures]
+colours = ["#257de0", "#f47230", "#00b894"]  # categorical colours, always in this order
+threshold_colour = "#666666"                 # dashed lines at the fatigue level thresholds
+thresholds = [0.35, 0.65]                    # the app's [fatigue.levels] medium and high
+line_width = 1.5                             # points (about 2 px)
+last_seconds = 120                           # Rys. 4: mean fatigue score over the last 2 minutes
+time_bins = 20                               # Rys. 5: bins of normalised time for the median line
+dpi = 200

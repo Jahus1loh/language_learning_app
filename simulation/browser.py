@@ -20,14 +20,17 @@ class Browser:
     def __init__(self, base_url):
         self.base_url = base_url.rstrip("/")
         self.opener = build_opener(HTTPCookieProcessor(CookieJar()))
-        self.token = ""
+        self.token = self.url = ""
 
     def send(self, request):
-        """The response text; error statuses (e.g. 403) are returned, not raised."""
+        """The response text; error statuses (e.g. 403) are returned, not raised.
+        `url` keeps the address the reply came from, after any redirect."""
         try:
             with self.opener.open(request) as response:
+                self.url = response.geturl()
                 return response.read().decode("utf-8")
         except HTTPError as error:
+            self.url = error.geturl()
             return error.read().decode("utf-8")
 
     def page(self, path, form=None):

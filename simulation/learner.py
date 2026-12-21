@@ -2,21 +2,23 @@
 survey and KSS, learn for session_seconds, log out. While it learns, the "page" keeps
 polling the fatigue status and sending activity summaries, exactly as the real pages do,
 and every answer, break and pause is reported with the same calls the browser makes.
-Breaks are seen when the learner is at the screen (not during its own pauses)."""
+Breaks are seen when the learner is at the screen (not during its own pauses), and never
+on a unit test's page (the app shows none there). Units are taken as the app opens them."""
 import time
 
-from simulation.course import answer, items_of, lesson_path
+from simulation.course import answer, items_of, lesson_path, unit_test_path
+from src.lingua.course.grading import passed
 
 LOGGED_IN_MARK = 'action="/logout"'  # the navbar's log-out form, shown only when logged in
 
 
 class SimulatedLearner:
-    def __init__(self, browser, persona, lessons, settings):
-        self.browser, self.persona, self.lessons = browser, persona, lessons
+    def __init__(self, browser, persona, units, settings):
+        self.browser, self.persona, self.units = browser, persona, units
         self.run, self.breaks = settings["run"], settings["breaks"]
         self.inactive_seconds = settings["inactive_seconds"]
-        self.idle = self.in_break = False
-        self.pauses_taken, self.notes = set(), []
+        self.idle = self.in_break = self.on_test = False
+        self.pauses_taken, self.passed, self.notes = set(), set(), []
         self.page_path = "/home"
         self.start_clock()
 
@@ -64,7 +66,7 @@ class SimulatedLearner:
     def poll_fatigue(self):
         status = self.browser.call("/api/fatigue/status") or {}
         kind = status.get("intervention")
-        if kind and not (self.in_break or self.idle):
+        if kind and not (self.in_break or self.idle or self.on_test):
             self.take_break(kind)
 
     def take_break(self, kind):
@@ -137,16 +139,23 @@ class SimulatedLearner:
 
     # ---- lessons ----
     def open_page(self, path):
+        """A redirect elsewhere means the app keeps the page locked: a bug in the script."""
         self.page_path = path
         self.browser.page(path)
+        if not self.browser.url.endswith(path):
+            raise RuntimeError(f"{self.persona.code}: {path} is locked")
         self.last_answer = time.monotonic()
 
-    def do_form_lesson(self, lesson):
-        items = items_of(lesson)
+    def answer_form(self, lesson, items):
+        """Every item answered (and timed, like item-timer.js), then the form sent; the score."""
         marks = {item["id"]: self.answer_item(lesson, item) for item in items}
         form = {item["id"]: answer(item, marks[item["id"]]) for item in items}
         self.browser.page(self.page_path, form=form)
-        self.note(f"{lesson['id']}: {sum(marks.values())}/{len(items)} right")
+        return sum(marks.values())
+
+    def do_form_lesson(self, lesson):
+        score = self.answer_form(lesson, items_of(lesson))
+        self.note(f"{lesson['id']}: {score}/{len(items_of(lesson))} right")
 
     def study_deck(self, deck):
         """Like flashcards.js: a missed card comes back three cards later; the deck is
@@ -170,13 +179,41 @@ class SimulatedLearner:
             return self.study_deck(lesson)
         return self.do_form_lesson(lesson)
 
-    def learn(self):
-        """The lessons in course order, from the start again while time is left."""
+    # ---- units and their tests ----
+    def sit_test(self, unit):
+        self.open_page(unit_test_path(unit))
+        return self.answer_form(unit["test"], unit["test"]["questions"])
+
+    def take_test(self, unit):
+        """The unit test, with the app's pass rule; True once it is passed."""
+        self.on_test = True
+        score, total = self.sit_test(unit), len(unit["test"]["questions"])
+        self.on_test = False
+        outcome = "passed" if passed(score, total) else "failed"
+        if outcome == "passed":
+            self.passed.add(unit["id"])
+        self.note(f"{unit['test']['id']}: {score}/{total} {outcome}")
+        return unit["id"] in self.passed
+
+    def study_unit(self, unit):
+        """Every lesson of the unit, then its test unless already passed; True if passed."""
+        for lesson in unit["lessons"]:
+            if self.time_left() <= 0:
+                return False
+            self.do_lesson(lesson)
+        return unit["id"] in self.passed or self.take_test(unit)
+
+    def master_unit(self, unit):
+        """The unit again until its test is passed (the next unit stays locked till then)."""
         while self.time_left() > 0:
-            for lesson in self.lessons:
-                if self.time_left() <= 0:
-                    return
-                self.do_lesson(lesson)
+            if self.study_unit(unit):
+                return
+
+    def learn(self):
+        """The units in course order; when all are passed, the course again as revision."""
+        while self.time_left() > 0:
+            for unit in self.units:
+                self.master_unit(unit)
 
     # ---- the whole session ----
     def credentials(self):

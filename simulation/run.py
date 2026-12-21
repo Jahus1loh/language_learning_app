@@ -7,7 +7,7 @@ import time
 from urllib.request import urlopen
 
 from simulation.browser import Browser
-from simulation.course import lessons_from
+from simulation.course import units_from
 from simulation.learner import SimulatedLearner
 from simulation.persona import Persona
 from simulation.settings import load_settings, section
@@ -40,8 +40,8 @@ def learner_settings(session_seconds, inactive_seconds):
 
 
 def make_learner(entry, units, settings):
-    lessons = lessons_from(units, entry["level"])
-    return SimulatedLearner(Browser(base_url()), Persona(entry), lessons, settings)
+    return SimulatedLearner(Browser(base_url()), Persona(entry), units_from(units, entry["level"]),
+                            settings)
 
 
 def run_learners(learners):

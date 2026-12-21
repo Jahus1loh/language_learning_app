@@ -16,6 +16,13 @@ def env_or(key, default):
     return os.environ.get(key) or default
 
 
+def data_dir(root):
+    """DATA_DIR from .env (relative to the project root) wins over [app] data_dir, so the
+    simulated dry run can keep its events apart from real ones."""
+    project_root = root.parents[1]
+    return project_root / os.environ["DATA_DIR"] if os.environ.get("DATA_DIR") else root / APP["data_dir"]
+
+
 def db_config():
     return {
         "host": env_or("DB_HOST", DB["host"]),
@@ -30,7 +37,7 @@ def db_config():
 class Config:
     ROOT = Path(__file__).resolve().parents[1]
     CONTENT_DIR = ROOT / APP["content_dir"]
-    DATA_DIR = ROOT / APP["data_dir"]
+    DATA_DIR = data_dir(ROOT)
 
     SECRET_KEY = os.environ.get("SECRET_KEY", "")
     PERMANENT_SESSION_LIFETIME = timedelta(minutes=APP["session_lifetime_minutes"])

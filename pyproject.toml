@@ -35,7 +35,7 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["src/lingua/tests", "analysis/tests"]
+testpaths = ["src/lingua/tests", "analysis/tests", "simulation/tests"]
 
 [dependency-groups]
 dev = [

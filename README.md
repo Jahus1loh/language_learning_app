@@ -29,7 +29,7 @@ defaults from `src/lingua/config/conf.toml` are used.
 ## Run
     uv run flask --app src.lingua.run run --debug      # http://127.0.0.1:5000
     uv run --extra vision --extra analysis pytest      # no MySQL needed (in-memory fakes)
-    uv run ruff check src/lingua
+    uv run ruff check src/lingua analysis simulation
 
 ## Configuration
 All non-secret settings live in `src/lingua/config/conf.toml` and are loaded by
@@ -185,6 +185,19 @@ binding function that fills gaps):
     events = pd.concat([pd.read_csv(f"export/{d}/events.csv") for d in "AB"])
     events["participant"] = events["device"] + "-" + events["account_id"].astype(str)
 
+## Simulated dry run
+Scripted learners use the running app like a browser, to test logging, export and analysis
+before real participants. It is a **functional test, never participant data**: everything goes
+to its own MySQL database (`lingua_sim`), its own folder (`src/lingua/data/sim/`) and device
+`SIM`, with logins `S01`, `S02`, … (settings in `simulation/conf.toml`).
+
+    uv run python -m simulation setup    # create the lingua_sim database (safe to re-run)
+    uv run python -m simulation server   # the app on port 5001 with the SIM settings
+    uv run python -m simulation export   # CSV files to src/lingua/data/sim/export/SIM/
+
+The app reads `DATA_DIR` from the environment (relative to the project root) before
+`[app] data_dir`, which is how the simulation keeps its events apart.
+
 ## Analysis of the pilot data
     uv sync --extra analysis           # pandas + matplotlib
     uv run python -m analysis          # reads the exports, writes tables/figures
@@ -246,7 +259,7 @@ Next:
 - Tunable values go into `conf.toml` (app: `src/lingua/config/conf.toml`, analysis:
   `analysis/conf.toml`), loaded with `pathlib` + `tomllib`.
 - Every change comes with tests; run `uv run --extra vision --extra analysis pytest` and
-  `uv run ruff check src/lingua analysis`. Check app changes in the running app too.
+  `uv run ruff check src/lingua analysis simulation`. Check app changes in the running app too.
 - Commit messages describe the change in plain words; no AI co-author lines.
 - Things that are easy to get wrong:
   - Events that must not change the fatigue score (study data) are written with
@@ -275,7 +288,7 @@ Next:
   (fatigue timeline), `learner_state.py` (per-login state in memory)
 - `export/`: pilot-study CSV export (`uv run python -m src.lingua.export`)
 - In the project root (not in `src/lingua`): `analysis/` (pilot-data analysis: `load.py`,
-  `conf.toml`, tests) and `docs/` (report template, participant questionnaire and consent form in Polish and English, survey codebook)
+  `conf.toml`, tests), `simulation/` (simulated dry run) and `docs/` (report template, participant questionnaire and consent form in Polish and English, survey codebook)
 - `vision/`: stage E2 adapter around `src/behavioral_monitor`: `window.py` (averages), `calibration.py`,
   `tracker.py` (baseline + minute rows + live snapshot), `camera_thread.py`, `monitor.py` (one camera),
   `session.py`, `store.py`

@@ -1,7 +1,7 @@
 import csv
 
 from src.lingua.config.config import Config
-from src.lingua.export.mysql_tables import export_table, export_vision_metrics
+from src.lingua.export.mysql_tables import coded, export_table, export_vision_metrics
 from src.lingua.export.sessions import session_at, session_starts
 
 EVENTS = [{"kind": "session_started", "account_id": 1, "session_id": "early", "t": 100.0},
@@ -93,3 +93,8 @@ def test_only_participant_codes_leave_the_database(tmp_path):
     exported = read_csv(tmp_path / "participants.csv")
     assert [row["code"] for row in exported] == ["P01A", ""]
     assert "lukasz" not in (tmp_path / "participants.csv").read_text(encoding="utf-8")
+
+
+def test_simulated_logins_are_codes_but_lookalikes_are_not():
+    rows = [{"username": name} for name in ("S01", "P01A", "Sam1", "P01", "S01A")]
+    assert [coded(row)["code"] for row in rows] == ["S01", "P01A", "", "", ""]

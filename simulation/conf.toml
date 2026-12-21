@@ -1,0 +1,9 @@
+# Settings of the simulated dry run: scripted learners that use the running app like a
+# browser, to test logging, export and analysis before real participants. Their data never
+# mixes with real data: own MySQL database, own data folder, device "SIM", logins S01, S02, …
+
+[environment]
+db_name = "lingua_sim"             # created from schema.sql by `python -m simulation setup`
+device_id = "SIM"                  # written on every event and exported row
+data_dir = "src/lingua/data/sim"   # events.jsonl and export/SIM/ (relative to the project root, git-ignored)
+port = 5001                        # the simulation's own app server, next to the normal one on 5000

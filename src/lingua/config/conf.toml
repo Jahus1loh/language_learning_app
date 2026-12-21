@@ -20,8 +20,9 @@ name = "pythonlogin"
 [study]
 device_id = "local"  # written on every logged event; set DEVICE_ID=A / B in each laptop's .env,
                      # because account ids restart at 1 in every device's own database
-participant_code_pattern = "P[0-9]+[A-Z]"  # logins like P01A are exported as the participant code
-                                           # (links the questionnaire); other logins never are
+participant_code_pattern = "P[0-9]+[A-Z]|S[0-9]+"  # logins like P01A (pilot) or S01 (simulated dry run)
+                                                   # are exported as the participant code, which links
+                                                   # the questionnaire; other logins never are
 
 # Pilot study: mouse, keyboard, scroll and touch activity, logged for the analysis only
 # (never part of the fatigue score, which reads pauses between answers).

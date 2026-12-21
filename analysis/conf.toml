@@ -1,0 +1,15 @@
+# Settings of the pilot-study analysis. Paths are relative to the project root.
+
+[paths]
+export_dir = "src/lingua/data/export"    # one folder per device (A, B) from `python -m src.lingua.export`
+survey_file = "src/lingua/data/survey.csv"  # questionnaire answers (columns: analysis/survey_template.csv)
+output_dir = "src/lingua/data/analysis"  # figures and tables are written here (inside data/, never committed)
+
+[participants]
+devices = ["A", "B"]
+
+# Highest development (test) account id on each device: those accounts and everything
+# logged before session ids existed are left out. Set before running on pilot data.
+[participants.last_dev_account]
+A = 0
+B = 0

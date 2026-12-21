@@ -192,8 +192,17 @@ to its own MySQL database (`lingua_sim`), its own folder (`src/lingua/data/sim/`
 `SIM`, with logins `S01`, `S02`, … (settings in `simulation/conf.toml`).
 
     uv run python -m simulation setup    # create the lingua_sim database (safe to re-run)
+    uv run python -m simulation reset    # delete all SIM data (lingua_sim + data/sim), set up again
+    uv run python -m simulation run      # every scripted learner, in real time (session_seconds)
+    uv run python -m simulation run 60   # a quick 60-second check
     uv run python -m simulation server   # the app on port 5001 with the SIM settings
     uv run python -m simulation export   # CSV files to src/lingua/data/sim/export/SIM/
+
+`reset` only drops a database whose name ends in `_sim` (never the real one) and only deletes
+a folder whose name ends in `sim` inside `src/lingua/data/`. Run it before each dry run, so
+earlier test runs do not mix with it. The learners (`[[learners]]` in `simulation/conf.toml`)
+send the same requests and events as the pages' JavaScript, but have no camera: the camera
+score stays empty, so a dry run tests the behaviour score, logging, export and analysis only.
 
 The app reads `DATA_DIR` from the environment (relative to the project root) before
 `[app] data_dir`, which is how the simulation keeps its events apart.

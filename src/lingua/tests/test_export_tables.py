@@ -84,3 +84,12 @@ def test_timed_rows_get_the_login_session_they_happened_in(tmp_path):
 
 def test_rows_without_a_time_have_no_session():
     assert session_at(session_starts(EVENTS), 1, None) is None
+
+
+def test_only_participant_codes_leave_the_database(tmp_path):
+    rows = [{"account_id": 1, "username": "P01A"}, {"account_id": 2, "username": "lukasz"}]
+    export_table(FakeConnection(["account_id", "username"], rows), tmp_path / "participants.csv",
+                 {}, "export_participants")
+    exported = read_csv(tmp_path / "participants.csv")
+    assert [row["code"] for row in exported] == ["P01A", ""]
+    assert "lukasz" not in (tmp_path / "participants.csv").read_text(encoding="utf-8")

@@ -1,8 +1,11 @@
 """MySQL tables -> CSV files. Uses its own read-only connection rather than the Flask
 app, whose start-up would close camera sessions that are still running."""
+import re
+
 import mysql.connector
 
 from src.lingua.config.config import Config
+from src.lingua.config.settings import section
 from src.lingua.database.read_queries import read_query
 from src.lingua.export.csv_files import utc_text, write_csv
 from src.lingua.export.sessions import session_at
@@ -21,10 +24,18 @@ def fetch(connection, query_name):
         return list(cursor.column_names), cursor.fetchall()
 
 
+def coded(row):
+    """The login becomes the participant code if it is one (e.g. P01A), else nothing,
+    so real names of other accounts never leave the database."""
+    login = row.pop("username", None) or ""
+    pattern = section("study")["participant_code_pattern"]
+    return {**row, "code": login if re.fullmatch(pattern, login) else ""}
+
+
 def labelled(row, starts, time_column):
     """Every row gets the device (account ids restart at 1 on every device) and, if it
     has a time, the login session it happened in."""
-    row = {"device": Config.DEVICE_ID, **row}
+    row = {"device": Config.DEVICE_ID, **(coded(row) if "username" in row else row)}
     if time_column:
         row["session_id"] = session_at(starts, row["account_id"], row[time_column])
     return row
@@ -34,6 +45,7 @@ def export_table(connection, csv_path, starts, query_name, time_column=None):
     columns, rows = fetch(connection, query_name)
     rows = [labelled(row, starts, time_column) for row in rows]
     session_column = ["session_id"] if time_column else []
+    columns = ["code" if column == "username" else column for column in columns]
     write_csv(csv_path, rows, ["device", *session_column, *columns])
 
 

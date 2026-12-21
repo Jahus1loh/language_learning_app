@@ -129,8 +129,8 @@ Jakość pomiaru na początku, bo od niej zależy, które dane z kamery można i
 3. Formularz zgody (cel, dane, kamera, dobrowolność, wycofanie, RODO).
 4. Ankieta z [questionnaire.md](questionnaire.md) w formularzu lub na papierze.
 5. **Kod uczestnika** = login konta w aplikacji: `P01A`, `P02A`, … (`P01B`, … na laptopie B).
-   Ten sam kod wpisuje się na ankiecie. Powiązanie z `account_id`:
-   `SELECT id, username FROM accounts;` (plik z powiązaniem trzymać lokalnie, nie w repozytorium).
+   Ten sam kod wpisuje się na ankiecie. Eksport zapisuje kod w `participants.csv` (kolumna
+   `code`; loginy niebędące kodem nie są eksportowane), więc łączenie jest automatyczne.
 6. Te same warunki dla wszystkich: pora dnia [np. 10–14], oświetlenie twarzy z przodu,
    odległość od kamery ok. 50–70 cm, bez okna za plecami uczestnika.
 
@@ -156,7 +156,7 @@ pomaga i nie przerywa; notuje nietypowe zdarzenia (np. telefon, zmiana oświetle
 1. **Eksport** na obu laptopach: `uv run python -m src.lingua.export`; skopiować foldery
    `export/A` i `export/B` do jednego katalogu analizy.
 2. **Połączenie**: złączyć pliki A i B (`bind_rows` w R, `pd.concat` w Pythonie);
-   `participant = device + "-" + account_id`; dołączyć kod uczestnika (login) z zapytania SQL.
+   `participant = device + "-" + account_id`; kod uczestnika z kolumny `code` w `participants.csv`.
 3. **Filtrowanie**: usunąć konta deweloperskie (`account_id` ≤ zapisany próg) i sesje bez
    `session_started`.
 4. **Czas sesji**: dla każdego `session_id` czas względny `t_rel = t − t(session_started)` w

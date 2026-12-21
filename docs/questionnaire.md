@@ -155,8 +155,8 @@ tlx_performance, tlx_effort, tlx_frustration, diff_vocab, diff_grammar, diff_pac
 diff_translate, sym_eyes, sym_blur, sym_head, sym_neck, int_helped, int_disturbed,
 distraction, camera_effect, tech_ok, light_ok, comments`
 
-- `participant` = kod z pytania 1 (np. `P01A`); w analizie łączony z `device` + `account_id`
-  przez login konta (`SELECT id, username FROM accounts;` na danym laptopie).
+- `participant` = kod z pytania 1 (np. `P01A`); eksport zapisuje go w kolumnie `code`
+  pliku `participants.csv`, więc analiza łączy ankietę z danymi aplikacji automatycznie.
 - Pola wielokrotnego wyboru (9, 16): 0/1 w osobnych kolumnach.
 - **Surowy NASA-TLX (RTLX)** = średnia sześciu wymiarów (1–20), bez ważenia parami.
 - Przyrost zmęczenia: `Δkss = kss_post − kss_pre`, `Δmental = mental_post − mental_pre`.

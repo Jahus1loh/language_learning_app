@@ -148,6 +148,11 @@ they never change the fatigue score.
   `account_id` (or the date) and filter it out in the analysis.
 - Give every participant a **new account**, turn the camera on, and **log out** at the end
   (that writes `session_ended`).
+- The experimenter registers each account: login = participant code (`P01A`), email = a
+  made-up address (`p01a@pilot.local`), never the participant's own. The consent form
+  promises pseudonymised data, so no real name or email may be stored in the app.
+- Participants sign the paper consent form (`docs/consent_form.md`, English
+  `docs/consent_form_en.md`) before the pre-test sheet.
 
 ### Exporting the data
     uv run python -m src.lingua.export

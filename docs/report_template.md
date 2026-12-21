@@ -127,7 +127,8 @@ Jakość pomiaru na początku, bo od niej zależy, które dane z kamery można i
 2. Przenieść deweloperski `events.jsonl` (`Rename-Item ... events_dev.jsonl`) i zapisać
    najwyższy deweloperski `account_id` na każdym laptopie.
 3. Formularz zgody (cel, dane, kamera, dobrowolność, wycofanie, RODO).
-4. Ankieta z [questionnaire.md](questionnaire.md) w formularzu lub na papierze.
+4. Ankieta na papierze: [questionnaire.md](questionnaire.md) (wersja angielska:
+   [questionnaire_en.md](questionnaire_en.md)), arkusz pre-test i arkusz post-test.
 5. **Kod uczestnika** = login konta w aplikacji: `P01A`, `P02A`, … (`P01B`, … na laptopie B).
    Ten sam kod wpisuje się na ankiecie. Eksport zapisuje kod w `participants.csv` (kolumna
    `code`; loginy niebędące kodem nie są eksportowane), więc łączenie jest automatyczne.
@@ -169,7 +170,7 @@ pomaga i nie przerywa; notuje nietypowe zdarzenia (np. telefon, zmiana oświetle
      (i podać, ile ich było).
 6. **Wynik zmęczenia**: z `fatigue_sample` (co 10 s): `score`, `camera`, `behaviour`, `level`;
    puste wartości = brak danych (np. przed końcem kalibracji), nie zero.
-7. **Ankieta**: przepisać do `survey.csv` (kolumny w questionnaire.md); RTLX = średnia
+7. **Ankieta**: przepisać do `survey.csv` (kolumny i kody w [survey_codebook.md](survey_codebook.md)); RTLX = średnia
    6 wymiarów NASA-TLX; `Δkss = kss_post − kss_pre`, `Δmental = mental_post − mental_pre`.
 8. KSS z aplikacji (`sleepiness_rated`) służy jako kontrola zgodności z KSS przed z ankiety.
 

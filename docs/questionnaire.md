@@ -1,15 +1,17 @@
 # Ankieta uczestnika badania pilotażowego
 
-Do przeniesienia do formularza (np. Google Forms) lub wydruku. Trzy części: **I** przed
-badaniem (przed zalogowaniem i włączeniem kamery), **II** zaraz po zakończeniu nauki
-(zanim uczestnik odpocznie), **III** pytania kontrolne. Czas wypełnienia: ok. 3 + 4 min.
+Ankieta papierowa w dwóch arkuszach: **pre-test** (część I, przed zalogowaniem i włączeniem
+kamery) oraz **post-test** (części II i III, zaraz po zakończeniu nauki, zanim uczestnik
+odpocznie). Czas wypełnienia: ok. 3 + 4 min. Wersja angielska (dla uczestników
+nieznających polskiego) ma te same pytania i numery: [questionnaire_en.md](questionnaire_en.md).
+Odpowiedzi przepisuje się do `survey.csv` według [survey_codebook.md](survey_codebook.md).
 
 Kod uczestnika łączy ankietę z danymi aplikacji: jest to login konta w aplikacji
 (`P01A`, `P02A`, … na laptopie A; `P01B`, … na laptopie B). Kod wpisuje eksperymentator.
 
 ---
 
-## CZĘŚĆ I: Przed rozpoczęciem badania
+## ARKUSZ 1 (PRE-TEST) — CZĘŚĆ I: Przed rozpoczęciem badania
 
 *Instrukcja: Prosimy o odpowiedź na poniższe pytania przed rozpoczęciem zadania.*
 
@@ -66,7 +68,7 @@ Kod uczestnika łączy ankietę z danymi aplikacji: jest to login konta w aplika
 
 ---
 
-## CZĘŚĆ II: Po zakończeniu nauki
+## ARKUSZ 2 (POST-TEST) — CZĘŚĆ II: Po zakończeniu nauki
 
 *Instrukcja: Prosimy wypełnić od razu po zakończeniu zadania.*
 
@@ -118,17 +120,22 @@ Kod uczestnika łączy ankietę z danymi aplikacji: jest to login konta w aplika
 
 ## CZĘŚĆ III: Pytania kontrolne
 
-**18. Czy coś rozpraszało Cię w trakcie badania?** *(można zaznaczyć kilka)*
+**18. Czy w trakcie zadania coś Cię rozproszyło** (np. dźwięk telefonu, hałas, wejście kogoś do pokoju)?
+- ☐ Nie, nic mnie nie rozproszyło
+- ☐ Tak, na chwilę (1–2 razy)
+- ☐ Tak, wielokrotnie
+
+*Jeśli tak, co to było?* *(można zaznaczyć kilka)*
 - ☐ Powiadomienie w telefonie
 - ☐ Hałas w pomieszczeniu
 - ☐ Inna osoba w pomieszczeniu
-- ☐ Nic mnie nie rozpraszało
 - ☐ Inne: ____________
 
-**19. Czy świadomość działania kamery wpływała na Twoje zachowanie** (np. stres, powstrzymywanie ziewania)?
-- ☐ Wcale
-- ☐ Trochę
-- ☐ Wyraźnie
+**19. Czy świadomość bycia nagrywanym przez kamerę wpływała na Twoje zachowanie**
+(np. powstrzymywałeś/aś ziewanie, starałeś/aś się siedzieć nienaturalnie prosto)?
+- ☐ W ogóle nie zwracałem/am uwagi na kamerę
+- ☐ Tylko na samym początku badania
+- ☐ Tak, przez większość czasu kontrolowałem/am swoje zachowanie
 
 **20. Czy aplikacja działała płynnie?**
 - ☐ Tak
@@ -147,16 +154,15 @@ ____________________________________________
 
 ## Dla eksperymentatora: przepisanie do `survey.csv`
 
-Jeden wiersz na uczestnika, kolumny:
-
-`participant, age, gender, vision, cefr, use_freq, sleep_h, meal, caffeine, energy, nicotine, meds,
-kss_pre, mental_pre, kss_post, mental_post, tlx_mental, tlx_physical, tlx_temporal,
-tlx_performance, tlx_effort, tlx_frustration, diff_vocab, diff_grammar, diff_pace,
-diff_translate, sym_eyes, sym_blur, sym_head, sym_neck, int_helped, int_disturbed,
-distraction, camera_effect, tech_ok, light_ok, comments`
+Jeden wiersz na uczestnika; nagłówek z `analysis/survey_template.csv`, a znaczenie i
+dopuszczalne wartości każdej kolumny w [survey_codebook.md](survey_codebook.md)
+(odpowiedzi jednokrotnego wyboru jako liczby, wielokrotnego jako 0/1 w osobnych kolumnach).
 
 - `participant` = kod z pytania 1 (np. `P01A`); eksport zapisuje go w kolumnie `code`
   pliku `participants.csv`, więc analiza łączy ankietę z danymi aplikacji automatycznie.
-- Pola wielokrotnego wyboru (9, 16): 0/1 w osobnych kolumnach.
 - **Surowy NASA-TLX (RTLX)** = średnia sześciu wymiarów (1–20), bez ważenia parami.
+  „Poziom wykonania” jest już odwrócony (1 = doskonale), więc nic nie trzeba odwracać.
 - Przyrost zmęczenia: `Δkss = kss_post − kss_pre`, `Δmental = mental_post − mental_pre`.
+- Wskazówka prowadzącej: osoby z odpowiedzią „Tak, wielokrotnie” w pytaniu 18
+  (`distraction = 3`) lub po napoju energetycznym (`energy = 1`) oznaczyć w analizie
+  i sprawdzić, czy wyniki zmieniają się bez nich.

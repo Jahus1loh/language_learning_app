@@ -193,8 +193,9 @@ Settings are in `analysis/conf.toml`:
   Those accounts, and every event logged before `device`/`session_id` existed, are left out.
   **Set it before analysing pilot data.**
 
-Questionnaire answers (`docs/questionnaire.md`) are typed into `survey.csv` with the header of
-`analysis/survey_template.csv`. Until that file exists the questionnaire parts are skipped.
+Questionnaire answers (paper sheets: `docs/questionnaire.md` in Polish, `docs/questionnaire_en.md`
+in English, same question numbers) are typed into `survey.csv` with the header of
+`analysis/survey_template.csv`, coded as described in `docs/survey_codebook.md`. Until that file exists the questionnaire parts are skipped.
 Participants are linked by code: a login such as `P01A` is exported as `code` in
 `participants.csv` (pattern `participant_code_pattern` in `[study]`), other logins never are.
 
@@ -269,7 +270,7 @@ Next:
   (fatigue timeline), `learner_state.py` (per-login state in memory)
 - `export/`: pilot-study CSV export (`uv run python -m src.lingua.export`)
 - In the project root (not in `src/lingua`): `analysis/` (pilot-data analysis: `load.py`,
-  `conf.toml`, tests) and `docs/` (report template, participant questionnaire)
+  `conf.toml`, tests) and `docs/` (report template, participant questionnaire in Polish and English, survey codebook)
 - `vision/`: stage E2 adapter around `src/behavioral_monitor`: `window.py` (averages), `calibration.py`,
   `tracker.py` (baseline + minute rows + live snapshot), `camera_thread.py`, `monitor.py` (one camera),
   `session.py`, `store.py`

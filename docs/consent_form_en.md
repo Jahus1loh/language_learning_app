@@ -17,7 +17,7 @@ session takes about 20 minutes:
 ## What data we collect
 - **From the camera:** the image of your face is analysed in real time on the study computer.
   Only numerical values are extracted from it: eye openness, blink rate, the share of time
-  with eyes closed (PERCLOS), yawning and head position.
+  with eyes closed (PERCLOS) and yawning.
 - **From the app:** whether your answers to the exercises were correct and how long they took,
   how you responded to the suggested breaks, and the number of mouse movements, clicks and
   key presses (we never record which keys you press or where the cursor is).

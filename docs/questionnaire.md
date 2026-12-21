@@ -17,6 +17,11 @@ Kod uczestnika łączy ankietę z danymi aplikacji: jest to login konta w aplika
 
 **1. Kod uczestnika:** ____________ *(wypełnia eksperymentator)*
 
+**Sesja nr:** ______ *(wypełnia eksperymentator: 1 = pierwsza sesja tej osoby, 2 = druga)*
+
+**Mrugnięcia w czasie kalibracji (60 s):** ______ *(liczy eksperymentator ze stoperem od
+początku kalibracji kamery, patrząc na uczestnika; puste, jeśli nie liczono)*
+
 **2. Wiek:** ______
 
 **3. Płeć:**
@@ -154,12 +159,16 @@ ____________________________________________
 
 ## Dla eksperymentatora: przepisanie do `survey.csv`
 
-Jeden wiersz na uczestnika; nagłówek z `analysis/survey_template.csv`, a znaczenie i
+Jeden wiersz na sesję (druga sesja tej samej osoby to drugi wiersz z tym samym kodem
+i `session` = 2); nagłówek z `analysis/survey_template.csv`, a znaczenie i
 dopuszczalne wartości każdej kolumny w [survey_codebook.md](survey_codebook.md)
 (odpowiedzi jednokrotnego wyboru jako liczby, wielokrotnego jako 0/1 w osobnych kolumnach).
 
 - `participant` = kod z pytania 1 (np. `P01A`); eksport zapisuje go w kolumnie `code`
   pliku `participants.csv`, więc analiza łączy ankietę z danymi aplikacji automatycznie.
+- `session` = numer sesji tej osoby (sesje w aplikacji są numerowane w kolejności logowań),
+  `blinks_counted` = mrugnięcia policzone w czasie kalibracji (porównywane z wartością
+  zmierzoną przez kamerę).
 - **Surowy NASA-TLX (RTLX)** = średnia sześciu wymiarów (1–20), bez ważenia parami.
   „Poziom wykonania” jest już odwrócony (1 = doskonale), więc nic nie trzeba odwracać.
 - Przyrost zmęczenia: `Δkss = kss_post − kss_pre`, `Δmental = mental_post − mental_pre`.

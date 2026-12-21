@@ -8,7 +8,8 @@ header in `analysis/survey_template.csv`:
     cp analysis/survey_template.csv src/lingua/data/survey.csv
 
 ## Rules
-- One row per participant, in the column order of the template.
+- One row per session, in the column order of the template. A person's second session is a
+  second row with the same `participant` and `session` = 2.
 - **Single choice:** type the number of the ticked box, counting from 1 at the top of the
   list (codes below).
 - **Select all that apply:** one 0/1 column per box (1 = ticked). If "none of the above" is
@@ -23,6 +24,8 @@ header in `analysis/survey_template.csv`:
 | Column | Q | Values |
 |---|---|---|
 | `participant` | 1 | participant code = app login, e.g. `P01A` |
+| `session` | exp. | this person's session number, 1 = first (matched with the app sessions in login order) |
+| `blinks_counted` | exp. | blinks the experimenter counted during the 60 s camera calibration (whole number; empty if not counted) |
 | `age` | 2 | years, whole number |
 | `gender` | 3 | 1 female, 2 male, 3 other / prefer not to say |
 | `vision` | 4 | 1 none, 2 glasses with anti-reflective coating, 3 glasses without it / not sure, 4 contact lenses |

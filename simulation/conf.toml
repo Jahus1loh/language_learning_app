@@ -37,6 +37,7 @@ label = "SIMULATED, not a real participant"
 cefr_codes = { A2 = 1, B1 = 2, B2 = 3 }
 
 [survey.common]
+session = 1
 age = 22
 gender = 3
 vision = 1

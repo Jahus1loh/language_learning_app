@@ -17,7 +17,7 @@ krótkie przerwy. Badanie trwa około 20 minut:
 ## Jakie dane zbieramy
 - **Z kamery:** obraz Twojej twarzy jest analizowany na bieżąco na komputerze, na którym
   odbywa się badanie. Wyznaczamy z niego wyłącznie wartości liczbowe: otwarcie oczu,
-  częstość mrugania, odsetek czasu z zamkniętymi oczami (PERCLOS), ziewanie i ułożenie głowy.
+  częstość mrugania, odsetek czasu z zamkniętymi oczami (PERCLOS) i ziewanie.
 - **Z aplikacji:** poprawność i czas Twoich odpowiedzi w ćwiczeniach, reakcje na proponowane
   przerwy oraz liczba ruchów myszy, kliknięć i naciśnięć klawiszy (bez zapisywania, które
   klawisze naciskasz ani gdzie jest kursor).

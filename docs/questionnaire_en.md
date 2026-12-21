@@ -18,6 +18,11 @@ experimenter writes it in.
 
 **1. Participant code:** ____________ *(filled in by the experimenter)*
 
+**Session no.:** ______ *(experimenter: 1 = this person's first session, 2 = second)*
+
+**Blinks during calibration (60 s):** ______ *(counted by the experimenter with a stopwatch
+from the start of the camera calibration, watching the participant; empty if not counted)*
+
 **2. Age:** ______
 
 **3. Gender:**

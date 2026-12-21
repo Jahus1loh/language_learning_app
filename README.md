@@ -270,7 +270,7 @@ Next:
   (fatigue timeline), `learner_state.py` (per-login state in memory)
 - `export/`: pilot-study CSV export (`uv run python -m src.lingua.export`)
 - In the project root (not in `src/lingua`): `analysis/` (pilot-data analysis: `load.py`,
-  `conf.toml`, tests) and `docs/` (report template, participant questionnaire in Polish and English, survey codebook)
+  `conf.toml`, tests) and `docs/` (report template, participant questionnaire and consent form in Polish and English, survey codebook)
 - `vision/`: stage E2 adapter around `src/behavioral_monitor`: `window.py` (averages), `calibration.py`,
   `tracker.py` (baseline + minute rows + live snapshot), `camera_thread.py`, `monitor.py` (one camera),
   `session.py`, `store.py`

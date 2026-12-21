@@ -27,9 +27,9 @@
         <h2 id="vision-consent-title">Zgoda na monitorowanie kamerą</h2>
         <p>Aby wykrywać zmęczenie podczas nauki, aplikacja może korzystać z kamery Twojego komputera.
            Obraz jest analizowany wyłącznie na tym komputerze. Nie jest nigdzie wysyłany ani zapisywany.</p>
-        <p><strong>Co zapisujemy:</strong> co minutę średnie wartości otwarcia oczu (EAR), otwarcia ust (MAR),
+        <p><strong>Co zapisujemy:</strong> co {{ vision_window_seconds }} s średnie wartości otwarcia oczu (EAR), otwarcia ust (MAR),
            liczby mrugnięć na minutę, odsetka czasu z zamkniętymi oczami (PERCLOS) i liczby ziewnięć,
-           a także Twoje wartości bazowe z pierwszych minut każdej sesji. Nie zapisujemy obrazu ani punktów twarzy.</p>
+           a także Twoje wartości bazowe z pierwszych {{ vision_calibration_seconds }} s każdej sesji. Nie zapisujemy obrazu ani punktów twarzy.</p>
         <p>Są to dane biometryczne w rozumieniu art. 9 RODO. Podstawą ich przetwarzania jest Twoja wyraźna zgoda
            (art. 9 ust. 2 lit. a RODO), a celem badanie zmęczenia podczas nauki w ramach projektu.</p>
         <p>Zgoda jest dobrowolna. Bez niej możesz korzystać z aplikacji bez żadnych ograniczeń. Możesz ją wycofać

@@ -126,7 +126,8 @@ Jakość pomiaru na początku, bo od niej zależy, które dane z kamery można i
 1. Oba laptopy przygotowane według README → *Pilot study* (`DEVICE_ID=A` / `B`, schemat bazy).
 2. Przenieść deweloperski `events.jsonl` (`Rename-Item ... events_dev.jsonl`) i zapisać
    najwyższy deweloperski `account_id` na każdym laptopie.
-3. Formularz zgody (cel, dane, kamera, dobrowolność, wycofanie, RODO).
+3. Formularz zgody: [consent_form.md](consent_form.md) (wersja angielska:
+   [consent_form_en.md](consent_form_en.md)); podpisany przechowywać osobno od danych.
 4. Ankieta na papierze: [questionnaire.md](questionnaire.md) (wersja angielska:
    [questionnaire_en.md](questionnaire_en.md)), arkusz pre-test i arkusz post-test.
 5. **Kod uczestnika** = login konta w aplikacji: `P01A`, `P02A`, … (`P01B`, … na laptopie B).

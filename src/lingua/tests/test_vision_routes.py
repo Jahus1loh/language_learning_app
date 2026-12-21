@@ -1,5 +1,6 @@
 import mysql.connector
 
+from src.lingua.config.settings import section
 from src.lingua.database import vision as vision_db
 from src.lingua.routes.vision import init_vision
 from src.lingua.vision.monitor import CameraUnavailableError, Monitor
@@ -73,6 +74,13 @@ def test_pages_show_the_camera_indicator(logged_in_client):
     page = logged_in_client.get("/home").get_data(as_text=True)
     assert 'id="vision"' in page
     assert "Zgoda na monitorowanie kamerą" in page
+
+
+def test_consent_states_the_configured_window_and_calibration(logged_in_client):
+    page = logged_in_client.get("/home").get_data(as_text=True)
+    vision = section("vision")
+    assert f"co {vision['summary_interval_seconds']} s średnie" in page
+    assert f"z pierwszych {vision['calibration_seconds']} s" in page
 
 
 def test_profile_offers_withdrawal_only_after_consent(logged_in_client):

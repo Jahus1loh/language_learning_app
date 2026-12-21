@@ -35,7 +35,9 @@ def close_stale_sessions(app):
 def vision_settings():
     settings = section("vision")
     return {"vision_poll_ms": settings["poll_interval_ms"],
-            "vision_tolerance": settings["arrow_tolerance"]}
+            "vision_tolerance": settings["arrow_tolerance"],
+            "vision_window_seconds": settings["summary_interval_seconds"],
+            "vision_calibration_seconds": settings["calibration_seconds"]}
 
 
 def monitor():

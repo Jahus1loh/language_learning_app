@@ -19,7 +19,7 @@ UNSCORED_KINDS = {"activity_summary", "inactivity_started", "inactivity_ended"}
 
 def _events_path():
     folder = Path(current_app.config["DATA_DIR"])
-    folder.mkdir(exist_ok=True)
+    folder.mkdir(parents=True, exist_ok=True)
     return folder / EVENTS_FILE
 
 

@@ -7,3 +7,74 @@ db_name = "lingua_sim"             # created from schema.sql by `python -m simul
 device_id = "SIM"                  # written on every event and exported row
 data_dir = "src/lingua/data/sim"   # events.jsonl and export/SIM/ (relative to the project root, git-ignored)
 port = 5001                        # the simulation's own app server, next to the normal one on 5000
+
+[run]
+session_seconds = 480   # 8 minutes of learning, like a pilot participant
+poll_seconds = 5        # the page asks for the fatigue status this often ([fatigue.page] in the app)
+activity_seconds = 15   # one activity_summary every 15 s ([activity] in the app)
+tick_seconds = 0.5      # how often a waiting learner checks whether a poll or summary is due
+password = "simulated-learner-1"
+email_domain = "sim.local"  # S01 registers as s01@sim.local
+
+# What a learner who accepts a break picks, and how long it spends on it (seconds).
+[breaks]
+dismiss_seconds = 3
+micro_exercise = { choice = "eyes", seconds = 40 }
+break_menu = { choice = "rest", seconds = 60 }
+welcome_back = { choice = "warmup", seconds = 15 }
+
+# The scripted learners. answer_seconds = mean time per item (±30%), accuracy = share of
+# right answers; after tired_after_seconds (0 = never) answers take tired_slowdown times
+# longer and are right with tired_accuracy. pauses = [start, length] in seconds without any
+# answer, mouse or key (60–120 s = idle gap, over 120 s = away). breaks = accept | dismiss.
+[[learners]]
+code = "S01"
+about = "steady: same pace and accuracy all session, dismisses breaks"
+level = "A2"
+kss = 3
+answer_seconds = 6.0
+accuracy = 0.85
+tired_after_seconds = 0
+tired_slowdown = 1.0
+tired_accuracy = 0.85
+pauses = []
+breaks = "dismiss"
+
+[[learners]]
+code = "S02"
+about = "tiring: after ~3 min answers slow down and get worse, accepts breaks"
+level = "B1"
+kss = 4
+answer_seconds = 5.0
+accuracy = 0.85
+tired_after_seconds = 200
+tired_slowdown = 2.5
+tired_accuracy = 0.4
+pauses = []
+breaks = "accept"
+
+[[learners]]
+code = "S03"
+about = "idle pauses: two pauses of 80 s (idle gaps, 'Still there?'), accepts breaks"
+level = "A2"
+kss = 5
+answer_seconds = 6.0
+accuracy = 0.8
+tired_after_seconds = 0
+tired_slowdown = 1.0
+tired_accuracy = 0.8
+pauses = [[120, 80], [270, 80]]
+breaks = "accept"
+
+[[learners]]
+code = "S04"
+about = "away: leaves for 150 s after 3 min (welcome-back card), accepts breaks"
+level = "B2"
+kss = 6
+answer_seconds = 7.0
+accuracy = 0.75
+tired_after_seconds = 0
+tired_slowdown = 1.0
+tired_accuracy = 0.75
+pauses = [[180, 150]]
+breaks = "accept"

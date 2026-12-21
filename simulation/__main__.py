@@ -3,13 +3,15 @@
     setup    create the lingua_sim database (safe to re-run)
     server   start the app on the simulation port, with device SIM and its own data folder
     export   write the SIM data as CSV files (like `python -m src.lingua.export`)
+    run      start the SIM app and run every scripted learner in real time
+             (`run 60` for a quick 60-second check instead of session_seconds)
 """
 import sys
 
 from simulation.environment import use_simulation_environment
 from simulation.settings import section
 
-USAGE = "Usage: uv run python -m simulation {setup|server|export}"
+USAGE = "Usage: uv run python -m simulation {setup|server|export|run [seconds]}"
 
 
 def setup():
@@ -28,7 +30,12 @@ def export():
     export_main()
 
 
-COMMANDS = {"setup": setup, "server": server, "export": export}
+def run(seconds=None):
+    from simulation.run import run as run_learners
+    run_learners(seconds)
+
+
+COMMANDS = {"setup": setup, "server": server, "export": export, "run": run}
 
 
 def main(arguments):
@@ -36,7 +43,7 @@ def main(arguments):
     if command is None:
         raise SystemExit(USAGE)
     use_simulation_environment()
-    command()
+    command(*arguments[1:])
 
 
 if __name__ == "__main__":

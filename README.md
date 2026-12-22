@@ -138,8 +138,8 @@ they never change the fatigue score.
 
 ### Setting up a laptop (once on each)
 1. `git pull`, then `uv sync --extra vision`.
-2. In `.env` set `SECRET_KEY`, `DB_PASSWORD` and **`DEVICE_ID`** (`A` on one laptop, `B` on
-   the other). Without it events say `local`.
+2. In `.env` set `SECRET_KEY`, `DB_PASSWORD` and **`DEVICE_ID`**: `A` on the colleague's
+   laptop (codes `P01A`…), `M` on the Mac (codes `P01M`…). Without it events say `local`.
 3. Run `schema.sql` (see *Setup*; the PowerShell line on Windows).
 4. `uv run --extra vision pytest` should pass with nothing skipped.
 5. Start the app, register a test account and check that the camera, the survey and the
@@ -229,9 +229,15 @@ Settings are in `analysis/conf.toml`:
 - `[paths]`: the export folder (one subfolder per device, as written by
   `python -m src.lingua.export`), `survey_file` and `output_dir` (both inside the git-ignored
   `src/lingua/data/`).
+- `[participants] devices`: the export folders read (`A`, `M`). Every row is named after its
+  folder, so rows logged before a laptop's `DEVICE_ID` changed still belong to that laptop.
 - `[participants] last_dev_account`: the highest development account id on each laptop.
   Those accounts, and every event logged before `device`/`session_id` existed, are left out.
   **Set it before analysing pilot data.**
+- `[[participants.adopted]]`: a development account whose learning counts as a participant's
+  sessions. Its rows from `since` on get the given code; earlier rows stay out. Used once:
+  on 21.12.2026 P01M's first session was run on the Mac's account 4, so it is cut to the
+  learning (22:14:31–22:23:27). P01M's later sessions log in to the same account.
 
 Questionnaire answers (paper sheets: `docs/questionnaire.md` in Polish, `docs/questionnaire_en.md`
 in English, same question numbers) are typed into `survey.csv` with the header of

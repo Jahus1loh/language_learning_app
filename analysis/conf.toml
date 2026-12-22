@@ -6,13 +6,21 @@ survey_file = "src/lingua/data/survey.csv"  # questionnaire answers (columns: an
 output_dir = "src/lingua/data/analysis"  # figures and tables are written here (inside data/, never committed)
 
 [participants]
-devices = ["A", "B"]
+devices = ["A", "M"]   # export folders: A = the colleague's laptop (P01A…), M = this Mac (P01M…)
 
 # Highest development (test) account id on each device: those accounts and everything
 # logged before session ids existed are left out. Set before running on pilot data.
 [participants.last_dev_account]
-A = 7   # this Mac: 5 test accounts, ids up to 7 (checked 21.12.2026)
-B = 0
+A = 10  # the colleague's laptop: participants are ids 11–15 (P01A–P05A, checked 22.12.2026)
+M = 7   # this Mac: 5 test accounts, ids up to 7 (checked 21.12.2026)
+
+# A development account whose later learning counts as a participant's sessions: its rows
+# from `since` (local time) on get the participant code; earlier rows stay out.
+[[participants.adopted]]
+device = "M"
+account_id = 4
+code = "P01M"
+since = 2026-12-21T22:14:31   # session 1 cut to the learning (level survey -> logout 22:23:27)
 
 # Camera windows (Tab. 2) and the camera indicators after calibration.
 [camera]
